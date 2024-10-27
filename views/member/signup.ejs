@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%- include('../include/title.ejs') %>
+
+    <link href='/css/member/signup.css' rel="stylesheet">
+    <script src='/js/member/form.js'></script>
+    <title>어드민</title>
+</head>
+<body>
+    <article>
+        <div>
+            <div class="logo">
+                <img src="/img/logo.png">
+                <h4>어드민 회원가입</h4>
+            </div>
+            <div class="form">
+                <form action="/member/signup_confirm" name="admin_signup_form" method="post">
+                    <label>
+                        아이디
+                        <input type="text" name="a_id" placeholder="어드민 아이디를 입력해주세요.">
+                    </label><br>
+                    <label>
+                        비밀번호
+                        <input type="password" name="a_pw" placeholder="어드민 비밀번호를 입력해주세요.">
+                    </label><br>
+                    <label>
+                        비밀번호 확인
+                        <input type="password" name="a_pw_again" placeholder="비밀번호를 한번 더 입력해주세요.">
+                    </label><br>
+                    <label>
+                        연락처
+                        <input type="text" name="a_phone" placeholder="연락처를 입력해주세요.">
+                    </label><br>
+                    <label>
+                        이메일
+                        <input type="email" name="a_mail" placeholder="이메일을 입력해주세요.">
+                    </label><br>
+                    <label>
+                        부서
+                        <select name="a_part">
+                            <option value="">--부서 선택--</option>
+                            <%
+                                if (selectData !== null) {
+
+                                    for (let i = 0; i < selectData.adminPartData.length; i++) {
+                                    %>
+                                    <option value="<%= selectData.adminPartData[i].PART_NO %>">
+                                        <%= selectData.adminPartData[i].PART_NAME %>
+                                    </option>
+                                    <%
+                                    }
+                                }
+                            %>
+                        </select>
+                    </label><br>
+                    <label>
+                        직책
+                        <select name="a_position">
+                            <option value="">--직책 선택--</option>
+                            <%
+                            if (selectData !== null) {
+
+                            for (let i = 0; i < selectData.adminPositionData.length; i++) {
+                            %>
+                                <option value="<%= selectData.adminPositionData[i].POSITION_NO %>">
+                                    <%= selectData.adminPositionData[i].POSITION_NAME %>
+                                </option>
+                            <%
+                            }
+                            }
+                            %>
+                        </select>
+                    </label><br>
+                    <input type="button" value="관리자 회원가입" onclick="signupForm()">
+                    <input type="reset" value="초기화">
+                </form>
+            </div>
+
+            <div class="other">
+                <a href='/'>관리자 로그인</a>
+            </div>
+        </div>
+    </article>
+</body>
+
+
+</html>

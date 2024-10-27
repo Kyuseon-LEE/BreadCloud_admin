@@ -1,0 +1,4 @@
+/node_modules/
+/config/.env.prod
+/config/.env.local
+/config/.env.dev

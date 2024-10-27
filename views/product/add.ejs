@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <%- include('../include/title.ejs') %>
+    <link rel="stylesheet" href="/css/product/add.css">
+    <script src="/js/product/add.js"></script>
+</head>
+<body>
+<%- include('../include/header.ejs') %>
+<%- include('../include/nav.ejs') %>
+<article>
+    <div class="article">
+        <div class="word">
+            상품등록
+        </div>
+
+        <div class="add_form">
+            <form action="/product/add_confirm" name="product_add_form" method="post">
+                <div class="test">
+                    <input type="text" name="b_name" required>
+                    <label>상품이름</label>
+                    <span></span>
+                </div>
+                <div class="test">
+                    <input type="text" name="b_price" required>
+                    <label>상품 가격</label>
+                    <span></span>
+                </div>
+                <div class="test">
+                    <select name="b_category">
+                        <option>-- 선택 --</option>
+                        <option>빵</option>
+                        <option>케이크</option>
+                        <option>샌드위치</option>
+                    </select>
+                    <label>카테고리 선택</label>
+                    <span></span>
+                </div>
+                <div class="test">
+                    <select name="al_no">
+                        <option>-- 선택 --</option>
+                    </select>
+                    <label>알레르기 정보</label>
+                    <span></span>
+                </div>
+                <div class="test">
+                    <input type="text" name="b_weight" required>
+                    <label>상품 무게</label>
+                    <span></span>
+                </div>
+                <div class="test">
+                    <input type="number" name="b_used_limit">
+                    <label>소비 기한</label>
+                    <span></span>
+                </div>
+                <div class="test">
+                    <input type="datetime-local" name="b_made_date">
+                    <label>상품 제조일</label>
+                    <span></span>
+                </div>
+                <div class="test">
+                    <select name="sm_no">
+                        <option>-- 선택 --</option>
+                        <option>냉장보관</option>
+                        <option>실온보관</option>
+                    </select>
+                    <label>보관 방법</label>
+                    <span></span>
+                </div>
+                <div class="test">
+                    <input type="text" name="b_origin">
+                    <label>원산지</label>
+                    <span></span>
+                </div>
+                <div class="test">
+                    <input type="number" name="b_limit_sales_count">
+                    <label>1인 최대 구매수량</label>
+                    <span></span>
+                </div>
+                <div class="test">
+                    <input type="number" name="b_inventory">
+                    <label>재고량</label>
+                    <span></span>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</article>
+<%- include('../include/footer.ejs') %>
+</body>
+</html>
