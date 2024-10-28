@@ -20,6 +20,7 @@
 
 form {
     display: flex;
+    align-items: center;
     flex-direction: column;
     gap: 20px;
 }
@@ -91,7 +92,7 @@ select {
     z-index: 5;
     cursor: pointer;
     position: relative;
-    appearance: none; /* 브라우저 기본 select 스타일 제거 */
+    appearance: none;
     -webkit-appearance: none;
     -moz-appearance: none;
 }

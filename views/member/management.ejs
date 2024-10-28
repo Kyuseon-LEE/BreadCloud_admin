@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%- include('../include/title.ejs') %>
+    <link rel="stylesheet" href="/css/member/management.css">
+    <script src="/js/member/managment.js"></script>
+</head>
+<body>
+<%- include('../include/header.ejs') %>
+<%- include('../include/nav.ejs') %>
+    <article>
+        <div class="word">
+            어드민 가입 관리 시스템
+        </div>
+        <div class="admin_table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>고유번호</th>
+                        <th>어드민 아이디</th>
+                        <th>어드민 연락처</th>
+                        <th>어드민 이메일</th>
+                        <th>어드민 부서</th>
+                        <th>어드민 직책</th>
+                        <th>어드민 가입일</th>
+                        <th>어드민 수정일</th>
+                        <th>가입 상태</th>
+                    </tr>
+                </thead>
+                <tbody id="admin_tbody">
+
+                </tbody>
+            </table>
+        </div>
+        <div id="pagination"></div>
+    </article>
+<%- include('../include/footer.ejs') %>
+</body>
+</html>

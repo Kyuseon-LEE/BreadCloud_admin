@@ -28,18 +28,29 @@
                     <span></span>
                 </div>
                 <div class="test">
-                    <select name="b_category">
-                        <option>-- 선택 --</option>
-                        <option>빵</option>
-                        <option>케이크</option>
-                        <option>샌드위치</option>
+                    <select name="b_category" required>
+                        <option>-- 카테고리 --</option>
+                        <%
+                            for(let i = 0; i < selectData.category.length; i++) {
+                                %>
+                            <option value="<%= selectData.category[i].BC_NO%>"><%= selectData.category[i].BC_NAME%></option>
+                        <%
+                            }
+                        %>
                     </select>
                     <label>카테고리 선택</label>
                     <span></span>
                 </div>
                 <div class="test">
-                    <select name="al_no">
-                        <option>-- 선택 --</option>
+                    <select name="al_no" required>
+                        <option>-- 알러지 선택 --</option>
+                        <%
+                        for(let i = 0; i < selectData.allergy.length; i++) {
+                        %>
+                            <option value="<%= selectData.allergy[i].AL_NO%>"><%= selectData.allergy[i].AL_NAME%></option>
+                        <%
+                        }
+                        %>
                     </select>
                     <label>알레르기 정보</label>
                     <span></span>
@@ -50,38 +61,57 @@
                     <span></span>
                 </div>
                 <div class="test">
-                    <input type="number" name="b_used_limit">
+                    <input type="number" name="b_used_limit" required>
                     <label>소비 기한</label>
                     <span></span>
                 </div>
                 <div class="test">
-                    <input type="datetime-local" name="b_made_date">
+                    <input type="datetime-local" name="b_made_date" required>
                     <label>상품 제조일</label>
                     <span></span>
                 </div>
                 <div class="test">
-                    <select name="sm_no">
-                        <option>-- 선택 --</option>
-                        <option>냉장보관</option>
-                        <option>실온보관</option>
+                    <select name="sm_no" required>
+                        <option>-- 보관 방법 선택 --</option>
+                        <%
+                        for(let i = 0; i < selectData.method.length; i++) {
+                        %>
+                            <option value="<%= selectData.method[i].SM_NO%>"><%= selectData.method[i].SM_NAME %></option>
+                        <%
+                        }
+                        %>
                     </select>
                     <label>보관 방법</label>
                     <span></span>
                 </div>
                 <div class="test">
-                    <input type="text" name="b_origin">
+                    <input type="text" name="b_origin" required>
                     <label>원산지</label>
                     <span></span>
                 </div>
                 <div class="test">
-                    <input type="number" name="b_limit_sales_count">
+                    <input type="number" name="b_limit_sales_count" required>
                     <label>1인 최대 구매수량</label>
                     <span></span>
                 </div>
                 <div class="test">
-                    <input type="number" name="b_inventory">
+                    <input type="number" name="b_inventory" required>
                     <label>재고량</label>
                     <span></span>
+                </div>
+                <div class="test">
+                    <input type="file" name="img1">
+                    <input type="file" name="img2">
+                    <input type="file" name="img3">
+                    <input type="file" name="img4">
+                    <input type="file" name="img5">
+                    <input type="file" name="img6">
+                    <input type="file" name="img7">
+                    <input type="file" name="img8">
+                </div>
+                <div class="button_group">
+                    <button>등록</button>
+                    <button>취소</button>
                 </div>
             </form>
         </div>

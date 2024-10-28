@@ -1,14 +1,10 @@
-body, html {
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f9;
-}
-
 .header {
     display: flex;
     align-items: center;
-    padding: 10px 20px;
-    background-color: #333;
-    color: #fff;
+    justify-content: space-between;
+    padding: 15px 30px;
+    background-color: #4a4a4a;
+    color: #f8f8f8;
 }
 
 .header img {
@@ -16,17 +12,35 @@ body, html {
     margin-right: 10px;
 }
 
+.header .login_status a {
+    color: #f8f8f8;
+    text-decoration: none;
+    margin-left: 15px;
+    transition: color 0.3s ease;
+    font-weight: bold;
+}
+
+.header .login_status a:hover {
+    color: #bfbfbf;
+}
+
 .footer {
     display: flex;
     align-items: center;
-    padding: 10px 20px;
-    background-color: #333;
-    color: #fff;
+    justify-content: center;
+    padding: 15px 30px;
+    background-color: #4a4a4a;
+    color: #f0f0f0;
 }
 
 .footer img {
-    height: 40px;
+    height: 30px;
     margin-right: 10px;
+}
+
+.footer-text {
+    color: #d3d3d3;
+    font-size: 0.9em;
 }
 
 .nav {
@@ -52,7 +66,6 @@ body, html {
 }
 
 .submenu-wrapper {
-    display: none;
     position: absolute;
     top: 100%;
     left: 0;
@@ -65,12 +78,13 @@ body, html {
     transform: translateY(-10px);
     transition: opacity 0.5s ease, transform 0.5s ease;
     z-index: 0;
+    pointer-events: none;
 }
 
 .nav:hover .submenu-wrapper {
-    display: flex;
     opacity: 1;
     transform: translateY(0);
+    pointer-events: auto;
 }
 
 .submenu {
@@ -86,17 +100,6 @@ body, html {
     padding: 5px 10px;
     border-radius: 3px;
     transition: background 0.3s ease;
-}
-
-.submenu a:hover {
-    background-color: #555;
-}
-
-article {
-    padding: 20px;
-    text-align: center;
-    font-size: 1.2em;
-    color: #333;
 }
 
 .submenu a:hover {

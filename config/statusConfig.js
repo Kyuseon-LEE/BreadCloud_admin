@@ -16,6 +16,7 @@ const statusConfig = {
     CHECKED_TOKEN: 13,
     WRITE_SUCCESS: 14,
     WRITE_FAIL: 15,
+    NO_DATA: 16,
 }
 
 module.exports = statusConfig;

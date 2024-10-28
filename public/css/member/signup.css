@@ -54,11 +54,10 @@ article {
     background-color: #f9fafb;
 }
 
-/* 버튼 래퍼 */
 .form .button-wrapper {
     display: flex;
     justify-content: space-between;
-    gap: 4%; /* 버튼 간격 */
+    gap: 4%;
     margin-top: 20px;
 }
 
