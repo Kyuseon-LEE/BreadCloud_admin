@@ -22,7 +22,6 @@ const uploads = {
                 { name: 'b_img_name6', maxCount: 1 },
                 { name: 'b_img_name7', maxCount: 1 },
                 { name: 'b_img_name8', maxCount: 1 },
-                { name: 'b_detail_img_name', maxCount: 1 },
             ])(req, res, async (err) => {
                 if (err) return next(err);
 
@@ -40,8 +39,7 @@ const uploads = {
 
                     const fileFields = [
                         'b_img_name1', 'b_img_name2', 'b_img_name3', 'b_img_name4',
-                        'b_img_name5', 'b_img_name6', 'b_img_name7', 'b_img_name8',
-                        'b_detail_img_name'
+                        'b_img_name5', 'b_img_name6', 'b_img_name7', 'b_img_name8'
                     ];
 
                     for (const field of fileFields) {
