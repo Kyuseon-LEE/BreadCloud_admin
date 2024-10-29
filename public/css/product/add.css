@@ -48,7 +48,7 @@ input {
 input::placeholder { color: #aaaaaa; }
 input:focus { outline: none; }
 
-span {
+.label {
     display: block;
     position: absolute;
     bottom: 0;

@@ -1,19 +1,18 @@
 .header {
     display: flex;
+    height: 100px;
     align-items: center;
     justify-content: space-between;
     padding: 15px 30px;
-    background-color: #4a4a4a;
-    color: #f8f8f8;
+    border-bottom: 1px solid #ccc;
 }
 
 .header img {
-    height: 40px;
-    margin-right: 10px;
+    width: 220px;
+    height: 80px;
 }
 
 .header .login_status a {
-    color: #f8f8f8;
     text-decoration: none;
     margin-left: 15px;
     transition: color 0.3s ease;
@@ -24,37 +23,95 @@
     color: #bfbfbf;
 }
 
-.footer {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 15px 30px;
-    background-color: #4a4a4a;
-    color: #f0f0f0;
+footer {
+    width:100%;
+    background-color: #fbfbfb;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    font-size: 0.8em;
 }
 
-.footer img {
-    height: 30px;
-    margin-right: 10px;
-}
-
-.footer-text {
-    color: #d3d3d3;
+.footer_wrap {
+    width:1400px;
+    margin:0 auto;
+    height:320px;
     font-size: 0.9em;
+    padding-top:50px;
+}
+.bt_info img{
+    margin-bottom: 30px;
+}
+.inner_t {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    background-color: #f9f9f9;
+}
+
+.info_left, .info_right {
+    width: 48%;
+}
+.info_right > div{
+    float:left;
+}
+
+.bt_info img {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.bt_title {
+    font-weight: bold;
+    font-size: 1.2em;
+    margin-bottom: 15px;
+}
+
+.bt_info_list div, .wrap_cs div, .bank_txt div {
+    margin-bottom: 10px;
+}
+
+.wrap_cs {
+    margin-top: 20px;
+}
+
+.bt_tel, .bt_mail, .bt_time {
+    margin-top: 15px;
+}
+
+.bank_txt {
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+    .inner_t {
+        flex-direction: column;
+    }
+    .info_left, .info_right {
+        width: 100%;
+    }
+}
+
+.bt_info2{
+    margin-top: 40px;
+    margin-left:100px;
+    margin-right:100px;
+}
+.bt_info3{
+    margin-top: 40px;
 }
 
 .nav {
     display: flex;
+    height: 50px;
+    border-bottom: 1px solid #ccc;
     justify-content: space-around;
     align-items: center;
-    background-color: #444;
     padding: 10px 0;
     position: relative;
     z-index: 1;
 }
 
 .menu-item {
-    color: #fff;
     cursor: pointer;
     padding: 10px;
     font-weight: bold;
@@ -62,7 +119,7 @@
 }
 
 .menu-item:hover {
-    color: #ddd;
+    color: #ff0000;
 }
 
 .submenu-wrapper {
@@ -70,7 +127,7 @@
     top: 100%;
     left: 0;
     width: 100%;
-    background-color: rgba(0, 0, 0, 0.9);
+    background-color: rgba(0, 0, 0, 0.8);
     padding: 20px 0;
     display: flex;
     justify-content: space-around;

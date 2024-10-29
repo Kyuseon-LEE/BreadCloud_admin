@@ -1,7 +1,7 @@
 const express = require('express');
 const path = require('path');
 const cookieParser = require('cookie-parser');
-const app = express();
+const main = express();
 const homeRouter = require('./routes/homeRouter');
 const memberRouter = require('./routes/memberRouter');
 const productRouter = require('./routes/prodcutRouter');
@@ -23,24 +23,24 @@ const sessionObj = {
 };
 
 // view engine setup
-app.set('views', path.join(__dirname, 'views'));
-app.set('view engine', 'ejs');
+main.set('views', path.join(__dirname, 'views'));
+main.set('view engine', 'ejs');
 
-app.use(session(sessionObj));
-passportConfigure(app);
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
-app.use(cookieParser());
-app.use(compression());
-app.use(express.static(path.join(__dirname, 'public')));
-app.use('/', homeRouter);
-app.use('/member', memberRouter);
-app.use('/product', productRouter);
+main.use(session(sessionObj));
+passportConfigure(main);
+main.use(express.json());
+main.use(express.urlencoded({ extended: false }));
+main.use(cookieParser());
+main.use(compression());
+main.use(express.static(path.join(__dirname, 'public')));
+main.use('/', homeRouter);
+main.use('/member', memberRouter);
+main.use('/product', productRouter);
 
 
 //test
-app.use('/uploads', express.static(path.join('c:\\bread\\upload')));
+main.use('/uploads', express.static(path.join('c:\\bread\\upload')));
 
-app.listen(3001, ()=> {
+main.listen(3001, ()=> {
   console.log('Running ON PORT 3001');
 });

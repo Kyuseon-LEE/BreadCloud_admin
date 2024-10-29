@@ -1,8 +1,8 @@
 module.exports = {
     apps: [
         {
-            name: 'app',
-            script: './app.js',
+            name: 'main',
+            script: './main.js',
             env_local: {
                 NODE_ENV: 'local'
             },
