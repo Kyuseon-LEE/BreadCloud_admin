@@ -5,6 +5,20 @@
     <%- include('../include/title.ejs') %>
     <link rel="stylesheet" href="/css/product/add.css">
     <script src="/js/product/add.js"></script>
+
+    <!-- CKEDITOR-->
+    <link rel="stylesheet" href="/css/product/ckeditor.css">
+    <link rel="stylesheet" href="https://cdn.ckeditor.com/ckeditor5/43.3.0/ckeditor5.css">
+
+    <script type="importmap">
+        {
+            "imports": {
+                "ckeditor5": "https://cdn.ckeditor.com/ckeditor5/43.3.0/ckeditor5.js",
+                "ckeditor5/": "https://cdn.ckeditor.com/ckeditor5/43.3.0/"
+            }
+        }
+    </script>
+    <script type="module" src="/js/product/ckeditor.js"></script>
 </head>
 <body>
 <%- include('../include/header.ejs') %>
@@ -17,140 +31,157 @@
 
         <div class="add_form">
             <form action="/product/add_confirm" name="product_add_form" method="post" enctype="multipart/form-data">
-                <div class="input_box">
-                    <input type="text" name="b_name" required>
-                    <label>상품이름</label>
-                    <span class="label"></span>
-                </div>
-                <div class="input_box">
-                    <input type="text" name="b_price" required>
-                    <label>상품 가격</label>
-                    <span class="label"></span>
-                </div>
-                <div class="input_box">
-                    <select name="b_category" required>
-                        <option>-- 카테고리 --</option>
-                        <%
-                            for(let i = 0; i < selectData.category.length; i++) {
-                                %>
-                            <option value="<%= selectData.category[i].BC_NO%>"><%= selectData.category[i].BC_NAME%></option>
-                        <%
-                            }
-                        %>
-                    </select>
-                    <label>카테고리 선택</label>
-                    <span class="label"></span>
-                </div>
-                <div class="input_box">
-                    <select name="al_no" required>
-                        <option>-- 알러지 선택 --</option>
-                        <%
-                        for(let i = 0; i < selectData.allergy.length; i++) {
-                        %>
-                            <option value="<%= selectData.allergy[i].AL_NO%>"><%= selectData.allergy[i].AL_NAME%></option>
-                        <%
-                        }
-                        %>
-                    </select>
-                    <label>알레르기 정보</label>
-                    <span class="label"></span>
-                </div>
-                <div class="input_box">
-                    <input type="text" name="b_weight" required>
-                    <label>상품 무게</label>
-                    <span class="label"></span>
-                </div>
-                <div class="input_box">
-                    <input type="number" name="b_used_limit" required>
-                    <label>소비 기한</label>
-                    <span class="label"></span>
-                </div>
-                <div class="input_box">
-                    <input type="datetime-local" name="b_made_date" required>
-                    <label>상품 제조일</label>
-                    <span class="label"></span>
-                </div>
-                <div class="input_box">
-                    <select name="sm_no" required>
-                        <option>-- 보관 방법 선택 --</option>
-                        <%
-                        for(let i = 0; i < selectData.method.length; i++) {
-                        %>
-                            <option value="<%= selectData.method[i].SM_NO%>"><%= selectData.method[i].SM_NAME %></option>
-                        <%
-                        }
-                        %>
-                    </select>
-                    <label>보관 방법</label>
-                    <span class="label"></span>
-                </div>
-                <div class="input_box">
-                    <input type="text" name="b_origin" required>
-                    <label>원산지</label>
-                    <span class="label"></span>
-                </div>
-                <div class="input_box">
-                    <input type="number" name="b_limit_sales_count" required>
-                    <label>1인 최대 구매수량</label>
-                    <span class="label"></span>
-                </div>
-                <div class="input_box">
-                    <input type="number" name="b_inventory" required>
-                    <label>재고량</label>
-                    <span class="label"></span>
-                </div>
-
-                <p>제품사진을 등록해주세요 (필수 2개 이상)</p>
-
-                <div class="image_uploads">
-                    <div class="img_box img_1">
-                        <div class="img_add">제품 사진등록</div>
-                        <input type="file" name="b_img_name1" class="file_input" accept="image/*">
-                    </div>
-                    <div class="img_box img_2">
-                        <div class="img_add">제품 사진등록</div>
-                        <input type="file" name="b_img_name2" class="file_input" accept="image/*">
-                    </div>
-                    <div class="img_box img_3">
-                        <div class="img_add">제품 사진등록</div>
-                        <input type="file" name="b_img_name3" class="file_input" accept="image/*">
-                    </div>
-                    <div class="img_box img_4">
-                        <div class="img_add">제품 사진등록</div>
-                        <input type="file" name="b_img_name4" class="file_input" accept="image/*">
-                    </div>
-                    <div class="img_box img_4">
-                        <div class="img_add">제품 사진등록</div>
-                        <input type="file" name="b_img_name5" class="file_input" accept="image/*">
-                    </div>
-                    <div class="img_box img_5">
-                        <div class="img_add">제품 사진등록</div>
-                        <input type="file" name="b_img_name6" class="file_input" accept="image/*">
-                    </div>
-                    <div class="img_box img_6">
-                        <div class="img_add">제품 사진등록</div>
-                        <input type="file" name="b_img_name7" class="file_input" accept="image/*">
-                    </div>
-                    <div class="img_box img_7">
-                        <div class="img_add">제품 사진등록</div>
-                        <input type="file" name="b_img_name8" class="file_input" accept="image/*">
-                    </div>
-                    <div class="img_box img_8">
-                        <div class="img_add">제품 사진등록</div>
-                        <input type="file" name="b_img_name8" class="file_input" accept="image/*">
-                    </div>
-
-                </div>
-
-                <p>디테일 이미지를 등록해주세요(필수)</p>
-                <div class="img_box">
-                    <div class="img_add">디테일 이미지</div>
-                    <input type="file" name="b_detail_img_name" class="file_input" accept="image/*">
-                </div>
-                <div class="button_group">
-                    <button type="submit">등록</button>
-                    <button type="button">취소</button>
-                </div>
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>상품이름</td>
+                            <td><input type="text" name="b_name" required></td>
+                        </tr>
+                        <tr>
+                            <td>상품가격</td>
+                            <td><input type="text" name="b_price" required></td>
+                        </tr>
+                        <tr>
+                            <td>카테고리</td>
+                            <td>
+                                <select name="b_category" required>
+                                    <option>-- 카테고리 --</option>
+                                    <%
+                                    for(let i = 0; i < selectData.category.length; i++) {
+                                    %>
+                                        <option value="<%= selectData.category[i].BC_NO%>"><%= selectData.category[i].BC_NAME%></option>
+                                    <%
+                                    }
+                                    %>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>알레르기 정보</td>
+                            <td>
+                                <select name="al_no" required>
+                                    <option>-- 알러지 선택 --</option>
+                                    <%
+                                    for(let i = 0; i < selectData.allergy.length; i++) {
+                                    %>
+                                        <option value="<%= selectData.allergy[i].AL_NO%>"><%= selectData.allergy[i].AL_NAME%></option>
+                                    <%
+                                    }
+                                    %>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>상품무게</td>
+                            <td><input type="text" name="b_weight" required></td>
+                        </tr>
+                        <tr>
+                            <td>소비기한</td>
+                            <td>
+                                <input type="number" name="b_used_limit" required>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>상품 제조일</td>
+                            <td>
+                                <input type="datetime-local" name="b_made_date" required>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>보관방법</td>
+                            <td>
+                                <select name="sm_no" required>
+                                    <option>-- 보관 방법 선택 --</option>
+                                    <%
+                                    for(let i = 0; i < selectData.method.length; i++) {
+                                    %>
+                                        <option value="<%= selectData.method[i].SM_NO%>"><%= selectData.method[i].SM_NAME %></option>
+                                    <%
+                                    }
+                                    %>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>원산지</td>
+                            <td>
+                                <input type="text" name="b_origin" required>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>1인 최대 구매수량</td>
+                            <td>
+                                <input type="number" name="b_limit_sales_count" required>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>재고량</td>
+                            <td>
+                                <input type="number" name="b_inventory" required>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>상품 사진</td>
+                            <td>
+                                <div class="image_uploads">
+                                    <div class="img_box img_1">
+                                        <div class="img_add">제품 사진등록</div>
+                                        <input type="file" name="b_img_name1" class="file_input" accept="image/*">
+                                    </div>
+                                    <div class="img_box img_2">
+                                        <div class="img_add">제품 사진등록</div>
+                                        <input type="file" name="b_img_name2" class="file_input" accept="image/*">
+                                    </div>
+                                    <div class="img_box img_3">
+                                        <div class="img_add">제품 사진등록</div>
+                                        <input type="file" name="b_img_name3" class="file_input" accept="image/*">
+                                    </div>
+                                    <div class="img_box img_4">
+                                        <div class="img_add">제품 사진등록</div>
+                                        <input type="file" name="b_img_name4" class="file_input" accept="image/*">
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="img_box2">
+                            <td>상품 사진2</td>
+                            <td>
+                                <div class="image_uploads">
+                                    <div class="img_box img_5">
+                                        <div class="img_add">제품 사진등록</div>
+                                        <input type="file" name="b_img_name6" class="file_input" accept="image/*">
+                                    </div>
+                                    <div class="img_box img_6">
+                                        <div class="img_add">제품 사진등록</div>
+                                        <input type="file" name="b_img_name7" class="file_input" accept="image/*">
+                                    </div>
+                                    <div class="img_box img_7">
+                                        <div class="img_add">제품 사진등록</div>
+                                        <input type="file" name="b_img_name8" class="file_input" accept="image/*">
+                                    </div>
+                                    <div class="img_box img_8">
+                                        <div class="img_add">제품 사진등록</div>
+                                        <input type="file" name="b_img_name8" class="file_input" accept="image/*">
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>디테일 이미지</td>
+                            <td>
+                                <textarea id="editor" name="b_detail_img_name"></textarea>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <div class="button_group">
+                                    <button type="submit">등록</button>
+                                    <button type="reset">초기화</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
             </form>
         </div>
     </div>
@@ -158,4 +189,5 @@
 </article>
 <%- include('../include/footer.ejs') %>
 </body>
+
 </html>

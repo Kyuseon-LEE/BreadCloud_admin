@@ -22,7 +22,7 @@ const initEvents = () => {
             const reader = new FileReader();
 
             reader.onload = function (e) {
-                imgAdd.html(`<img src="${e.target.result}" style="margin: 0 auto; width: 150px; height: 150px; border: 1px solid #dadada;">`)
+                imgAdd.html(`<img class="bread_img" src="${e.target.result}" style="margin: 0 auto; width: 150px; height: 150px; border: 1px solid #dadada;">`)
             }
             reader.readAsDataURL(file);
         }
@@ -32,21 +32,11 @@ const initEvents = () => {
 
 const hideImageUploadDiv = () => {
     console.log('hideImageUploadDiv()');
-    $('.img_3').hide();
-    $('.img_4').hide();
-    $('.img_5').hide();
-    $('.img_6').hide();
-    $('.img_7').hide();
-    $('.img_8').hide();
+    $('.img_box2').hide();
 }
 const showImageUploadDiv = () => {
     console.log('showImageUploadDiv()');
-    $('.img_3').show();
-    $('.img_4').show();
-    $('.img_5').show();
-    $('.img_6').show();
-    $('.img_7').show();
-    $('.img_8').show();
+    $('.img_box2').show();
 }
 const imageUploadCheck = () => {
     console.log('imageUploadCheck()');
@@ -54,7 +44,7 @@ const imageUploadCheck = () => {
         return this.files.length > 0;
     }).length;
 
-    if (uploadedFiles >= 2) {
+    if (uploadedFiles >= 4) {
         if (window.confirm('제품 이미지를 더 입력하시겠습니까?')) {
             showImageUploadDiv();
         }

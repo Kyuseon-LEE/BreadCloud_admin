@@ -70,6 +70,49 @@ const uploads = {
             });
         };
     },
+
+    UPLOAD_BREAD_DETAIL_IMG : () => {
+        const upload = multer({
+            storage: multer.memoryStorage(),
+            limits: { fileSize: 100 * 1024 * 1024 },
+        });
+
+        return async (req, res, next) => {
+            await upload.single('upload')(req, res, async (err) => {
+                if (err) return next(err);
+
+                const sftp = new SFTPClient();
+
+                try {
+                    await sftp.connect({
+                        host: process.env.SFTP_HOST,
+                        port: 22,
+                        username: process.env.SFTP_USER,
+                        password: process.env.SFTP_PASSWORD,
+                    });
+
+                    if (req.file) {
+                        const uuid = uuid4();
+                        const extName = path.extname(req.file.originalname);
+                        const remoteFileName = `${uuid}${extName}`;
+                        const remoteFilePath = `/home/bread/${remoteFileName}`;
+
+                        // Buffer를 사용하여 파일을 SFTP 서버로 전송
+                        await sftp.put(req.file.buffer, remoteFilePath);
+
+                        // 파일의 URL 형식 경로를 저장
+                        req.filePath = `http://breadcloud.ddns.net/bread/${remoteFileName}`;
+                    }
+
+                    await sftp.end();
+                    next();
+                } catch (sftpErr) {
+                    await sftp.end();
+                    return next(sftpErr);
+                }
+            });
+        };
+    }
 };
 
 
