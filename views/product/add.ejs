@@ -16,18 +16,18 @@
         </div>
 
         <div class="add_form">
-            <form action="/product/add_confirm" name="product_add_form" method="post">
-                <div class="test">
+            <form action="/product/add_confirm" name="product_add_form" method="post" enctype="multipart/form-data">
+                <div class="input_box">
                     <input type="text" name="b_name" required>
                     <label>상품이름</label>
                     <span></span>
                 </div>
-                <div class="test">
+                <div class="input_box">
                     <input type="text" name="b_price" required>
                     <label>상품 가격</label>
                     <span></span>
                 </div>
-                <div class="test">
+                <div class="input_box">
                     <select name="b_category" required>
                         <option>-- 카테고리 --</option>
                         <%
@@ -41,7 +41,7 @@
                     <label>카테고리 선택</label>
                     <span></span>
                 </div>
-                <div class="test">
+                <div class="input_box">
                     <select name="al_no" required>
                         <option>-- 알러지 선택 --</option>
                         <%
@@ -55,22 +55,22 @@
                     <label>알레르기 정보</label>
                     <span></span>
                 </div>
-                <div class="test">
+                <div class="input_box">
                     <input type="text" name="b_weight" required>
                     <label>상품 무게</label>
                     <span></span>
                 </div>
-                <div class="test">
+                <div class="input_box">
                     <input type="number" name="b_used_limit" required>
                     <label>소비 기한</label>
                     <span></span>
                 </div>
-                <div class="test">
+                <div class="input_box">
                     <input type="datetime-local" name="b_made_date" required>
                     <label>상품 제조일</label>
                     <span></span>
                 </div>
-                <div class="test">
+                <div class="input_box">
                     <select name="sm_no" required>
                         <option>-- 보관 방법 선택 --</option>
                         <%
@@ -84,34 +84,72 @@
                     <label>보관 방법</label>
                     <span></span>
                 </div>
-                <div class="test">
+                <div class="input_box">
                     <input type="text" name="b_origin" required>
                     <label>원산지</label>
                     <span></span>
                 </div>
-                <div class="test">
+                <div class="input_box">
                     <input type="number" name="b_limit_sales_count" required>
                     <label>1인 최대 구매수량</label>
                     <span></span>
                 </div>
-                <div class="test">
+                <div class="input_box">
                     <input type="number" name="b_inventory" required>
                     <label>재고량</label>
                     <span></span>
                 </div>
-                <div class="test">
-                    <input type="file" name="img1">
-                    <input type="file" name="img2">
-                    <input type="file" name="img3">
-                    <input type="file" name="img4">
-                    <input type="file" name="img5">
-                    <input type="file" name="img6">
-                    <input type="file" name="img7">
-                    <input type="file" name="img8">
+
+                <p>제품사진을 등록해주세요 (필수 2개 이상)</p>
+
+                <div class="image_uploads">
+                    <div class="img_box img_1">
+                        <div class="img_add">제품 사진등록</div>
+                        <input type="file" name="b_img_name1" class="file_input" accept="image/*">
+                    </div>
+                    <div class="img_box img_2">
+                        <div class="img_add">제품 사진등록</div>
+                        <input type="file" name="b_img_name2" class="file_input" accept="image/*">
+                    </div>
+                    <div class="img_box img_3">
+                        <div class="img_add">제품 사진등록</div>
+                        <input type="file" name="b_img_name3" class="file_input" accept="image/*">
+                    </div>
+                    <div class="img_box img_4">
+                        <div class="img_add">제품 사진등록</div>
+                        <input type="file" name="b_img_name4" class="file_input" accept="image/*">
+                    </div>
+                    <div class="img_box img_4">
+                        <div class="img_add">제품 사진등록</div>
+                        <input type="file" name="b_img_name5" class="file_input" accept="image/*">
+                    </div>
+                    <div class="img_box img_5">
+                        <div class="img_add">제품 사진등록</div>
+                        <input type="file" name="b_img_name6" class="file_input" accept="image/*">
+                    </div>
+                    <div class="img_box img_6">
+                        <div class="img_add">제품 사진등록</div>
+                        <input type="file" name="b_img_name7" class="file_input" accept="image/*">
+                    </div>
+                    <div class="img_box img_7">
+                        <div class="img_add">제품 사진등록</div>
+                        <input type="file" name="b_img_name8" class="file_input" accept="image/*">
+                    </div>
+                    <div class="img_box img_8">
+                        <div class="img_add">제품 사진등록</div>
+                        <input type="file" name="b_img_name8" class="file_input" accept="image/*">
+                    </div>
+
+                </div>
+
+                <p>디테일 이미지를 등록해주세요(필수)</p>
+                <div class="img_box">
+                    <div class="img_add">디테일 이미지</div>
+                    <input type="file" name="b_detail_img_name" class="file_input" accept="image/*">
                 </div>
                 <div class="button_group">
-                    <button>등록</button>
-                    <button>취소</button>
+                    <button type="submit">등록</button>
+                    <button type="button">취소</button>
                 </div>
             </form>
         </div>

@@ -25,7 +25,7 @@ form {
     gap: 20px;
 }
 
-.test {
+.input_box {
     position: relative;
     width: 300px;
     margin-left: 50px;
@@ -122,4 +122,73 @@ select::after {
     transform: translateY(-50%);
     pointer-events: none;
     color: #aaaaaa;
+}
+
+
+.image_uploads {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.img_box {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    text-align: center;
+    border: 1px dashed #dadada;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s;
+    background-color: #fafafa;
+}
+
+.img_box:hover {
+    border-color: #4a90e2;
+    background-color: #f0f8ff;
+}
+
+.img_add {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #888;
+    font-size: 14px;
+}
+
+.file_input {
+    display: none;
+}
+
+.button_group {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.button_group button {
+    padding: 10px 20px;
+    font-size: 16px;
+    color: #fff;
+    background-color: #4a90e2;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.button_group button:hover {
+    background-color: #357ABD;
+}
+
+.button_group button[type="button"] {
+    background-color: #ccc;
+}
+
+.button_group button[type="button"]:hover {
+    background-color: #999;
 }

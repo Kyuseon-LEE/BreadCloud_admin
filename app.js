@@ -37,6 +37,10 @@ app.use('/', homeRouter);
 app.use('/member', memberRouter);
 app.use('/product', productRouter);
 
+
+//test
+app.use('/uploads', express.static(path.join('c:\\bread\\upload')));
+
 app.listen(3001, ()=> {
   console.log('Running ON PORT 3001');
 });
