@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <%- include('../include/title.ejs') %>
     <link rel="stylesheet" href="/css/product/list.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="/js/product/list.js"></script>
+
 </head>
 <body>
 <%- include('../include/header.ejs') %>
@@ -49,8 +52,8 @@
             <div class="sort-group">
                 <span class="sort-title" data-toggle="dropdown">번호순</span>
                 <div class="dropdown-content">
-                    <a href="#none" class="sort-option" data-filter="number:asc">번호 오름차순</a>
-                    <a href="#none" class="sort-option" data-filter="number:desc">번호 내림차순</a>
+                    <a href="#none" class="sort-option" data-filter="no:asc">번호 오름차순</a>
+                    <a href="#none" class="sort-option" data-filter="no:desc">번호 내림차순</a>
                 </div>
             </div>
 
@@ -73,8 +76,8 @@
             <div class="sort-group">
                 <span class="sort-title" data-toggle="dropdown">별점순</span>
                 <div class="dropdown-content">
-                    <a href="#none" class="sort-option" data-filter="rating:high">별점 높은순</a>
-                    <a href="#none" class="sort-option" data-filter="rating:low">별점 낮은순</a>
+                    <a href="#none" class="sort-option" data-filter="rank:high">별점 높은순</a>
+                    <a href="#none" class="sort-option" data-filter="rank:low">별점 낮은순</a>
                 </div>
             </div>
 
@@ -89,8 +92,8 @@
             <div class="sort-group">
                 <span class="sort-title" data-toggle="dropdown">재고순</span>
                 <div class="dropdown-content">
-                    <a href="#none" class="sort-option" data-filter="stock:high">재고 많은순</a>
-                    <a href="#none" class="sort-option" data-filter="stock:low">재고 적은순</a>
+                    <a href="#none" class="sort-option" data-filter="inventory:high">재고 많은순</a>
+                    <a href="#none" class="sort-option" data-filter="inventory:low">재고 적은순</a>
                 </div>
             </div>
 
@@ -131,38 +134,6 @@
             </tr>
         </thead>
         <tbody>
-
-                <%
-                    for(let i = 0; i < breads.length; i++) {
-                %>
-                <tr>
-                    <td><input type="checkbox"></td>
-                    <td class="name_cell"><%= breads[i].B_NO %></td>
-                    <td><span class="b_name">
-                            <%= breads[i].B_NAME %>
-                        </span>
-                        <img class="b_img" src="<%= breads[i].B_IMG_NAME1 %>">
-                    </td>
-                    <td><%= breads[i].B_PRICE %>원</td>
-                    <td><%= new Date(breads[i].B_REG_DATE).toLocaleString() %></td>
-                    <td><%= new Date(breads[i].B_MOD_DATE).toLocaleString() %></td>
-                    <td>0</td>
-                    <td>정상</td>
-                    <td>0</td>
-                    <td>0</td>
-                    <td>
-                        <%= breads[i].B_RANK %>점
-                    </td>
-                    <td>담기</td>
-                    <td>
-                        <%= breads[i].B_INVENTORY %>개
-                    </td>
-                </tr>
-                <%
-                    }
-                %>
-
-
         </tbody>
     </table>
 </article>
