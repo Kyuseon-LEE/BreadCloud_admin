@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <%- include('../include/title.ejs') %>
+    <link rel="stylesheet" href="/css/product/list.css">
+</head>
+<body>
+<%- include('../include/header.ejs') %>
+<%- include('../include/nav.ejs') %>
+<article>
+    <div class="search-container">
+
+
+        <div class="search-bar">
+            <input type="text" name="search" placeholder="검색어를 입력하세요">
+            <button>검색</button>
+            <button>초기화</button>
+        </div>
+    </div>
+
+    <div class="menu-tab">
+        <div>전체</div>
+        <div>정상</div>
+        <div>품절</div>
+        <div>숨김</div>
+    </div>
+
+    <div class="sort-menu">
+        <div class="items-per-page">
+            <label for="items-per-page">페이지 당 항목 수:</label>
+            <select id="items-per-page">
+                <option value="10">10</option>
+                <option value="20">20</option>
+                <option value="30">30</option>
+            </select>
+        </div>
+
+        <div class="sort-options">
+            <div class="sort-group">
+                <span class="sort-title" data-toggle="dropdown">카테고리</span>
+                <div class="dropdown-content">
+                    <a href="#none" class="sort-option" data-filter="category:bread">빵</a>
+                    <a href="#none" class="sort-option" data-filter="category:sandwich">샌드위치</a>
+                    <a href="#none" class="sort-option" data-filter="category:cake">케이크</a>
+                </div>
+            </div>
+
+            <div class="sort-group">
+                <span class="sort-title" data-toggle="dropdown">번호순</span>
+                <div class="dropdown-content">
+                    <a href="#none" class="sort-option" data-filter="number:asc">번호 오름차순</a>
+                    <a href="#none" class="sort-option" data-filter="number:desc">번호 내림차순</a>
+                </div>
+            </div>
+
+            <div class="sort-group">
+                <span class="sort-title" data-toggle="dropdown">가격순</span>
+                <div class="dropdown-content">
+                    <a href="#none" class="sort-option" data-filter="price:high">높은 가격순</a>
+                    <a href="#none" class="sort-option" data-filter="price:low">낮은 가격순</a>
+                </div>
+            </div>
+
+            <div class="sort-group">
+                <span class="sort-title" data-toggle="dropdown">판매순</span>
+                <div class="dropdown-content">
+                    <a href="#none" class="sort-option" data-filter="sales:high">판매량 많은순</a>
+                    <a href="#none" class="sort-option" data-filter="sales:low">판매량 적은순</a>
+                </div>
+            </div>
+
+            <div class="sort-group">
+                <span class="sort-title" data-toggle="dropdown">별점순</span>
+                <div class="dropdown-content">
+                    <a href="#none" class="sort-option" data-filter="rating:high">별점 높은순</a>
+                    <a href="#none" class="sort-option" data-filter="rating:low">별점 낮은순</a>
+                </div>
+            </div>
+
+            <div class="sort-group">
+                <span class="sort-title" data-toggle="dropdown">주문순</span>
+                <div class="dropdown-content">
+                    <a href="#none" class="sort-option" data-filter="orders:high">주문량 많은순</a>
+                    <a href="#none" class="sort-option" data-filter="orders:low">주문량 적은순</a>
+                </div>
+            </div>
+
+            <div class="sort-group">
+                <span class="sort-title" data-toggle="dropdown">재고순</span>
+                <div class="dropdown-content">
+                    <a href="#none" class="sort-option" data-filter="stock:high">재고 많은순</a>
+                    <a href="#none" class="sort-option" data-filter="stock:low">재고 적은순</a>
+                </div>
+            </div>
+
+            <div class="sort-group">
+                <span class="sort-title" data-toggle="dropdown">수정일</span>
+                <div class="dropdown-content">
+                    <a href="#none" class="sort-option" data-filter="edit:recent">최신순</a>
+                    <a href="#none" class="sort-option" data-filter="edit:oldest">오래된순</a>
+                </div>
+            </div>
+
+            <div class="sort-group">
+                <span class="sort-title" data-toggle="dropdown">등록일</span>
+                <div class="dropdown-content">
+                    <a href="#none" class="sort-option" data-filter="register:recent">최신순</a>
+                    <a href="#none" class="sort-option" data-filter="register:oldest">오래된순</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>선택</th>
+                <th>번호</th>
+                <th>상품명</th>
+                <th>판매가</th>
+                <th>상품 등록일</th>
+                <th>상품 수정일</th>
+                <th>적립금</th>
+                <th>상태</th>
+                <th>주문</th>
+                <th>판매</th>
+                <th>별점</th>
+                <th>담기</th>
+                <th>재고</th>
+            </tr>
+        </thead>
+        <tbody>
+
+                <%
+                    for(let i = 0; i < breads.length; i++) {
+                %>
+                <tr>
+                    <td><input type="checkbox"></td>
+                    <td class="name_cell"><%= breads[i].B_NO %></td>
+                    <td><span class="b_name">
+                            <%= breads[i].B_NAME %>
+                        </span>
+                        <img class="b_img" src="<%= breads[i].B_IMG_NAME1 %>">
+                    </td>
+                    <td><%= breads[i].B_PRICE %>원</td>
+                    <td><%= new Date(breads[i].B_REG_DATE).toLocaleString() %></td>
+                    <td><%= new Date(breads[i].B_MOD_DATE).toLocaleString() %></td>
+                    <td>0</td>
+                    <td>정상</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>
+                        <%= breads[i].B_RANK %>점
+                    </td>
+                    <td>담기</td>
+                    <td>
+                        <%= breads[i].B_INVENTORY %>개
+                    </td>
+                </tr>
+                <%
+                    }
+                %>
+
+
+        </tbody>
+    </table>
+</article>
+<%- include('../include/footer.ejs') %>
+</body>
+
+</html>
