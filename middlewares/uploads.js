@@ -30,7 +30,7 @@ const uploads = {
                 try {
                     await sftp.connect({
                         host: process.env.SFTP_HOST,
-                        port: 22,
+                        port: process.env.SFTP_PORT,
                         username: process.env.SFTP_USER,
                         password: process.env.SFTP_PASSWORD,
                     });

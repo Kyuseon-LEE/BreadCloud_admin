@@ -13,12 +13,15 @@
 <%- include('../include/nav.ejs') %>
 <article>
     <div class="search-container">
-
-
         <div class="search-bar">
-            <input type="text" name="search" placeholder="검색어를 입력하세요">
+            <input type="text" name="search" placeholder="검색어를 입력하세요" id="searchInput">
+            <div id="search_list">
+                <ul id="search_item">
+                    <!-- 검색 결과 항목 -->
+                </ul>
+            </div>
             <button>검색</button>
-            <button>초기화</button>
+            <button type="reset">초기화</button>
         </div>
     </div>
 
@@ -33,7 +36,7 @@
         <div class="items-per-page">
             <label for="items-per-page">페이지 당 항목 수:</label>
             <select id="items-per-page">
-                <option value="10">10</option>
+                <option value="10" selected>10</option>
                 <option value="20">20</option>
                 <option value="30">30</option>
             </select>
@@ -43,73 +46,73 @@
             <div class="sort-group">
                 <span class="sort-title" data-toggle="dropdown">카테고리</span>
                 <div class="dropdown-content">
-                    <a href="#none" class="sort-option" data-filter="category:bread">빵</a>
-                    <a href="#none" class="sort-option" data-filter="category:sandwich">샌드위치</a>
-                    <a href="#none" class="sort-option" data-filter="category:cake">케이크</a>
+                    <a href="#none" class="sort-option" data-filter="category:1">빵</a>
+                    <a href="#none" class="sort-option" data-filter="category:3">샌드위치</a>
+                    <a href="#none" class="sort-option" data-filter="category:2">케이크</a>
                 </div>
             </div>
 
             <div class="sort-group">
                 <span class="sort-title" data-toggle="dropdown">번호순</span>
                 <div class="dropdown-content">
-                    <a href="#none" class="sort-option" data-filter="no:asc">번호 오름차순</a>
-                    <a href="#none" class="sort-option" data-filter="no:desc">번호 내림차순</a>
+                    <a href="#none" class="sort-option" data-filter="no:asc">번호 오름차순▲</a>
+                    <a href="#none" class="sort-option" data-filter="no:desc">번호 내림차순▼</a>
                 </div>
             </div>
 
             <div class="sort-group">
                 <span class="sort-title" data-toggle="dropdown">가격순</span>
                 <div class="dropdown-content">
-                    <a href="#none" class="sort-option" data-filter="price:high">높은 가격순</a>
-                    <a href="#none" class="sort-option" data-filter="price:low">낮은 가격순</a>
+                    <a href="#none" class="sort-option" data-filter="price:high">높은 가격순▲</a>
+                    <a href="#none" class="sort-option" data-filter="price:low">낮은 가격순▼</a>
                 </div>
             </div>
 
             <div class="sort-group">
                 <span class="sort-title" data-toggle="dropdown">판매순</span>
                 <div class="dropdown-content">
-                    <a href="#none" class="sort-option" data-filter="sales:high">판매량 많은순</a>
-                    <a href="#none" class="sort-option" data-filter="sales:low">판매량 적은순</a>
+                    <a href="#none" class="sort-option" data-filter="sales:high">판매량 많은순▲</a>
+                    <a href="#none" class="sort-option" data-filter="sales:low">판매량 적은순▼</a>
                 </div>
             </div>
 
             <div class="sort-group">
                 <span class="sort-title" data-toggle="dropdown">별점순</span>
                 <div class="dropdown-content">
-                    <a href="#none" class="sort-option" data-filter="rank:high">별점 높은순</a>
-                    <a href="#none" class="sort-option" data-filter="rank:low">별점 낮은순</a>
+                    <a href="#none" class="sort-option" data-filter="rank:high">별점 높은순▲</a>
+                    <a href="#none" class="sort-option" data-filter="rank:low">별점 낮은순▼</a>
                 </div>
             </div>
 
             <div class="sort-group">
                 <span class="sort-title" data-toggle="dropdown">주문순</span>
                 <div class="dropdown-content">
-                    <a href="#none" class="sort-option" data-filter="orders:high">주문량 많은순</a>
-                    <a href="#none" class="sort-option" data-filter="orders:low">주문량 적은순</a>
+                    <a href="#none" class="sort-option" data-filter="orders:high">주문량 많은순▲</a>
+                    <a href="#none" class="sort-option" data-filter="orders:low">주문량 적은순▼</a>
                 </div>
             </div>
 
             <div class="sort-group">
                 <span class="sort-title" data-toggle="dropdown">재고순</span>
                 <div class="dropdown-content">
-                    <a href="#none" class="sort-option" data-filter="inventory:high">재고 많은순</a>
-                    <a href="#none" class="sort-option" data-filter="inventory:low">재고 적은순</a>
+                    <a href="#none" class="sort-option" data-filter="inventory:high">재고 많은순▲</a>
+                    <a href="#none" class="sort-option" data-filter="inventory:low">재고 적은순▼</a>
                 </div>
             </div>
 
             <div class="sort-group">
                 <span class="sort-title" data-toggle="dropdown">수정일</span>
                 <div class="dropdown-content">
-                    <a href="#none" class="sort-option" data-filter="edit:recent">최신순</a>
-                    <a href="#none" class="sort-option" data-filter="edit:oldest">오래된순</a>
+                    <a href="#none" class="sort-option" data-filter="edit:recent">최신순▲</a>
+                    <a href="#none" class="sort-option" data-filter="edit:oldest">오래된순▼</a>
                 </div>
             </div>
 
             <div class="sort-group">
                 <span class="sort-title" data-toggle="dropdown">등록일</span>
                 <div class="dropdown-content">
-                    <a href="#none" class="sort-option" data-filter="register:recent">최신순</a>
-                    <a href="#none" class="sort-option" data-filter="register:oldest">오래된순</a>
+                    <a href="#none" class="sort-option" data-filter="register:recent">최신순▲</a>
+                    <a href="#none" class="sort-option" data-filter="register:oldest">오래된순▼</a>
                 </div>
             </div>
         </div>
@@ -131,11 +134,19 @@
                 <th>별점</th>
                 <th>담기</th>
                 <th>재고</th>
+                <th>상품 수정</th>
+                <th>상품 삭제</th>
             </tr>
         </thead>
         <tbody>
         </tbody>
     </table>
+
+    <div id="pagination" class="pagination">
+        <button id="prev-page" class="page-button">이전</button>
+        <span id="page-numbers"></span>
+        <button id="next-page" class="page-button">다음</button>
+    </div>
 </article>
 <%- include('../include/footer.ejs') %>
 </body>
