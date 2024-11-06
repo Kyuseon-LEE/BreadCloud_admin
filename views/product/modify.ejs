@@ -53,7 +53,11 @@
                                     <%
                                     for(let i = 0; i < selectData.category.length; i++) {
                                     %>
-                                        <option value="<%= selectData.category[i].BC_NO%>"><%= selectData.category[i].BC_NAME%></option>
+                                        <option value="<%= selectData.category[i].BC_NO%>"
+                                        <% if(selectData.category[i].BC_NO === Number(currentItem.B_CATEGORY)) { %>
+                                                selected
+                                                <% } %>>
+                                            <%= selectData.category[i].BC_NAME%></option>
                                     <%
                                     }
                                     %>
@@ -68,7 +72,13 @@
                                     <%
                                     for(let i = 0; i < selectData.allergy.length; i++) {
                                     %>
-                                        <option value="<%= selectData.allergy[i].AL_NO%>"><%= selectData.allergy[i].AL_NAME%></option>
+                                        <option value="<%= selectData.allergy[i].AL_NO%>"
+                                        <%
+                                        if (selectData.allergy[i].AL_NO === Number(currentItem.AL_NO)) {
+                                        %>
+                                            selected
+                                                <% } %>>
+                                            <%= selectData.allergy[i].AL_NAME%></option>
                                     <%
                                     }
                                     %>
@@ -99,7 +109,13 @@
                                     <%
                                     for(let i = 0; i < selectData.method.length; i++) {
                                     %>
-                                        <option value="<%= selectData.method[i].SM_NO%>"><%= selectData.method[i].SM_NAME %></option>
+                                        <option value="<%= selectData.method[i].SM_NO%>"
+                                        <%
+                                        if (selectData.method[i].SM_NO === Number(currentItem.SM_NO)) {
+                                        %>
+                                            selected
+                                                <% } %>>
+                                            <%= selectData.method[i].SM_NAME %></option>
                                     <%
                                     }
                                     %>
@@ -173,7 +189,7 @@
                         <tr>
                             <td>디테일 정보</td>
                             <td>
-                                <textarea id="editor" name="b_detail_info"></textarea>
+                                <textarea id="editor" name="b_detail_info"><%- currentItem.B_DETAIL_INFO%></textarea>
                             </td>
                         </tr>
                         <tr>

@@ -1,0 +1,109 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="ko">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <%- include('../include/title.ejs') %>-->
+<!--    <link rel="stylesheet" href="/css/product/add.css">-->
+<!--    <script src="/js/product/add.js"></script>-->
+
+<!--    &lt;!&ndash; CKEDITOR&ndash;&gt;-->
+<!--    <link rel="stylesheet" href="/css/product/ckeditor.css">-->
+<!--    <link rel="stylesheet" href="https://cdn.ckeditor.com/ckeditor5/43.3.0/ckeditor5.css">-->
+
+<!--    <script type="importmap">-->
+<!--        {-->
+<!--            "imports": {-->
+<!--                "ckeditor5": "https://cdn.ckeditor.com/ckeditor5/43.3.0/ckeditor5.js",-->
+<!--                "ckeditor5/": "https://cdn.ckeditor.com/ckeditor5/43.3.0/"-->
+<!--            }-->
+<!--        }-->
+<!--    </script>-->
+<!--    <script type="module" src="/js/product/ckeditor.js"></script>-->
+<!--</head>-->
+<!--<body>-->
+<!--<%- include('../include/header.ejs') %>-->
+<!--<%- include('../include/nav.ejs') %>-->
+<!--<article>-->
+
+<!--    <div class="article_wrap">-->
+<!--        <% if (selectedBread) { %>-->
+<!--        <div class="product_container">-->
+<!--            <div class="img">-->
+<!--                <% if (selectedBread.B_IMG_NAME1) { %>-->
+<!--                    <img id="thum_main" class="thum_main" src="<%= selectedBread.B_IMG_NAME1 %>" alt="<%= selectedBread.B_NAME %>">-->
+<!--                <% } %>-->
+
+<!--                <div class="thum_wrap">-->
+<!--                    <% if (selectedBread.B_IMG_NAME1) { %>-->
+<!--                        <img class="thum" src="<%= selectedBread.B_IMG_NAME1 %>" alt="<%= selectedBread.B_NAME %>" onclick="changeMainImage(this)">-->
+<!--                    <% } %>-->
+<!--                    <% if (selectedBread.B_IMG_NAME2) { %>-->
+<!--                        <img class="thum" src="<%= selectedBread.B_IMG_NAME2 %>" alt="<%= selectedBread.B_NAME %>" onclick="changeMainImage(this)">-->
+<!--                    <% } %>-->
+<!--                    <% if (selectedBread.B_IMG_NAME3) { %>-->
+<!--                        <img class="thum" src="<%= selectedBread.B_IMG_NAME3 %>" alt="<%= selectedBread.B_NAME %>" onclick="changeMainImage(this)">-->
+<!--                    <% } %>-->
+<!--                    <% if (selectedBread.B_IMG_NAME4) { %>-->
+<!--                        <img class="thum" src="<%= selectedBread.B_IMG_NAME4 %>" alt="<%= selectedBread.B_NAME %>" onclick="changeMainImage(this)">-->
+<!--                    <% } %>-->
+<!--                    <% if (selectedBread.B_IMG_NAME5) { %>-->
+<!--                        <img class="thum" src="<%= selectedBread.B_IMG_NAME5 %>" alt="<%= selectedBread.B_NAME %>" onclick="changeMainImage(this)">-->
+<!--                    <% } %>-->
+<!--                    <% if (selectedBread.B_IMG_NAME6) { %>-->
+<!--                        <img class="thum" src="<%= selectedBread.B_IMG_NAME6 %>" alt="<%= selectedBread.B_NAME %>" onclick="changeMainImage(this)">-->
+<!--                    <% } %>-->
+<!--                    <% if (selectedBread.B_IMG_NAME7) { %>-->
+<!--                        <img class="thum" src="<%= selectedBread.B_IMG_NAME7 %>" alt="<%= selectedBread.B_NAME %>" onclick="changeMainImage(this)">-->
+<!--                    <% } %>-->
+<!--                    <% if (selectedBread.B_IMG_NAME8) { %>-->
+<!--                        <img class="thum" src="<%= selectedBread.B_IMG_NAME8 %>" alt="<%= selectedBread.B_NAME %>" onclick="changeMainImage(this)">-->
+<!--                    <% } %>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="product_info">-->
+<!--                <h1><%= selectedBread.B_NAME %></h1>-->
+<!--                <p><span>상품종류 </span><%= selectedBread.BC_NAME %></p>-->
+<!--                <p><span>판매가 </span><%= Number(selectedBread.B_PRICE).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) %></p>-->
+<!--                <p><span>국내·해외배송 </span>국내배송</p>-->
+<!--                <p><span>배송방법 </span>택배</p>-->
+<!--                <p><span>배송비 </span>2,500원(20,000원 이상 구매 시 무료)</p>-->
+
+<!--                <p class="min">(최소주문수량 1개 이상)</p>-->
+
+<!--                <div class="price_info">-->
+<!--                    <p><%= selectedBread.B_NAME %></p>-->
+
+<!--                    <span id="base_price" style="display: none;"><%= selectedBread.B_PRICE %></span>-->
+<!--                    <input type="hidden" id="max_quantity" value="<%= selectedBread.B_LIMIT_SALES_COUNT %>">-->
+
+<!--                    <div class="quantity_control">-->
+<!--                        <button onclick="changeQuantity(-1)">-</button>-->
+<!--                        <input type="number" id="quantity" value="1" min="1" readonly />-->
+<!--                        <button onclick="changeQuantity(1)">+</button>-->
+<!--                        <p id="total_price"><%= Number(selectedBread.B_PRICE).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) %></p>-->
+<!--                    </div>-->
+<!--                    <%if(selectedBread.B_NAME !== undefined) %>-->
+<!--                    <div class="total_price">-->
+<!--                        <h3 class="price" id="total_price"><%= Number(selectedBread.B_PRICE).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) %></h3>-->
+<!--                        <h2 class="total">TOTAL</h2>-->
+<!--                    </div>-->
+<!--                    <div class="buy">-->
+<!--                        <p><a href="#none">BUY IT NOW</a></p>-->
+<!--                        <p><a href="#none">CART</a></p>-->
+<!--                        <p><a href="#none">WISH LIST</a></p>-->
+<!--                    </div>-->
+
+<!--                </div>-->
+<!--            </div>-->
+
+<!--            <% } else { %>-->
+<!--                <p>상품 정보를 불러올 수 없습니다.</p>-->
+<!--            <% } %>-->
+
+<!--        </div>-->
+
+<!--</article>-->
+<!--<%- include('../include/footer.ejs') %>-->
+<!--</body>-->
+
+<!--</html>-->

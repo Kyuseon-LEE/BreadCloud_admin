@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <%- include('../include/title.ejs') %>
+    <link rel="stylesheet" href="/css/board/write.css">
+
+    <!-- CKEDITOR-->
+    <link rel="stylesheet" href="/css/product/ckeditor.css">
+    <link rel="stylesheet" href="https://cdn.ckeditor.com/ckeditor5/43.3.0/ckeditor5.css">
+
+    <script type="importmap">
+        {
+            "imports": {
+                "ckeditor5": "https://cdn.ckeditor.com/ckeditor5/43.3.0/ckeditor5.js",
+                "ckeditor5/": "https://cdn.ckeditor.com/ckeditor5/43.3.0/"
+            }
+        }
+    </script>
+    <script type="module" src="/js/product/ckeditor.js"></script>
+</head>
+<body>
+<%- include('../include/header.ejs') %>
+<%- include('../include/nav.ejs') %>
+<article>
+    <div class="board-wrap">
+        <div class="word">
+            공지사항 등록
+        </div>
+
+        <div class="write-box">
+            <form action="/board/write_confirm" name="board_write_form" method="post" enctype="multipart/form-data">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>제목</td>
+                            <td>
+                                <input type="text" id="title" name="bd_title" placeholder="제목을 입력해주세요.">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>내용</td>
+                            <td>
+                                <textarea id="editor" name="bd_body"></textarea>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>첨부파일</td>
+                            <td>
+                                <input type="file" name="attach_files">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>첨부파일2</td>
+                            <td>
+                                <input type="file" name="attach_files">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <button type="submit">등록</button>
+                                <button>초기화</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </form>
+        </div>
+    </div>
+
+</article>
+<%- include('../include/footer.ejs') %>
+</body>
+
+</html>

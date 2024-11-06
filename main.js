@@ -5,6 +5,7 @@ const main = express();
 const homeRouter = require('./routes/homeRouter');
 const memberRouter = require('./routes/memberRouter');
 const productRouter = require('./routes/prodcutRouter');
+const boardRouter = require('./routes/boardRouter');
 const session = require("express-session");
 const Memorystore = require('memorystore')(session);
 const compression = require('compression');
@@ -36,6 +37,7 @@ main.use(express.static(path.join(__dirname, 'public')));
 main.use('/', homeRouter);
 main.use('/member', memberRouter);
 main.use('/product', productRouter);
+main.use('/board', boardRouter);
 
 
 //test
