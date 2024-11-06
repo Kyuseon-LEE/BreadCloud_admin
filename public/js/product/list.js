@@ -1,6 +1,6 @@
 let filters = {};
 let currentPage = 1;
-
+let cachedData  = {};
 
 $(document).ready(async function () {
     console.log('document is ready');
@@ -8,48 +8,79 @@ $(document).ready(async function () {
     const itemsPerPage = $('#items-per-page').val();
     await getDefaultData(currentPage, itemsPerPage);
 
-    await initEvents()
+    await initEvents();
 
 });
 
 const initEvents = async () => {
 
-
     // 페이지네이션 버튼 클릭 핸들러
     $('#prev-page').on('click', async function() {
         if (currentPage > 1) {
             currentPage--;
-            const itemsPerPage = $('#items-per-page').val();
-            await getDefaultData(currentPage, itemsPerPage);
+
+            if (cachedData[currentPage]) {
+                updateTable(cachedData[currentPage]);
+            } else {
+                const itemsPerPage = $('#items-per-page').val();
+                await getDefaultData(currentPage, itemsPerPage);
+            }
+
+            renderPagination(Object.keys(cachedData).length);
+            scrollUp();
         }
     });
 
+    // 넥스트 버튼 클릭핸들
     $('#next-page').on('click', async function() {
+        currentPage++;
         const itemsPerPage = $('#items-per-page').val();
-        const totalPages = await getBreadListCount(); // 총 페이지 수 가져오기
-        if (currentPage < totalPages) {
-            currentPage++;
+
+        if (cachedData[currentPage]) {
+            updateTable(cachedData[currentPage]);
+        } else {
             await getDefaultData(currentPage, itemsPerPage);
         }
+
+        renderPagination(Object.keys(cachedData).length);
+        scrollUp();
     });
 
-    // 정렬옵션 클릭 핸들
+    // 정렬버튼 클릭 핸들
     $('.sort-option').on('click', async function (e) {
         e.preventDefault();
+        
+        filters = { category: filters.category || null };
 
-        $(this).closest('.dropdown-content').find('.sort-option').removeClass('active');
-        $(this).addClass('active');
-
-        // 클릭된 필터를 저장
         const [key, value] = $(this).data('filter').split(":");
+        
+        if ($(this).closest('.category-options').length > 0) {
+            $('.category-options .sort-option').removeClass('active');
+            
+            $(this).addClass('active');
 
-        // 현재 필터를 업데이트
-        filters[key] = value;
 
-        // 페이지 번호를 초기화 (기본적으로 첫 페이지로 설정)
+            filters.category = value;
+        } else {
+            const ascOption = $(this).closest('.sort-group').find('.asc');
+            const descOption = $(this).closest('.sort-group').find('.desc');
+
+            if ($(this).hasClass('asc')) {
+                ascOption.hide();
+                descOption.show();
+            } else {
+                descOption.hide();
+                ascOption.show();
+            }
+            
+            $('.sort-options .sort-option').removeClass('active');
+            $(this).addClass('active');
+            
+            filters[key] = value;
+        }
+
+        // 페이지 번호 초기화
         currentPage = 1;
-
-        // 쿼리 문자열 생성
         const itemsPerPage = $('#items-per-page').val();
         const queryString = new URLSearchParams({
             ...filters,
@@ -60,6 +91,7 @@ const initEvents = async () => {
         try {
             const response = await axios.get(`/product/sorted_list?${queryString}`);
             const { items, totalPages } = response.data;
+
             if (items !== 'DB_ERROR') {
                 updateTable(items);
                 renderPagination(totalPages);
@@ -72,44 +104,66 @@ const initEvents = async () => {
     });
 
     // 검색 핸들
+    let searchTimeout;
     $('input[name="search"]').on('input', function (e) {
-        let query = e.target.value;
+        clearTimeout(searchTimeout);
+
+        const query = e.target.value.trim();
+        console.log(query);
 
         if (!query) {
-            // 검색어가 없으면 검색 결과 숨김 및 기존 결과 지우기
             $('#search_item').empty();
             $('#search_list').hide();
             return;
         }
 
-        axios.get(`/product/product_search?query=${encodeURIComponent(query)}`)
-            .then(res => {
-                console.log(res);
-                if (res !== undefined && res.data.length > 0) {
+        searchTimeout = setTimeout(() => {
+            axios.get(`/product/product_search?query=${encodeURIComponent(query)}`)
+                .then(res => {
+                    console.log(res);
+                    if (res !== undefined && res.data.length > 0) {
+                        $('#search_item').empty();
 
-                    // 기존 검색 결과 지우기
-                    $('#search_item').empty();
+                        res.data.forEach(item => {
+                            $('#search_item').append(`<li data-b_no="${item.B_NO}">${item.B_NAME}</li>`);
+                        });
 
-                    // B_NAME 목록에 표시
-                    res.data.forEach(item => {
-                        $('#search_item').append(`<li>${item.B_NAME}</li>`);
-                    });
-
-                    // 검색 결과가 있으면 #search_list 표시
-                    $('#search_list').show();
-
-                } else {
-                    // 결과값이 없으면 리스트를 비우고 숨김
-                    $('#search_item').empty();
+                        $('#search_list').show();
+                    } else {
+                        $('#search_item').empty();
+                        $('#search_list').hide();
+                    }
+                })
+                .catch(err => {
+                    console.log(err);
+                    alert('데이터를 가져오는 중 오류가 발생했습니다.');
                     $('#search_list').hide();
-                }
-            })
-            .catch(err => {
-                console.log(err);
-                alert('데이터를 가져오는중 오류가 발생했습니다.');
+                });
+        }, 300);
+    });
+
+
+    $('#search_item').on('click', 'li', function () {
+        const b_no = $(this).data('b_no'); // 클릭한 아이템의 ID 가져오기
+
+        // 아이템의 상세 정보 가져오기
+        axios.get(`/product/get_product?b_no=${encodeURIComponent(b_no)}`)
+            .then(response => {
+                const item = response.data;
+                console.log(item);
+
+                updateTable([item]);
+
+                // 검색 결과를 숨김 처리
+                $('#search_item').empty();
                 $('#search_list').hide();
+            })
+            .catch(error => {
+                console.log(error);
+                alert('아이템 상세 정보를 가져오는 중 오류가 발생했습니다.');
             });
     });
+
 
     // 상품 수정 핸들
     $('.b-modify').on('click', async function (e) {
@@ -121,20 +175,8 @@ const initEvents = async () => {
         } else {
             alert('요청이 취소되었습니다.');
         }
-    })
+    });
 
-}
-
-const getBreadListCount = async () => {
-    console.log('getBreadListCount()');
-    try {
-        const res = axios.get(`/product/bread_list_count`);
-        let data = res.data;
-        console.log('BreadListCount =>', data);
-    } catch (err) {
-        console.log(err);
-        alert('오류가 발생했습니다.');
-    }
 }
 
 async function getDefaultData(page, itemsPerPage) {
@@ -147,15 +189,21 @@ async function getDefaultData(page, itemsPerPage) {
     try {
         const response = await axios.get(`/product/sorted_list?${queryString}`);
         const data = response.data;
-        console.log('data ==>', data)
-        if (data !== 'DB_ERROR') {
-            updateTable(data.items);
-            renderPagination(data.totalPages);
-        } else {
-            alert('데이터를 불러오는 중 오류가 발생했습니다.');
+
+
+        if (data.items.length === 0 && page > 1) {
+            currentPage--;
+            alert("더 이상 페이지가 없습니다.");
+            return;
         }
+        cachedData[page] = data.items;
+
+        updateTable(data.items);
+
+        renderPagination(data.totalPages);
+
     } catch (error) {
-        console.error("Error fetching data:", error);
+        console.error("데이터를 가져오는 중 오류 발생:", error);
     }
 }
 
@@ -169,8 +217,10 @@ function renderPagination(totalPages) {
             .text(i)
             .addClass('page-number')
             .on('click', async function () {
+                // 클릭한 페이지 번호로 currentPage 업데이트
                 currentPage = i;
                 await getDefaultData(currentPage, $('#items-per-page').val());
+                renderPagination(totalPages);
             });
 
         if (i === currentPage) {
@@ -212,4 +262,12 @@ function renderPagination(totalPages) {
         `;
             tbody.appendChild(row);
         });
+}
+
+
+function scrollUp() {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth',
+    });
 }

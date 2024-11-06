@@ -10,4 +10,5 @@ router.get('/sorted_list', productController.sortedList);
 router.get('/product_search', productController.productSearch);
 router.get('/bread_list_count', productController.productListCount);
 router.get('/update', productController.productUpdate);
+router.get('/get_product', productController.getProduct);
 module.exports = router;
