@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/include/common.css">
+    <link rel="stylesheet" href="/css/include/include.css">
+    <link rel="stylesheet" href="/css/chat/chat.css">
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="/js/chat/chat.js"></script>
+    <title>Admin Chat</title>
+</head>
+<body>
+
+  <%- include('../include/header.ejs') %>
+  <%- include('../include/nav.ejs') %>
+
+  <div class="chat-container">
+    <!-- 채팅방 목록 -->
+    <div class="chat-rooms">
+      <h2>채팅방</h2>
+      <ul id="room-list">
+        <!-- 각 채팅방은 JavaScript로 동적으로 생성 -->
+      </ul>
+    </div>
+    
+    <!-- 선택된 채팅방 -->
+    <div class="chat-box">
+      <div class="chat-header">
+        <h3 id="room-title">사용자 아이디</h3>
+      </div>
+      <div id="messages" class="chat-messages">
+        <!-- 채팅 메시지 표시 영역 -->
+      </div>
+      <div class="chat-input">
+        <input type="text" id="message-input" placeholder="메시지를 입력하세요">
+        <button id="send-button">보내기</button>
+      </div>
+    </div>
+  </div>
+  <%- include('../include/footer.ejs') %>
+
+</body>
+</html>
