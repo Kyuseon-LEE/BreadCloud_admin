@@ -6,6 +6,7 @@ const homeRouter = require('./routes/homeRouter');
 const memberRouter = require('./routes/memberRouter');
 const productRouter = require('./routes/prodcutRouter');
 const chatRouter = require('./routes/chatRouter');
+const boardRouter = require('./routes/boardRouter');
 const session = require("express-session");
 const Memorystore = require('memorystore')(session);
 const compression = require('compression');
@@ -42,6 +43,7 @@ main.use('/', homeRouter);
 main.use('/member', memberRouter);
 main.use('/product', productRouter);
 main.use('/chat', chatRouter);
+main.use('/board', boardRouter);
 
 // Express 서버 설정
 const server = http.createServer(main);
