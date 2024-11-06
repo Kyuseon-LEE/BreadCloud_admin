@@ -1,3 +1,54 @@
+/* 전체 페이지 기본 설정 */
+body {
+    margin: 0;
+    padding-left: 300px;
+    transition: padding-left 0.3s;
+}
+
+/* 사이드바 */
+.sidebar {
+    width: 300px;
+    height: 100vh;
+    background-color: #333;
+    color: #fff;
+    padding: 20px;
+    box-sizing: border-box;
+    position: fixed;
+    left: 0;
+    top: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    transition: width 0.3s;
+}
+.sidebar.collapsed {
+    width: 80px;
+    padding: 20px 5px;
+    box-sizing: border-box;
+}
+.sidebar.collapsed .menu-item {
+    display: none;
+}
+/* 토글 버튼 */
+.toggle-btn {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    background-color: #444;
+    border: none;
+    color: #fff;
+    font-size: 1.2em;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+}
+
+/* 헤더 */
 .header {
     display: flex;
     height: 100px;
@@ -5,6 +56,7 @@
     justify-content: space-between;
     padding: 15px 30px;
     border-bottom: 1px solid #ccc;
+    background: #fbfbfb;
 }
 
 .header img {
@@ -23,23 +75,33 @@
     color: #bfbfbf;
 }
 
+/* 본문 내용 */
+.content-wrapper {
+    padding: 20px;
+    min-height: calc(100vh - 100px - 320px);
+}
+
+/* 푸터 */
 footer {
-    width:100%;
+    width: 100%;
     background-color: #fbfbfb;
     font-family: 'Jost', 'Noto Sans KR', sans-serif;
     font-size: 0.8em;
 }
 
+/* 푸터 내용 */
 .footer_wrap {
-    width:1400px;
-    margin:0 auto;
-    height:320px;
+    max-width: 1400px;
+    margin: 0 auto;
+    height: 320px;
     font-size: 0.9em;
-    padding-top:50px;
+    padding-top: 50px;
 }
-.bt_info img{
+
+.bt_info img {
     margin-bottom: 30px;
 }
+
 .inner_t {
     display: flex;
     justify-content: space-between;
@@ -50,8 +112,9 @@ footer {
 .info_left, .info_right {
     width: 48%;
 }
-.info_right > div{
-    float:left;
+
+.info_right > div {
+    float: left;
 }
 
 .bt_info img {
@@ -91,72 +154,39 @@ footer {
     }
 }
 
-.bt_info2{
+.bt_info2 {
     margin-top: 40px;
-    margin-left:100px;
-    margin-right:100px;
+    margin-left: 100px;
+    margin-right: 100px;
 }
-.bt_info3{
+
+.bt_info3 {
     margin-top: 40px;
 }
 
-.nav {
-    display: flex;
-    height: 50px;
-    border-bottom: 1px solid #ccc;
-    justify-content: space-around;
-    align-items: center;
-    padding: 10px 0;
-    position: relative;
-    z-index: 1;
-}
-
+/* 개별 메뉴 항목 */
 .menu-item {
-    cursor: pointer;
-    padding: 10px;
+    margin-bottom: 20px;
     font-weight: bold;
-    transition: color 0.3s ease;
 }
 
-.menu-item:hover {
-    color: #ff0000;
+.menu-item a, .submenu a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1em;
+    padding: 5px 10px;
+    border-radius: 3px;
+    display: block;
+    transition: background 0.3s ease;
 }
 
-.submenu-wrapper {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    background-color: rgba(0, 0, 0, 0.8);
-    padding: 20px 0;
-    display: flex;
-    justify-content: space-around;
-    opacity: 0;
-    transform: translateY(-10px);
-    transition: opacity 0.5s ease, transform 0.5s ease;
-    z-index: 0;
-    pointer-events: none;
-}
-
-.nav:hover .submenu-wrapper {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
-}
-
+/* 하위 메뉴 스타일 */
 .submenu {
+    margin-top: 10px;
+    padding-left: 15px;
     display: flex;
     flex-direction: column;
     gap: 8px;
-}
-
-.submenu a {
-    color: #fff;
-    text-decoration: none;
-    font-size: 0.9em;
-    padding: 5px 10px;
-    border-radius: 3px;
-    transition: background 0.3s ease;
 }
 
 .submenu a:hover {
