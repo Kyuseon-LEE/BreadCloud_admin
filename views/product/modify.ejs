@@ -56,7 +56,7 @@
                             <td>등급별 가격</td>
                             <td>
                                 <%
-                                    if(currentItem.breadGradePrice !== undefined) {
+                                    if(currentItem.breadGradePrice && currentItem.breadGradePrice.length >= 1) {
                                 %>
                                     <input type="number" placeholder="브론즈" name="b_bronze_price" value="<%= currentItem.breadGradePrice[0].B_GRADE_PRICE %>">
                                     <input type="number" placeholder="실버" name="b_silver_price" value="<%= currentItem.breadGradePrice[1].B_GRADE_PRICE %>">
@@ -140,7 +140,7 @@
                                     %>
                                         <option value="<%= selectData.method[i].SM_NO%>"
                                         <%
-                                        if (selectData.method[i].SM_NO === currentItem.bread.SM_NO) {
+                                        if (selectData.method[i].SM_NO == currentItem.bread.SM_NO) {
                                         %>
                                             selected
                                                 <% } %>>

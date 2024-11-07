@@ -2,64 +2,51 @@ let filters = {};
 let currentPage = 1;
 let cachedData  = {};
 
-$(document).ready(async function () {
+$(document).ready(function () {
     console.log('document is ready');
 
     const itemsPerPage = $('#items-per-page').val();
-    await getDefaultData(currentPage, itemsPerPage);
+    getDefaultData(currentPage, itemsPerPage);
 
-    await initEvents();
-
+    initEvents();
 });
 
-const initEvents = async () => {
-
+const initEvents = () => {
     // 페이지네이션 버튼 클릭 핸들러
     $('#prev-page').on('click', async function() {
         if (currentPage > 1) {
             currentPage--;
-
             if (cachedData[currentPage]) {
                 updateTable(cachedData[currentPage]);
             } else {
                 const itemsPerPage = $('#items-per-page').val();
                 await getDefaultData(currentPage, itemsPerPage);
             }
-
             renderPagination(Object.keys(cachedData).length);
             scrollUp();
         }
     });
 
-    // 넥스트 버튼 클릭핸들
     $('#next-page').on('click', async function() {
         currentPage++;
         const itemsPerPage = $('#items-per-page').val();
-
         if (cachedData[currentPage]) {
             updateTable(cachedData[currentPage]);
         } else {
             await getDefaultData(currentPage, itemsPerPage);
         }
-
         renderPagination(Object.keys(cachedData).length);
         scrollUp();
     });
 
-    // 정렬버튼 클릭 핸들
     $('.sort-option').on('click', async function (e) {
         e.preventDefault();
-        
         filters = { category: filters.category || null };
-
         const [key, value] = $(this).data('filter').split(":");
-        
+
         if ($(this).closest('.category-options').length > 0) {
             $('.category-options .sort-option').removeClass('active');
-            
             $(this).addClass('active');
-
-
             filters.category = value;
         } else {
             const ascOption = $(this).closest('.sort-group').find('.asc');
@@ -72,14 +59,12 @@ const initEvents = async () => {
                 descOption.hide();
                 ascOption.show();
             }
-            
+
             $('.sort-options .sort-option').removeClass('active');
             $(this).addClass('active');
-            
             filters[key] = value;
         }
 
-        // 페이지 번호 초기화
         currentPage = 1;
         const itemsPerPage = $('#items-per-page').val();
         const queryString = new URLSearchParams({
@@ -103,14 +88,10 @@ const initEvents = async () => {
         }
     });
 
-    // 검색 핸들
     let searchTimeout;
     $('input[name="search"]').on('input', function (e) {
         clearTimeout(searchTimeout);
-
         const query = e.target.value.trim();
-        console.log(query);
-
         if (!query) {
             $('#search_item').empty();
             $('#search_list').hide();
@@ -120,14 +101,11 @@ const initEvents = async () => {
         searchTimeout = setTimeout(() => {
             axios.get(`/product/product_search?query=${encodeURIComponent(query)}`)
                 .then(res => {
-                    console.log(res);
                     if (res !== undefined && res.data.length > 0) {
                         $('#search_item').empty();
-
                         res.data.forEach(item => {
                             $('#search_item').append(`<li data-b_no="${item.B_NO}">${item.B_NAME}</li>`);
                         });
-
                         $('#search_list').show();
                     } else {
                         $('#search_item').empty();
@@ -142,19 +120,12 @@ const initEvents = async () => {
         }, 300);
     });
 
-
     $('#search_item').on('click', 'li', function () {
-        const b_no = $(this).data('b_no'); // 클릭한 아이템의 ID 가져오기
-
-        // 아이템의 상세 정보 가져오기
+        const b_no = $(this).data('b_no');
         axios.get(`/product/get_product?b_no=${encodeURIComponent(b_no)}`)
             .then(response => {
                 const item = response.data;
-                console.log(item);
-
                 updateTable([item]);
-
-                // 검색 결과를 숨김 처리
                 $('#search_item').empty();
                 $('#search_list').hide();
             })
@@ -164,7 +135,8 @@ const initEvents = async () => {
             });
     });
 }
-$(document).on('click', '.b-modify', async function (e) {
+
+$(document).on('click', '.b-modify', function (e) {
     let b_no = $(this).data('b_no');
     let b_name = $(this).data('b_name');
     if (confirm(`${b_name} 상품을 수정하시겠습니까?`)) {
@@ -189,11 +161,10 @@ $(document).on('click', '.b-delete', async function (){
             alert('처리중 오류가 발생했습니다.');
             location.reload();
         }
-
     } else {
         alert('요청이 취소되었습니다.');
     }
-})
+});
 
 async function getDefaultData(page, itemsPerPage) {
     const queryString = new URLSearchParams({
@@ -206,16 +177,15 @@ async function getDefaultData(page, itemsPerPage) {
         const response = await axios.get(`/product/sorted_list?${queryString}`);
         const data = response.data;
 
-
         if (data.items.length === 0 && page > 1) {
             currentPage--;
             alert("더 이상 페이지가 없습니다.");
+            updateTable([]);
+            renderPagination(0);
             return;
         }
         cachedData[page] = data.items;
-
         updateTable(data.items);
-
         renderPagination(data.totalPages);
 
     } catch (error) {
@@ -223,7 +193,6 @@ async function getDefaultData(page, itemsPerPage) {
     }
 }
 
-// 페이지네이션에 페이지 번호 렌더링
 function renderPagination(totalPages) {
     const pageNumbers = $('#page-numbers');
     pageNumbers.empty();
@@ -233,7 +202,6 @@ function renderPagination(totalPages) {
             .text(i)
             .addClass('page-number')
             .on('click', async function () {
-                // 클릭한 페이지 번호로 currentPage 업데이트
                 currentPage = i;
                 await getDefaultData(currentPage, $('#items-per-page').val());
                 renderPagination(totalPages);
@@ -247,13 +215,13 @@ function renderPagination(totalPages) {
     }
 }
 
-    function updateTable(data) {
-        const tbody = document.querySelector("table tbody");
-        tbody.innerHTML = "";
+function updateTable(data) {
+    const tbody = document.querySelector("table tbody");
+    tbody.innerHTML = "";
 
-        data.forEach(item => {
-            const row = document.createElement("tr");
-            row.innerHTML = `
+    data.forEach(item => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
             <td><input type="checkbox"></td>
             <td data-b_no="${item.B_NO}">${item.B_NO}</td>
             <td><span class="b_name">${item.B_NAME}</span>
@@ -275,10 +243,9 @@ function renderPagination(totalPages) {
                 <a href="#none">삭제</a>
             </td>
         `;
-            tbody.appendChild(row);
-        });
+        tbody.appendChild(row);
+    });
 }
-
 
 function scrollUp() {
     window.scrollTo({
