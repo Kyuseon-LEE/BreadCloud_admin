@@ -1,0 +1,86 @@
+<!-- 서버에서 렌더링한 HTML 예시 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%- include('../include/title.ejs') %>
+
+    <!-- CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@100;200;300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.ckeditor.com/ckeditor5/43.3.0/ckeditor5.css">
+    <link rel="stylesheet" href="/css/notion/write.css">
+
+    <!-- script -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "ckeditor5": "https://cdn.ckeditor.com/ckeditor5/43.3.0/ckeditor5.js",
+                "ckeditor5/": "https://cdn.ckeditor.com/ckeditor5/43.3.0/"
+            }
+        }
+    </script>
+    <script type="module" src="/js/product/ckeditor.js"></script>
+
+</head>
+<body>
+    
+    <%- include('../include/header.ejs') %>
+    <%- include('../include/nav.ejs') %>
+    
+<article>
+    <div class="board-wrap">
+        <div class="word">
+            자주하는 질문 등록
+        </div>
+
+        <div class="write-box">
+            <form action="/notion/write_confirm" name="notion_write_form" method="post">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>제목</td>
+                            <td>
+                                <input type="text" id="title" name="faq_title" placeholder="제목을 입력해주세요.">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>카테고리</td>
+                            <td>
+                                <select name="" id="">
+                                    <option value="all">전체</option>
+                                    <option value="주문">주문</option>
+                                    <option value="상품">상품</option>
+                                    <option value="배송">배송</option>
+                                    <option value="멤버">멤버</option>
+                                    <option value="교환/환불/취소">교환/환불/취소</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr class="editor">
+                            <td>정보</td>
+                            <td>
+                                <textarea id="editor" name="faq_content"></textarea>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <button type="submit">등록</button>
+                                <button>초기화</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </form>
+        </div>
+    </div>
+
+</article>
+
+    <%- include('../include/footer.ejs') %> 
+    
+</body>
+</html>
