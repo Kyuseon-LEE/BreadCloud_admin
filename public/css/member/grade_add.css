@@ -1,0 +1,82 @@
+.article {
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+    max-width: 600px;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+/* 제목 스타일 */
+.word {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* 테이블 스타일 */
+table {
+    width: 100%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    font-size: 14px;
+    color: #333;
+}
+
+/* 테이블 셀 스타일 */
+td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    vertical-align: middle;
+}
+
+td:first-child {
+    background-color: #f4f4f4;
+    font-weight: bold;
+    width: 30%;
+    text-align: right;
+    padding-right: 20px;
+}
+
+td:last-child {
+    width: 70%;
+    text-align: left;
+}
+
+/* 입력 필드 스타일 */
+input[type="text"],
+input[type="number"] {
+    width: 90%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+/* 버튼 컨테이너 스타일 */
+.button-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* 추가 버튼 스타일 */
+.add-button {
+    padding: 12px 24px;
+    background-color: #28a745;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.add-button:hover {
+    background-color: #218838;
+}
+

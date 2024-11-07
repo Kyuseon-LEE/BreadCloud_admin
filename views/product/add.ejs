@@ -39,7 +39,23 @@
                         </tr>
                         <tr>
                             <td>상품가격</td>
-                            <td><input type="text" name="b_price" required></td>
+                            <td><input type="number" name="b_price" required></td>
+                        </tr>
+                        <tr>
+                            <td>가격 옵션</td>
+                            <td>
+                                <input type="checkbox" id="grade-price">
+                                <label for="grade-price">등급별 가격 활성화</label>
+                            </td>
+                        </tr>
+                        <tr class="grade_row">
+                            <td>등급별 가격</td>
+                            <td>
+                                <input type="number" placeholder="브론즈" name="b_bronze_price">
+                                <input type="number" placeholder="실버" name="b_silver_price">
+                                <input type="number" placeholder="골드" name="b_gold_price">
+                                <input type="number" placeholder="플래티넘" name="b_platinum_price">
+                            </td>
                         </tr>
                         <tr>
                             <td>카테고리</td>
@@ -84,7 +100,7 @@
                         <tr>
                             <td>상품 제조일</td>
                             <td>
-                                <input type="datetime-local" name="b_made_date" required>
+                                <input type="text" name="b_made_date" value="배송당일제조" required>
                             </td>
                         </tr>
                         <tr>

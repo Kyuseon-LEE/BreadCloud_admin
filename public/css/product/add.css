@@ -1,155 +1,142 @@
-article {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    background-color: #f9f9f9;
-    font-family: Arial, sans-serif;
-}
-
 .article {
     width: 100%;
     max-width: 800px;
-    background-color: #ffffff;
+    margin: 0 auto;
     padding: 20px;
+    font-family: Arial, sans-serif;
+    color: #333;
+    background-color: #f9f9f9;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
+/* 제목 스타일 */
 .word {
-    font-size: 24px;
+    font-size: 1.8em;
     font-weight: bold;
     color: #333;
-    margin-bottom: 20px;
     text-align: center;
+    margin-bottom: 20px;
 }
 
+/* 테이블 스타일 */
 table {
     width: 100%;
     border-collapse: collapse;
-}
-
-td {
-    padding: 10px;
-    vertical-align: middle;
-    font-size: 16px;
+    font-size: 14px;
     color: #333;
 }
 
+/* 테이블 셀 스타일 */
+td {
+    padding: 12px;
+    vertical-align: middle;
+    border: none;
+}
+
+/* 첫 번째 열 스타일 */
+td:first-child {
+    background-color: #f4f4f4;
+    font-weight: bold;
+    width: 30%;
+    text-align: right;
+    padding-right: 20px;
+    border-right: 1px solid #ddd;
+}
+
+/* 두 번째 열 스타일 */
+td:last-child {
+    width: 70%;
+}
+
+/* 입력 필드 스타일 */
 input[type="text"],
 input[type="number"],
 input[type="datetime-local"],
-select {
-    width: 100%;
+select,
+textarea {
+    width: 90%;
     padding: 8px;
-    border: 1px solid #ddd;
+    border: 1px solid #ccc;
     border-radius: 4px;
-    font-size: 16px;
-    color: #333;
-    outline: none;
+    font-size: 14px;
     box-sizing: border-box;
+    margin-top: 5px;
 }
 
+/* 텍스트 영역 스타일 */
+textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+/* 이미지 업로드 영역 스타일 */
 .image_uploads {
     display: flex;
+    gap: 15px;
     flex-wrap: wrap;
-    gap: 10px;
 }
 
 .img_box {
+    width: 120px;
+    height: 120px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 10px;
-    border: 2px dashed #ddd;
-    border-radius: 8px;
-    width: 100px;
-    height: 100px;
+    background-color: #f9f9f9;
+    cursor: pointer;
+    position: relative;
+}
+
+.img_add {
+    color: #666;
+    font-size: 12px;
     text-align: center;
 }
 .bread_img {
-    max-width: 124px;
-    max-height: 124px;
-    border-radius: 8px;
-}
-.img_add {
-    font-size: 14px;
-    color: #666;
-    cursor: pointer;
+    width: 122px;
+    height: 122px;
 }
 
+/* 파일 입력 숨기기 */
 .file_input {
     display: none;
 }
 
-.img_box:hover {
-    border-color: #aaa;
-    background-color: #f2f2f2;
-}
-
+/* 버튼 그룹 스타일 */
 .button_group {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
+    text-align: center;
     margin-top: 20px;
 }
 
-button[type="submit"],
-button[type="reset"] {
-    width: 100px;
+/* 등록, 초기화 버튼 스타일 */
+.button_group button {
     padding: 10px 20px;
     font-size: 16px;
+    font-weight: bold;
     border: none;
     border-radius: 4px;
     cursor: pointer;
-    transition: background-color 0.3s;
+    transition: background-color 0.3s ease;
 }
 
-button[type="submit"] {
-    background-color: #4CAF50;
+.button_group button[type="submit"] {
+    background-color: #28a745;
     color: white;
 }
 
-button[type="reset"] {
-    background-color: #f44336;
+.button_group button[type="submit"]:hover {
+    background-color: #218838;
+}
+
+.button_group button[type="reset"] {
+    background-color: #dc3545;
     color: white;
+    margin-left: 10px;
 }
 
-button[type="submit"]:hover {
-    background-color: #45a049;
+.button_group button[type="reset"]:hover {
+    background-color: #c82333;
 }
-
-button[type="reset"]:hover {
-    background-color: #d32f2f;
-}
-table tr:first-child td {
-    border-radius: 7px 7px 0 0;
-}
-
-table tr td:last-child {
-    background-color: #fff;
-}
-table tr td:first-child {
-    background-color: rgba(177, 224, 255, 0.14);
-}
-
-table tr td:last-child {
-    background-color: #fff;
-}
-table tr:nth-child(13) td {
-    border-radius: 0 0 7px 7px;
-}
-
-table tr {
-    border-bottom: 1px solid #dadada;
-}
-
-table tr:first-child {
-    border-top: 1px solid #dadada;
-}
-
-table tr:last-child {
-    border-bottom: none;
-}
-

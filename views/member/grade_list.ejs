@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <%- include('../include/title.ejs') %>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="/js/member/grade_list.js"></script>
+    <link rel="stylesheet" href="/css/member/grade_list.css">
+
+</head>
+<body>
+<%- include('../include/header.ejs') %>
+<%- include('../include/nav.ejs') %>
+<article>
+    <div class="article">
+        <div class="word">
+            유저 등급관리 시스템
+        </div>
+        <div class="content">
+            <table>
+                <thead>
+                    <tr>
+                        <th>번호</th>
+                        <th>등급 이름</th>
+                        <th>등급 달성금액</th>
+                        <th>등급 최대금액</th>
+                        <th>등급 등록일</th>
+                        <th>등급 수정일</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <%
+                        if (grades != null) {
+                            for (let i = 0; i < grades.length; i++) {
+                                %>
+                                <tr data-mg_no="<%= grades[i].MG_NO %>" data-mg_name="<%= grades[i].MG_NAME %>">
+                                    <td><%= grades[i].MG_NO %></td>
+                                    <td><%= grades[i].MG_NAME %></td>
+                                    <td><%= grades[i].MG_MIN_PAYMENT %></td>
+                                    <td><%= grades[i].MG_MAX_PAYMENT %></td>
+                                    <td><%= new Date(grades[i].MG_REG_DATE).toLocaleString() %></td>
+                                    <td><%= new Date(grades[i].MG_MOD_DATE).toLocaleString() %></td>
+                                </tr>
+                                <%
+                            }
+                        } else {
+                            %>
+                            <tr>
+                                <td colspan="6">등급이 존재하지않습니다.</td>
+                            </tr>
+                            <%
+                            }
+                    %>
+                </tbody>
+            </table>
+            <div class="button-container">
+                <button class="add-button" onclick="addBtnClickHandle()">추가</button>
+            </div>
+        </div>
+
+    </div>
+</article>
+<%- include('../include/footer.ejs') %>
+</body>
+
+</html>

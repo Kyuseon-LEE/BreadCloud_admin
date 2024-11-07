@@ -163,21 +163,37 @@ const initEvents = async () => {
                 alert('아이템 상세 정보를 가져오는 중 오류가 발생했습니다.');
             });
     });
-
-
-    // 상품 수정 핸들
-    $('.b-modify').on('click', async function (e) {
-        let b_no = $(this).data('b_no');
-        let b_name = $(this).data('b_name');
-        if (confirm(`${b_name} 상품을 수정하시겠습니까?`)) {
-            location.href = `/product/update?b_no=${b_no}`;
-
-        } else {
-            alert('요청이 취소되었습니다.');
-        }
-    });
-
 }
+$(document).on('click', '.b-modify', async function (e) {
+    let b_no = $(this).data('b_no');
+    let b_name = $(this).data('b_name');
+    if (confirm(`${b_name} 상품을 수정하시겠습니까?`)) {
+        location.href = `/product/update?b_no=${b_no}`;
+    } else {
+        alert('요청이 취소되었습니다.');
+    }
+});
+
+$(document).on('click', '.b-delete', async function (){
+    let b_no = $(this).data('b_no');
+    let b_name = $(this).data('b_name');
+
+    if (confirm(`${b_name} ${b_no}상품을 삭제하시겠습니까?`)) {
+        let response = await axios.post(`/product/delete`, {b_no: b_no});
+        let message = response.data.message;
+
+        if (message === 'SUCCESS') {
+            alert('삭제가 완료되었습니다.');
+            location.reload();
+        } else {
+            alert('처리중 오류가 발생했습니다.');
+            location.reload();
+        }
+
+    } else {
+        alert('요청이 취소되었습니다.');
+    }
+})
 
 async function getDefaultData(page, itemsPerPage) {
     const queryString = new URLSearchParams({
@@ -251,12 +267,11 @@ function renderPagination(totalPages) {
             <td>0</td>
             <td>0</td>
             <td>${item.B_RANK}점</td>
-            <td>담기</td>
             <td>${item.B_INVENTORY}개</td>
             <td class="b-modify" data-b_no="${item.B_NO}" data-b_name="${item.B_NAME}">
                 <a href="#none">수정</a>
             </td>
-            <td class="b-delete" data-b_no="${item.B_NO}" data-b_name="${item.B_NAME}>
+            <td class="b-delete" data-b_no="${item.B_NO}" data-b_name="${item.B_NAME}">
                 <a href="#none">삭제</a>
             </td>
         `;
