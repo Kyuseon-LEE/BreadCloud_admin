@@ -8,4 +8,6 @@ router.post('/getlist', notionController.getList);
 
 router.get("/write", notionController.showWritePage);
 
+router.post('/write_confirm', notionController.insertFaqData);
+
 module.exports = router;

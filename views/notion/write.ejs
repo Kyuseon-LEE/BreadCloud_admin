@@ -14,7 +14,7 @@
     <!-- script -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-
+    <script src="/js/notion/writeForm.js"></script>
     <script type="importmap">
         {
             "imports": {
@@ -50,7 +50,7 @@
                         <tr>
                             <td>카테고리</td>
                             <td>
-                                <select name="" id="">
+                                <select name="faq_category" id="">
                                     <option value="all">전체</option>
                                     <option value="주문">주문</option>
                                     <option value="상품">상품</option>
@@ -68,7 +68,7 @@
                         </tr>
                         <tr>
                             <td colspan="2">
-                                <button type="submit">등록</button>
+                                <button type="submit" onclick="return writeForm();">등록</button>
                                 <button>초기화</button>
                             </td>
                         </tr>
