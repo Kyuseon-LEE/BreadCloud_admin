@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <%- include('../include/title.ejs') %>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="/css/member/grade_add.css">
+    <script src="/js/member/grade_modify.js"></script>
+
+</head>
+<body>
+<%- include('../include/header.ejs') %>
+<%- include('../include/nav.ejs') %>
+<article>
+    <div class="article">
+        <div class="word">
+            유저 등급관리 시스템
+        </div>
+        <div class="content">
+            <form action="/member/grade_modify_confirm" name="grade_modify_form" method="post">
+            <table>
+                <tbody>
+                    <tr>
+                        <td>등급이름</td>
+                        <td>
+                            <input type="hidden" class="mg_no" name="mg_no" value="<%= grade.MG_NO %>">
+                            <input type="text" class="mg_name" name="mg_name" value="<%= grade.MG_NAME %>" placeholder="등급이름을 입력해주세요.">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>등급 달성금액</td>
+                        <td>
+                            <input type="number" name="mg_min_payment" value="<%= grade.MG_MIN_PAYMENT %>" placeholder="등급 달성금액을 입력해주세요.">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>등급 달성금액</td>
+                        <td>
+                            <input type="number" name="mg_max_payment" value="<%= grade.MG_MAX_PAYMENT %>" placeholder="등급 최대금액을 입력해주세요.">
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="button-container">
+                <button class="add-button" type="submit">수정</button>
+                <button class="add-button delete" type="button">삭제</button>
+            </div>
+            </form>
+        </div>
+
+    </div>
+</article>
+<%- include('../include/footer.ejs') %>
+</body>
+
+</html>

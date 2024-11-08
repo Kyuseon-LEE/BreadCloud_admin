@@ -55,6 +55,8 @@ const uploads = {
                             // 각 파일의 URL 형식 경로를 저장
                             const fileUrl = `http://breadcloud.ddns.net/bread/${remoteFileName}`;
                             req.filePaths.push({ field, url: fileUrl });
+                        }  else if (req.body[`existing_${field}`]) {
+                            req.filePaths.push({ field, url: req.body[`existing_${field}`] });
                         }
                     }
 
@@ -163,6 +165,7 @@ const uploads = {
         };
     }
 };
+
 
 
 module.exports = uploads;

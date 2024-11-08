@@ -17,6 +17,10 @@ const statusConfig = {
     WRITE_SUCCESS: 14,
     WRITE_FAIL: 15,
     NO_DATA: 16,
+    ADD_SUCCESS: 17,
+    ADD_FAIL: 18,
+    PROD_MODIFY_SUCCESS: 19,
+    PROD_MODIFY_FAIL: 20,
 }
 
 module.exports = statusConfig;

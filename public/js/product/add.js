@@ -1,14 +1,11 @@
-$(document).ready(function(){
+$(document).ready( function(){
     initEvents();
 });
 
 const initEvents = () => {
     console.log('initEvents()');
 
-
-    // 필수 이미지 업로드창 2개를 제외한 나머지 HIDE
-    hideImageUploadDiv();
-
+    hideGradeRow();
     // 이미지 등록 클릭시 파일 업로드창 OPEN
     $('.img_add').on('click', function () {
         $(this).next('.file_input').click();
@@ -18,35 +15,35 @@ const initEvents = () => {
     $('.file_input').on('change', function () {
         const file = this.files[0];
         const imgAdd = $(this).prev('.img_add');
+
         if (file) {
             const reader = new FileReader();
 
             reader.onload = function (e) {
-                imgAdd.html(`<img class="bread_img" src="${e.target.result}" style="margin: 0 auto; width: 150px; height: 150px; border: 1px solid #dadada;">`)
-            }
+                if (imgAdd.find('img').length === 0) {
+                    imgAdd.html(`<img class="bread_img" src="${e.target.result}" style="margin: 0 auto; width: 122px; height: 122px; border: 1px solid #dadada;">`);
+                } else {
+                    // img 태그가 있는 경우 src만 업데이트
+                    imgAdd.find('img').attr('src', e.target.result);
+                }
+            };
             reader.readAsDataURL(file);
         }
-        imageUploadCheck();
+    });
+
+    $('#grade-price').on('change', function () {
+        if ($(this).is(':checked')) {
+            showGradeRow();
+        } else {
+            hideGradeRow();
+        }
     });
 }
 
-const hideImageUploadDiv = () => {
-    console.log('hideImageUploadDiv()');
-    $('.img_box2').hide();
+const hideGradeRow = () => {
+    $('.grade_row').hide();
 }
-const showImageUploadDiv = () => {
-    console.log('showImageUploadDiv()');
-    $('.img_box2').show();
-}
-const imageUploadCheck = () => {
-    console.log('imageUploadCheck()');
-    const uploadedFiles = $('.file_input').filter(function () {
-        return this.files.length > 0;
-    }).length;
 
-    if (uploadedFiles >= 4) {
-        if (window.confirm('제품 이미지를 더 입력하시겠습니까?')) {
-            showImageUploadDiv();
-        }
-    }
+const showGradeRow = () => {
+    $('.grade_row').show();
 }

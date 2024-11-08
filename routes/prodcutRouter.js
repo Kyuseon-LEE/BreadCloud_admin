@@ -10,5 +10,7 @@ router.get('/sorted_list', productController.sortedList);
 router.get('/product_search', productController.productSearch);
 router.get('/bread_list_count', productController.productListCount);
 router.get('/update', productController.productUpdate);
+router.post('/delete', productController.productDelete);
+router.post('/update_confirm', UPLOAD_BREAD_IMG_MIDDLEWARE(), productController.productUpdateConfirm);
 router.get('/get_product', productController.getProduct);
 module.exports = router;
