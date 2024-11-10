@@ -217,18 +217,8 @@ article {
     background-color: #007bff;
     color: white;
     font-weight: bold;
+    border-radius: 4px;
 }
-
-
-
-
-
-
-
-
-
-
-
 
 /* 테이블 스타일 */
 table {
@@ -294,34 +284,18 @@ td:nth-child(13) {
 }
 
 
-.pagination {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 20px;
+#pagination_wrap {
+    text-align: center;
+    margin: 30px;
 }
 
-.page-button {
-    padding: 10px 15px;
-    border: 1px solid #007bff;
-    background-color: #007bff;
-    color: white;
-    cursor: pointer;
-    border-radius: 5px;
-    margin: 0 5px;
-}
-
-.page-button:hover {
-    background-color: #0056b3;
-}
-
-.page-number {
-    padding: 10px;
-    margin: 0 5px;
+#pagination_wrap button {
+    background-color: #fff;
+    padding: 5px 10px;
+    border: 1px solid #fff;
+    font-size: 1.1em;
     cursor: pointer;
 }
-
 .page-number.active {
-    font-weight: bold;
-    color: #007bff;
+    color: #ff3636;
 }
