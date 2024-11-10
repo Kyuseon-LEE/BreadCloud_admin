@@ -1,3 +1,4 @@
+/* 기본 레이아웃 */
 .article {
     width: 100%;
     max-width: 800px;
@@ -5,9 +6,9 @@
     padding: 20px;
     font-family: Arial, sans-serif;
     color: #333;
-    background-color: #f9f9f9;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
 }
 
 /* 제목 스타일 */
@@ -17,6 +18,8 @@
     color: #333;
     text-align: center;
     margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
 }
 
 /* 테이블 스타일 */
@@ -31,22 +34,29 @@ table {
 td {
     padding: 12px;
     vertical-align: middle;
-    border: none;
+    border-bottom: 1px solid #eee;
 }
 
 /* 첫 번째 열 스타일 */
 td:first-child {
-    background-color: #f4f4f4;
+    background-color: #f9f9f9;
     font-weight: bold;
     width: 30%;
     text-align: right;
     padding-right: 20px;
     border-right: 1px solid #ddd;
+    color: #555;
 }
 
 /* 두 번째 열 스타일 */
 td:last-child {
     width: 70%;
+    padding-left: 20px;
+}
+
+/* 마지막 행 스타일 */
+tbody tr:last-child td {
+    background-color: #fff;
 }
 
 /* 입력 필드 스타일 */
@@ -62,6 +72,7 @@ textarea {
     font-size: 14px;
     box-sizing: border-box;
     margin-top: 5px;
+    background-color: #fff;
 }
 
 /* 텍스트 영역 스타일 */
@@ -70,11 +81,18 @@ textarea {
     resize: vertical;
 }
 
+/* 등급별 가격 입력 필드 스타일 */
+.grade_row input[type="number"] {
+    width: 20%;
+    margin-right: 5px;
+}
+
 /* 이미지 업로드 영역 스타일 */
 .image_uploads {
     display: flex;
     gap: 15px;
     flex-wrap: wrap;
+    padding-top: 10px;
 }
 
 .img_box {
@@ -88,16 +106,22 @@ textarea {
     background-color: #f9f9f9;
     cursor: pointer;
     position: relative;
+    transition: background-color 0.3s ease;
+}
+
+.img_box:hover {
+    background-color: #e0e0e0;
 }
 
 .img_add {
     color: #666;
     font-size: 12px;
     text-align: center;
-}
-.bread_img {
-    width: 122px;
-    height: 122px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
 }
 
 /* 파일 입력 숨기기 */
@@ -109,6 +133,7 @@ textarea {
 .button_group {
     text-align: center;
     margin-top: 20px;
+    padding: 10px;
 }
 
 /* 등록, 초기화 버튼 스타일 */
@@ -120,23 +145,23 @@ textarea {
     border-radius: 4px;
     cursor: pointer;
     transition: background-color 0.3s ease;
+    margin: 0 5px;
 }
 
 .button_group button[type="submit"] {
-    background-color: #28a745;
+    background-color: #007bff;
     color: white;
 }
 
 .button_group button[type="submit"]:hover {
-    background-color: #218838;
+    background-color: #0056b3;
 }
 
 .button_group button[type="reset"] {
-    background-color: #dc3545;
+    background-color: #6c757d;
     color: white;
-    margin-left: 10px;
 }
 
 .button_group button[type="reset"]:hover {
-    background-color: #c82333;
+    background-color: #5a6268;
 }

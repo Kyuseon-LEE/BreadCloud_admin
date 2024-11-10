@@ -32,42 +32,49 @@
             <form action="/board/write_confirm" name="board_write_form" method="post" enctype="multipart/form-data">
                 <table>
                     <tbody>
-                        <tr>
-                            <td>제목</td>
-                            <td>
+                    <tr>
+                        <td>제목</td>
+                        <td>
+                            <div class="title-input-wrapper">
+                                <select id="prefix" name="bd_prefix">
+                                    <option value="">선택하세요</option>
+                                    <option value="[공지]">[공지]</option>
+                                    <option value="[이벤트]">[이벤트]</option>
+                                    <option value="[뉴스]">[뉴스]</option>
+                                </select>
                                 <input type="text" id="title" name="bd_title" placeholder="제목을 입력해주세요.">
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>내용</td>
-                            <td>
-                                <textarea id="editor" name="bd_body"></textarea>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>첨부파일</td>
-                            <td>
-                                <input type="file" name="attach_files">
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>첨부파일2</td>
-                            <td>
-                                <input type="file" name="attach_files">
-                            </td>
-                        </tr>
-                        <tr>
-                            <td colspan="2">
-                                <button type="submit">등록</button>
-                                <button>초기화</button>
-                            </td>
-                        </tr>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>내용</td>
+                        <td>
+                            <textarea id="editor" name="bd_body"></textarea>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>첨부파일</td>
+                        <td>
+                            <input type="file" name="attach_files">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>첨부파일2</td>
+                        <td>
+                            <input type="file" name="attach_files">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            <button type="submit">등록</button>
+                            <button type="reset">초기화</button>
+                        </td>
+                    </tr>
                     </tbody>
                 </table>
             </form>
         </div>
     </div>
-
 </article>
 <%- include('../include/footer.ejs') %>
 </body>

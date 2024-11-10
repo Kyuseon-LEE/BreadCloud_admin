@@ -28,7 +28,7 @@ const appendList = (boards) => {
         $('table tbody').append
         (`<tr>
             <td>${boards[i].BD_NO}</td>
-            <td><a href="/board/detail?bd_no=${boards[i].BD_NO}">${boards[i].BD_TITLE}</a></td>
+            <td><a href="/board/detail?bd_no=${boards[i].BD_NO}">${boards[i].BD_PREFIX} ${boards[i].BD_TITLE}</a></td>
             <td>${boards[i].BD_OWNER}</td>
             <td>${new Date(boards[i].BD_REG_DATE).toLocaleString()}</td>
             <td>${new Date(boards[i].BD_MOD_DATE).toLocaleString()}</td>
