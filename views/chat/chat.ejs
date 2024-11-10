@@ -3,11 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- CSS -->
     <link rel="stylesheet" href="/css/include/common.css">
     <link rel="stylesheet" href="/css/include/include.css">
     <link rel="stylesheet" href="/css/chat/chat.css">
+
+    <!-- SCRIPT -->
     <script src="/socket.io/socket.io.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script src="/js/chat/chat.js"></script>
     <title>Admin Chat</title>
 </head>
@@ -16,40 +20,32 @@
   <%- include('../include/header.ejs') %>
   <%- include('../include/nav.ejs') %>
 
-  <div class="chat-container">
-    <!-- 채팅방 목록 -->
-    <div class="chat-rooms">
-      <h2>채팅방</h2>
-      <ul id="room-list">
-        <!-- 각 채팅방은 JavaScript로 동적으로 생성 -->
-      </ul>
-    </div>
-    
-    <!-- 선택된 채팅방 -->
-    <div class="chat-box">
-      <div class="chat-header">
-        <h3 id="room-title">사용자 아이디</h3>
+  <article>
+    <div class="article_wrap">
+      <div class="funtion">
+      <div class="filters">
+        <div class="text">읽은/읽지않은_필터</div>
+          <select name="filter" id="">
+            <option value="전체">전체</option>
+            <option value="읽음">읽은 방</option>
+            <option value="읽지 않은 방">읽지 않은 방</option>
+          </select>
       </div>
-      <div id="messages" class="chat-messages">
-        <!-- 채팅 메시지 표시 영역 -->
+      <div class="search">
+        <div class="text">검색</div>
+        <input type="text" name="search_input" placeholder="회원ID">
+        <input type="button" value="검색">
       </div>
-      <div class="chat-input">
-        <input type="text" id="message-input" placeholder="메시지를 입력하세요">
-        <button id="send-button" class="sendBtn">보내기</button>
-        <!-- 파일 첨부 -->
-        <input type="file" id="imageInput" accept="image/*">
-        <div id="preview_container" style="display: none;">
-            <img id="preview" width="100" height="100" alt="미리보기">
-        </div>
+      <div class="buttons">
+        <input type="button" value="리스트 갱신">
+        <input type="button" value="채팅방 나가기">
       </div>
     </div>
-  </div>
-
-  <!-- 이미지 모달 -->
-  <div id="imageModal" class="modal" style="display:none;">
-      <span id="closeModal" class="close">&times;</span>
-      <img id="modalImage" class="modal-content">
-  </div>
+    <div class="rooms">
+      <!-- 채팅룸 여기에 들어감 -->
+    </div>
+    </div>
+  </article>
 
   <%- include('../include/footer.ejs') %>
 
