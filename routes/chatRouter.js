@@ -15,6 +15,15 @@ router.get('/chatRoom', (req, res) => {
 router.post('/saveMessage', upload.single('imageFile'), (req, res) => {
     chatService.saveMessage(req, res);
 })
+router.post('/getPastMessage', upload.single('imageFile'), (req, res) => {
+    chatService.getPastMessage(req, res);
+})
+router.post('/getUnreadCount',(req, res) => {
+    chatService.getUnreadCount(req, res);
+})
+router.post('/updateUnreadCount', (req, res) => {
+    chatService.updateUnreadCount(req, res);
+})
 
 
 module.exports = router;
