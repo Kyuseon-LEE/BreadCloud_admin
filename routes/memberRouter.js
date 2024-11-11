@@ -6,6 +6,7 @@ router.get('/signup', memberController.signup);
 router.post('/signup_confirm', memberController.signupConfirm);
 router.get('/login', memberController.login);
 router.post('/login_confirm', passportLogin);
+router.get('/logout', memberController.logout);
 
 router.post('/update_part', memberController.updatePart);
 router.post('/update_position', memberController.updatePosition);

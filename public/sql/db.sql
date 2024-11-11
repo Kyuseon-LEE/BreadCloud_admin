@@ -1,122 +1,340 @@
+-- DB_BREAD_CLOUD
 CREATE DATABASE DB_BREAD_CLOUD;
 USE DB_BREAD_CLOUD;
 
+-- 유저 테이블
 CREATE TABLE TBL_MEMBER (
-                            M_NO				INT AUTO_INCREMENT,
-                            M_ID				VARCHAR(20) UNIQUE,
-                            M_PW				VARCHAR(100) NOT NULL,
-                            M_MAIL				VARCHAR(50) NOT NULL,
-                            M_PHONE				VARCHAR(20) NOT NULL,
-                            M_GOOGLE_ID			VARCHAR(50) UNIQUE,
-                            M_PROFILE_THUM		VARCHAR(100) DEFAULT '',
-                            M_REG_DATE			DATETIME DEFAULT NOW(),
-                            M_MOD_DATE			DATETIME DEFAULT NOW(),
-                            PRIMARY KEY(M_NO)
+    M_NO                INT             AUTO_INCREMENT,
+    M_ID                VARCHAR(20)     DEFAULT NULL,
+    M_KAKAO_ID          VARCHAR(100)    DEFAULT NULL,
+    M_GOOGLE_ID         VARCHAR(100)    DEFAULT NULL,
+    M_PW                VARCHAR(100)    DEFAULT NULL,
+    M_MAIL              VARCHAR(50)     DEFAULT NULL,
+    M_PHONE             VARCHAR(30)     DEFAULT NULL,
+    M_REG_DATE          TIMESTAMP       DEFAULT CURRENT_TIMESTAMP,
+    M_MOD_DATE          TIMESTAMP       DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    M_PROFILE_IMG       VARCHAR(100)    DEFAULT NULL,
+    G_NO                INT             DEFAULT NULL,
+    M_MILEAGE           INT             DEFAULT NULL,
+    M_NICKNAME          VARCHAR(10)     DEFAULT NULL,
+    MG_NO               INT             DEFAULT 1,
+    PRIMARY KEY (M_NO),
+    FOREIGN KEY (MG_NO) REFERENCES TBL_MEMBER_GRADE(MG_NO)
 );
-
 SELECT * FROM TBL_MEMBER;
 
-CREATE TABLE TBL_BREAD(
-                          B_NO            INT AUTO_INCREMENT,
-                          B_NAME              VARCHAR(30)      UNIQUE NOT NULL,
-                          B_PRICE             INT            NOT NULL,
-                          B_CATEGORY          VARCHAR(30)      NOT NULL,
-                          B_RANK              INT,
-                          B_REG_DATE          TIMESTAMP      DEFAULT NOW(),
-                          B_MOD_DATE          TIMESTAMP      DEFAULT NOW(),
-                          B_IMG_NAME1         VARCHAR(100)   NOT NULL,
-                          B_IMG_NAME2         VARCHAR(100)   NOT NULL,
-                          B_IMG_NAME3         VARCHAR(100),
-                          B_IMG_NAME4         VARCHAR(100),
-                          B_IMG_NAME5         VARCHAR(100),
-                          B_IMG_NAME6         VARCHAR(100),
-                          B_IMG_NAME7         VARCHAR(100),
-                          B_IMG_NAME8         VARCHAR(100),
-                          B_DETAIL_IMG_NAME   VARCHAR(100)   NOT NULL,
-                          AL_NO           	   INT            NOT NULL,
-                          B_WEIGHT            VARCHAR(10)      NOT NULL,
-                          B_IS_SOLD_OUT       BOOLEAN         DEFAULT 0,
-                          B_USED_LIMIT        INT      NOT NULL,
-                          B_MADE_DATE         VARCHAR(50)      NOT NULL,
-                          SM_NO               VARCHAR(30)           NOT NULL,
-                          B_ORIGIN            VARCHAR(30)      NOT NULL,
-                          B_LIMIT_SALES_COUNT   INT            NOT NULL,
-                          B_INVENTORY         INT            NOT NULL,
-                          PRIMARY KEY(B_NO)
+-- 리뷰 테이블
+CREATE TABLE TBL_REVIEW (
+    R_NO            INT             AUTO_INCREMENT,
+    B_NO            INT             DEFAULT NULL,
+    M_NO            INT             DEFAULT NULL,
+    R_COMMENT       VARCHAR(500)    NOT NULL,
+    R_RATING        TINYINT         DEFAULT NULL,
+    R_REG_DATE      DATETIME        DEFAULT CURRENT_TIMESTAMP,
+    R_MOD_DATE      DATETIME        DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (R_NO),
+    FOREIGN KEY (B_NO) REFERENCES TBL_BREAD(B_NO),
+    FOREIGN KEY (M_NO) REFERENCES TBL_MEMBER(M_NO)
+);
+SELECT * FROM TBL_REVIEW;
+
+
+-- 빵 제품 테이블
+CREATE TABLE TBL_BREAD (
+    B_NO                INT             AUTO_INCREMENT,
+    B_NAME              VARCHAR(30)     NOT NULL UNIQUE,
+    B_PRICE             INT             NOT NULL,
+    B_CATEGORY          VARCHAR(30)     NOT NULL,
+    B_RANK              DECIMAL(3,2)    DEFAULT NULL,
+    B_REG_DATE          TIMESTAMP       DEFAULT CURRENT_TIMESTAMP,
+    B_MOD_DATE          TIMESTAMP       DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    B_IMG_NAME1         VARCHAR(100)    NOT NULL,
+    B_IMG_NAME2         VARCHAR(100)    NOT NULL,
+    B_IMG_NAME3         VARCHAR(100)    DEFAULT NULL,
+    B_IMG_NAME4         VARCHAR(100)    DEFAULT NULL,
+    B_IMG_NAME5         VARCHAR(100)    DEFAULT NULL,
+    B_IMG_NAME6         VARCHAR(100)    DEFAULT NULL,
+    B_IMG_NAME7         VARCHAR(100)    DEFAULT NULL,
+    B_IMG_NAME8         VARCHAR(100)    DEFAULT NULL,
+    B_DETAIL_IMG_NAME   VARCHAR(100)    DEFAULT NULL,
+    AL_NO               INT             NOT NULL,
+    B_WEIGHT            VARCHAR(10)     NOT NULL,
+    B_IS_SOLD_OUT       TINYINT(1)      DEFAULT 0,
+    B_USED_LIMIT        INT             NOT NULL,
+    B_MADE_DATE         VARCHAR(50)     NOT NULL,
+    SM_NO               VARCHAR(30)     NOT NULL,
+    B_ORIGIN            VARCHAR(30)     NOT NULL,
+    B_LIMIT_SALES_COUNT INT             NOT NULL,
+    B_INVENTORY         INT             NOT NULL,
+    B_DETAIL_INFO       VARCHAR(1000)   NOT NULL,
+    B_REWARD_POINT      INT             DEFAULT 0,
+    B_GRADE_PRICE_STATUS INT            DEFAULT 0,
+    BS_NO				INT				DEFAULT 1,
+    PRIMARY KEY(B_NO)
 );
 SELECT * FROM TBL_BREAD;
+UPDATE TBL_BREAD SET BS_NO = 1 WHERE B_NO = 1;
+-- 제품 보관 방법 테이블
+CREATE TABLE TBL_STORE_METHOD (
+    SM_NO           INT             AUTO_INCREMENT,
+    SM_NAME         VARCHAR(16)     NOT NULL,
+    SM_REG_DATE     TIMESTAMP       DEFAULT CURRENT_TIMESTAMP,
+    SM_MOD_DATE     TIMESTAMP       DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (SM_NO)
+);
+SELECT * FROM TBL_STORE_METHOD;
 
-CREATE TABLE TBL_ADMIN(
-                          A_NO			INT 		AUTO_INCREMENT,
-                          A_ID			VARCHAR(30) UNIQUE	NOT NULL,
-                          A_PW			VARCHAR(100) 		NOT NULL,
-                          A_PHONE			VARCHAR(30) 		NOT NULL,
-                          A_MAIL			VARCHAR(50) 		NOT NULL,
-                          A_PART			INT					NOT NULL,
-                          A_POSITION 		INT 				NOT NULL,
-                          A_REG_DATE		TIMESTAMP 			DEFAULT NOW(),
-                          A_MOD_DATE 		TIMESTAMP,
-                          AS_NO			INT					DEFAULT 1,
-                          PRIMARY KEY(A_NO),
-                          FOREIGN KEY (A_PART) REFERENCES TBL_ADMIN_PART(PART_NO),
-                          FOREIGN KEY (A_POSITION) REFERENCES TBL_ADMIN_POSITION(POSITION_NO),
-                          FOREIGN KEY (AS_NO) REFERENCES TBL_ADMIN_STATUS(AS_NO)
+
+-- 제품 상태 테이블
+CREATE TABLE TBL_BREAD_STATUS (
+	BS_NO           INT             AUTO_INCREMENT,
+    BS_NAME			VARCHAR(16)     NOT NULL,
+    BS_REG_DATE     TIMESTAMP       DEFAULT CURRENT_TIMESTAMP,
+    BS_MOD_DATE     TIMESTAMP       DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+	PRIMARY KEY(BS_NO)
 );
 
+
+-- 제품 알러지 정보 테이블
+CREATE TABLE TBL_ALLERGY (
+    AL_NO           INT             AUTO_INCREMENT,
+    AL_NAME         VARCHAR(50)     NOT NULL,
+    AL_REG_DATE     DATETIME        DEFAULT CURRENT_TIMESTAMP,
+    AL_MOD_DATE     DATETIME        DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (AL_NO)
+);
+SELECT * FROM TBL_ALLERGY;
+
+
+-- 제품 카테고리 테이블
+CREATE TABLE TBL_BREAD_CATEGORY (
+    BC_NO           INT             AUTO_INCREMENT,
+    BC_NAME         VARCHAR(20)     NOT NULL,
+    BC_REG_DATE     DATETIME        DEFAULT CURRENT_TIMESTAMP,
+    BC_MOD_DATE     DATETIME        DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (BC_NO)
+);
+SELECT * FROM TBL_BREAD_CATEGORY;
+
+
+
+-- 어드민 테이블
+CREATE TABLE TBL_ADMIN (
+    A_NO             INT             AUTO_INCREMENT,
+    A_ID             VARCHAR(30)     NOT NULL UNIQUE,
+    A_PW             VARCHAR(100)    NOT NULL,
+    A_PHONE          VARCHAR(30)     NOT NULL,
+    A_MAIL           VARCHAR(50)     NOT NULL,
+    A_PART           INT             NOT NULL,
+    A_POSITION       INT             NOT NULL,
+    A_REG_DATE       TIMESTAMP       DEFAULT CURRENT_TIMESTAMP,
+    A_MOD_DATE       TIMESTAMP       DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    AS_NO            INT             DEFAULT 1,
+    PRIMARY KEY (A_NO),
+    FOREIGN KEY (A_PART) REFERENCES TBL_PART(A_PART),
+    FOREIGN KEY (A_POSITION) REFERENCES TBL_POSITION(A_POSITION), 
+    FOREIGN KEY (AS_NO) REFERENCES TBL_ADMIN_STATUS(AS_NO)
+);
 SELECT * FROM TBL_ADMIN;
 
-CREATE TABLE TBL_ADMIN_STATUS(
-                                 AS_NO		INT 			AUTO_INCREMENT,
-                                 AS_NAME		VARCHAR(10)		NOT NULL,
-                                 AS_REG_DATE	TIMESTAMP 		DEFAULT NOW(),
-                                 AS_MOD_DATE	TIMESTAMP,
-                                 PRIMARY KEY(AS_NO)
-);
 
+-- 어드민 가입 상태 테이블
+CREATE TABLE TBL_ADMIN_STATUS (
+    AS_NO           INT             AUTO_INCREMENT,
+    AS_NAME         VARCHAR(10)     NOT NULL,
+    AS_REG_DATE     TIMESTAMP       DEFAULT CURRENT_TIMESTAMP,
+    AS_MOD_DATE     TIMESTAMP       DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (AS_NO)
+);
 SELECT * FROM TBL_ADMIN_STATUS;
 
-INSERT INTO TBL_ADMIN_STATUS(AS_NAME) VALUES('승인대기');
-INSERT INTO TBL_ADMIN_STATUS(AS_NAME) VALUES('승인완료');
 
-CREATE TABLE TBL_ADMIN_PART(
-                               PART_NO			INT 			AUTO_INCREMENT,
-                               PART_NAME			VARCHAR(20)		NOT NULL,
-                               PART_REG_DATE		TIMESTAMP 		DEFAULT NOW(),
-                               PART_MOD_DATE		TIMESTAMP,
-                               PRIMARY KEY(PART_NO)
+-- 어드민 부서 테이블
+CREATE TABLE TBL_ADMIN_PART (
+    PART_NO         INT             AUTO_INCREMENT,
+    PART_NAME       VARCHAR(20)     NOT NULL,
+    PART_REG_DATE   TIMESTAMP       DEFAULT CURRENT_TIMESTAMP,
+    PART_MOD_DATE   TIMESTAMP       DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (PART_NO)
 );
-
 SELECT * FROM TBL_ADMIN_PART;
 
-INSERT INTO TBL_ADMIN_PART(PART_NAME) VALUES('상품관리부');
-INSERT INTO TBL_ADMIN_PART(PART_NAME) VALUES('기술부');
-INSERT INTO TBL_ADMIN_PART(PART_NAME) VALUES('총무부');
-INSERT INTO TBL_ADMIN_PART(PART_NAME) VALUES('경리부');
-INSERT INTO TBL_ADMIN_PART(PART_NAME) VALUES('개발부');
-INSERT INTO TBL_ADMIN_PART(PART_NAME) VALUES('품질관리부');
-INSERT INTO TBL_ADMIN_PART(PART_NAME) VALUES('해외영업부');
-INSERT INTO TBL_ADMIN_PART(PART_NAME) VALUES('국내영업부');
-INSERT INTO TBL_ADMIN_PART(PART_NAME) VALUES('고객관리부');
-INSERT INTO TBL_ADMIN_PART(PART_NAME) VALUES('대표이사');
 
-
-
-CREATE TABLE TBL_ADMIN_POSITION(
-                                   POSITION_NO				INT 			AUTO_INCREMENT,
-                                   POSITION_NAME			VARCHAR(20)		NOT NULL,
-                                   POSITION_REG_DATE		TIMESTAMP 		DEFAULT NOW(),
-                                   POSITION_MOD_DATE		TIMESTAMP,
-                                   PRIMARY KEY(POSITION_NO)
+-- 어드민 직책 테이블
+CREATE TABLE TBL_ADMIN_POSITION (
+    POSITION_NO          INT             AUTO_INCREMENT,
+    POSITION_NAME        VARCHAR(20)     NOT NULL,
+    POSITION_REG_DATE    TIMESTAMP       DEFAULT CURRENT_TIMESTAMP,
+    POSITION_MOD_DATE    TIMESTAMP       DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (POSITION_NO)
 );
 SELECT * FROM TBL_ADMIN_POSITION;
 
-INSERT INTO TBL_ADMIN_POSITION(POSITION_NAME) VALUES('사원');
-INSERT INTO TBL_ADMIN_POSITION(POSITION_NAME) VALUES('주임');
-INSERT INTO TBL_ADMIN_POSITION(POSITION_NAME) VALUES('대리');
-INSERT INTO TBL_ADMIN_POSITION(POSITION_NAME) VALUES('과장');
-INSERT INTO TBL_ADMIN_POSITION(POSITION_NAME) VALUES('차장');
-INSERT INTO TBL_ADMIN_POSITION(POSITION_NAME) VALUES('부장');
-INSERT INTO TBL_ADMIN_POSITION(POSITION_NAME) VALUES('수석부장');
-INSERT INTO TBL_ADMIN_POSITION(POSITION_NAME) VALUES('부사장');
-INSERT INTO TBL_ADMIN_POSITION(POSITION_NAME) VALUES('사장');
-INSERT INTO TBL_ADMIN_POSITION(POSITION_NAME) VALUES('CEO');
+
+-- 공지사항 게시판 테이블
+CREATE TABLE TBL_BOARD (
+    BD_NO                INT             AUTO_INCREMENT,
+    BD_PREFIX		     VARCHAR(10)	 NOT NULL,
+    BD_TITLE             VARCHAR(100)    NOT NULL,
+    BD_BODY              VARCHAR(1000)   NOT NULL,
+    BD_OWNER             VARCHAR(30)     DEFAULT NULL,
+    BD_ATTACH_FILE1_URL  VARCHAR(100)    DEFAULT NULL,
+    BD_ATTACH_FILE2_URL  VARCHAR(100)    DEFAULT NULL,
+    BD_REG_DATE          TIMESTAMP       DEFAULT CURRENT_TIMESTAMP,
+    BD_MOD_DATE          TIMESTAMP       DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (BD_NO),
+    FOREIGN KEY (BD_OWNER) REFERENCES TBL_MEMBER(M_ID)  
+);
+SELECT * FROM TBL_BOARD;
+
+-- 유저 등급 테이블
+CREATE TABLE TBL_MEMBER_GRADE (
+    MG_NO              INT             AUTO_INCREMENT,
+    MG_NAME            VARCHAR(20)     NOT NULL,
+    MG_MIN_PAYMENT     INT             NOT NULL,
+    MG_MAX_PAYMENT     INT             NOT NULL,
+    MG_REG_DATE        TIMESTAMP       DEFAULT CURRENT_TIMESTAMP,
+    MG_MOD_DATE        TIMESTAMP       DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (MG_NO)
+);
+SELECT * FROM TBL_MEMBER_GRADE;
+
+
+-- 유저 등급별 가격 테이블
+CREATE TABLE TBL_BREAD_GRADE_PRICE (
+    BP_NO            INT             AUTO_INCREMENT,
+    B_NO             INT             NOT NULL,
+    MG_NO            INT             NOT NULL,
+    B_GRADE_PRICE    INT             NOT NULL,
+    PRIMARY KEY (BP_NO),
+    FOREIGN KEY (B_NO) REFERENCES TBL_BREAD(B_NO),
+    FOREIGN KEY (MG_NO) REFERENCES TBL_MEMBER_GRADE(MG_NO)
+);
+SELECT * FROM TBL_MEMBER_GRADE;
+
+
+-- 채팅 테이블
+CREATE TABLE TBL_CHAT (
+    CHAT_NO          INT             AUTO_INCREMENT,
+    M_ID             VARCHAR(20)     DEFAULT NULL,
+    M_KAKAO_ID       VARCHAR(100)    DEFAULT NULL,
+    M_GOOGLE_ID      VARCHAR(100)    DEFAULT NULL,
+    CHAT_MESSAGE     TEXT            NOT NULL,
+    CHAT_IMG_URL     VARCHAR(250)    DEFAULT NULL,
+    CHAT_REG_DATE    DATETIME        DEFAULT CURRENT_TIMESTAMP,
+    CH_ROOM_ID       VARCHAR(20)     DEFAULT NULL,
+    PRIMARY KEY (CHAT_NO),
+    FOREIGN KEY (M_ID) REFERENCES TBL_MEMBER(M_ID)
+);
+SELECT * FROM TBL_CHAT;
+
+
+-- TBL_CHAT_ROOM 여기는 잘모르겠음 익현님 수정좀 해주세요
+CREATE TABLE TBL_CHAT_ROOM (
+    CH_NO           INT             AUTO_INCREMENT,
+    CH_ROOM_ID      VARCHAR(20)     DEFAULT NULL,
+    CH_REG_DATE     DATETIME        DEFAULT CURRENT_TIMESTAMP,
+    CH_MOD_DATE     DATETIME        DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (CH_NO)
+);
+SELECT * FROM TBL_CHAT_ROOM;
+
+
+-- FAQ 테이블
+CREATE TABLE TBL_FAQ (
+    FAQ_NO           INT             AUTO_INCREMENT,
+    FAQ_CATEGORY     VARCHAR(10)     NOT NULL,
+    FAQ_TITLE        VARCHAR(50)     NOT NULL,
+    FAQ_CONTENT      TEXT            DEFAULT NULL,
+    FAQ_REG_DATE     DATETIME        DEFAULT CURRENT_TIMESTAMP,
+    FAQ_MOD_DATE     DATETIME        DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (FAQ_NO)
+);
+SELECT * FROM TBL_FAQ;
+
+-- 위시리스트 테이블
+CREATE TABLE TBL_WISHLIST (
+    WL_NO           INT             AUTO_INCREMENT,
+    M_NO            INT             DEFAULT NULL,
+    B_NO            INT             NOT NULL,
+    WL_QUANTITY     INT             DEFAULT 1,
+    WL_DATE         TIMESTAMP       DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (WL_NO),
+    FOREIGN KEY (M_NO) REFERENCES TBL_MEMBER(M_NO),
+    FOREIGN KEY (B_NO) REFERENCES TBL_BREAD(B_NO)    
+);
+SELECT * FROM TBL_WISHLIST;
+
+DESCRIBE TBL_WISHLIST;
+
+-- 주문 테이블
+CREATE TABLE TBL_ORDER (
+    ORDER_NO           INT             AUTO_INCREMENT,
+    M_NO               INT             NOT NULL,
+    ORDER_ID           VARCHAR(50)     NOT NULL,
+    ORDER_NAME         VARCHAR(100)    NOT NULL,
+    ORDER_AMOUNT       INT             NOT NULL,
+    ORDER_DATE         TIMESTAMP       DEFAULT CURRENT_TIMESTAMP,
+    RECIPIENT          VARCHAR(50)     DEFAULT NULL,
+    PHONE              VARCHAR(20)     DEFAULT NULL,
+    ZIPCODE            VARCHAR(10)     DEFAULT NULL,
+    ADDRESS            VARCHAR(255)    DEFAULT NULL,
+    DELIVERY_MESSAGE   VARCHAR(100)    DEFAULT NULL,
+    PRIMARY KEY (ORDER_NO),
+    FOREIGN KEY (M_NO) REFERENCES TBL_MEMBER(M_NO)
+);
+SELECT * FROM TBL_ORDER;
+
+
+-- 주문 상태 테이블
+CREATE TABLE TBL_ORDER_ITEMS (
+    ORDER_ITEM_NO     INT             AUTO_INCREMENT,
+    ORDER_NO          INT             NOT NULL,
+    B_NO              INT             NOT NULL,
+    QUANTITY          INT             NOT NULL,
+    PRICE             INT             NOT NULL,
+    ORDER_STATUS      INT             DEFAULT 1,
+    PRIMARY KEY (ORDER_ITEM_NO),
+    FOREIGN KEY (ORDER_NO) REFERENCES TBL_ORDER(ORDER_NO), 
+    FOREIGN KEY (B_NO) REFERENCES TBL_BREAD(B_NO)          
+);
+SELECT * FROM TBL_ORDER_ITEMS;
+
+
+-- 트리거
+DELIMITER //
+
+CREATE TRIGGER update_grade_price_status
+AFTER INSERT ON TBL_BREAD_GRADE_PRICE
+FOR EACH ROW
+BEGIN
+    UPDATE TBL_BREAD
+    SET B_GRADE_PRICE_STATUS = 1
+    WHERE B_NO = NEW.B_NO;
+END //
+
+DELIMITER ;
+
+
+DELIMITER //
+
+CREATE TRIGGER update_grade_price_status_on_delete
+AFTER DELETE ON TBL_BREAD_GRADE_PRICE
+FOR EACH ROW
+BEGIN
+    DECLARE remaining_count INT;
+
+    -- 해당 B_NO의 남은 등급별 가격 항목이 있는지 확인
+    SELECT COUNT(*) INTO remaining_count
+    FROM TBL_BREAD_GRADE_PRICE
+    WHERE B_NO = OLD.B_NO;
+
+    -- 남은 항목이 없으면 B_GRADE_PRICE_STATUS를 0으로 업데이트
+    IF remaining_count = 0 THEN
+        UPDATE TBL_BREAD
+        SET B_GRADE_PRICE_STATUS = 0
+        WHERE B_NO = OLD.B_NO;
+    END IF;
+END //
+
+DELIMITER ;

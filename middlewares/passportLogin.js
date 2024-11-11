@@ -17,10 +17,10 @@ const passportLocalLogin = (req, res, next) => {
       } else {
         req.login(user, (loginErr) => {
           if (loginErr) {
-            return next(loginErr); // 오류 발생 시 다음 미들웨어로 전달
+            return next(loginErr);
           }
-          console.log("loginUser : ", user);
-          return res.render("member/login_success", { loginedMember: user });
+            console.log('user ===>', user)
+            return res.render("member/login_success");
         });
       }
     }

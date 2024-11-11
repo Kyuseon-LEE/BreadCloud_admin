@@ -4,9 +4,13 @@
         <h2>어드민 서비스</h2>
 
         <div class="login_status">
-            <a href="/member/login">로그인</a>
-            <a href="/member/signup">회원가입</a>
-            <a href="">내정보</a>
+            <% if (user) {%>
+                <a href="/member/logout">로그아웃</a>
+                <a href="/member/profile">내정보</a>
+            <% } else { %>
+                <a href="/member/login">로그인</a>
+                <a href="/member/signup">회원가입</a>
+            <% } %>
         </div>
     </div>
 </header>
