@@ -1,0 +1,175 @@
+.article_wrap {
+    width: 70%;
+    margin: 150px auto;
+    font-family: Arial, sans-serif;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #333;
+    padding-bottom: 15px;
+}
+
+.header div {
+    display: flex;
+    margin-left: 20px;
+}
+
+.header span {
+    margin-left: 10px;
+    margin-top: 20px;
+    color: #666;
+}
+
+.header select#faq-category {
+    border-radius: 4px;
+    text-align: center;
+    width: 150px;
+}
+
+h1 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin: 0;
+}
+
+.content table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.content table thead tr {
+    border-bottom: 1px solid #333;
+}
+
+.content table th,
+.content table td {
+    padding: 15px;
+}
+
+.content table tbody tr {
+    border-bottom: 1px solid #ddd;
+}
+
+.content table th:first-child,
+.content table td:first-child {
+    width: 10%;
+    text-align: center;
+}
+
+.content table th:nth-child(2),
+.content table td:nth-child(2) {
+    width: 15%;
+}
+
+.content table th:nth-child(3),
+.content table td:nth-child(3) {
+    width: 35%;
+}
+
+.content table th:nth-child(4),
+.content table td:nth-child(4) {
+    width: 15%;
+    text-align: center;
+}
+
+.content table th:nth-child(5),
+.content table td:nth-child(5),
+.content table th:nth-child(6),
+.content table td:nth-child(6) {
+    width: 12.5%;
+    text-align: center;
+}
+
+.content table td:hover {
+    cursor: pointer;
+}
+
+#pagination_wrap {
+    text-align: center;
+    margin: 30px;
+}
+
+#pagination_wrap button {
+    background-color: #fff;
+    padding: 5px 10px;
+    border: 1px solid #ddd;
+    font-size: 1.1em;
+    cursor: pointer;
+    border-radius: 3px;
+    margin: 0 3px;
+}
+
+.faq-content-row td {
+    padding: 0;
+}
+
+.faq-content {
+    display: none;
+    padding: 100px 0;
+    background-color: #fff;
+    cursor: default;
+}
+
+.page-number.active {
+    color: #ff3636;
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
+
+.search input {
+    width: 250px;
+    height: 35px;
+    padding: 0 12px;
+    font-size: 13px;
+    color: #737881;
+    border: 1px solid #dde1e5;
+    border-radius: 4px 0 0 4px;
+    background-color: #fff;
+    outline: none;
+}
+
+.search .search-button {
+    height: 37px;
+    line-height: 35px;
+    font-size: 13px;
+    color: #fff;
+    background-color: #bad3ff;
+    padding: 0 15px;
+    border: 1px solid #bad3ff;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+}
+
+.add-button-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.add-post-button {
+    position: relative;
+    top: -80px;
+    right: 10px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #fff;
+    background-color: #4CAF50;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.add-post-button:hover {
+    background-color: #45a049;
+}

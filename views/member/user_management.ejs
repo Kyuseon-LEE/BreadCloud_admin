@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%- include('../include/title.ejs') %>
+    <link rel="stylesheet" href="/css/member/user_management.css">
+    <script src="/js/member/user_managment.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+<%- include('../include/header.ejs') %>
+<%- include('../include/nav.ejs') %>
+    <article>
+        <div class="word">
+            유저 가입 관리 시스템
+        </div>
+        <div class="user_table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>고유번호</th>
+                        <th>유저 아이디</th>
+                        <th>유저 닉네임</th>
+                        <th>유저 이메일</th>
+                        <th>유저 연락처</th>
+                        <th>유저 가입일</th>
+                        <th>유저 수정일</th>
+                        <th>유저 등급</th>
+                    </tr>
+                </thead>
+                <tbody id="user_tbody">
+
+                </tbody>
+            </table>
+        </div>
+        <div id="pagination_wrap"></div>
+    </article>
+<%- include('../include/footer.ejs') %>
+</body>
+</html>

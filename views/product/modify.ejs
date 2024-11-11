@@ -46,6 +46,10 @@
                             <td><input type="text" name="b_price" value="<%= currentItem.bread.B_PRICE%>" required></td>
                         </tr>
                         <tr>
+                            <td>적립금</td>
+                            <td><input type="number" name="b_point" value="<%= currentItem.bread.B_POINT %>"required></td>
+                        </tr>
+                        <tr>
                             <td>가격 옵션</td>
                             <td>
                                 <input type="checkbox" id="grade-price" name="grade_price_enabled"<%= currentItem.bread.B_GRADE_PRICE_STATUS ? 'checked' : '' %>>
@@ -161,6 +165,27 @@
                             <td>1인 최대 구매수량</td>
                             <td>
                                 <input type="number" name="b_limit_sales_count" value="<%= currentItem.bread.B_LIMIT_SALES_COUNT %>"  required>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>상품 상태</td>
+                            <td>
+                                <select name="bs_no" required>
+                                    <option value="">-- 보관 방법 선택 --</option>
+                                    <%
+                                    for(let i = 0; i < selectData.status.length; i++) {
+                                    %>
+                                        <option value="<%= selectData.status[i].BS_NO%>"
+                                        <%
+                                        if (selectData.status[i].BS_NO == currentItem.bread.BS_NO) {
+                                        %>
+                                                selected
+                                                <% } %>>
+                                            <%= selectData.status[i].BS_NAME %></option>
+                                    <%
+                                    }
+                                    %>
+                                </select>
                             </td>
                         </tr>
                         <tr>
