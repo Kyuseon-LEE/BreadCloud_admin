@@ -42,6 +42,10 @@
                             <td><input type="number" name="b_price" required></td>
                         </tr>
                         <tr>
+                            <td>적립금</td>
+                            <td><input type="number" name="b_point" required></td>
+                        </tr>
+                        <tr>
                             <td>가격 옵션</td>
                             <td>
                                 <input type="checkbox" id="grade-price">
@@ -128,6 +132,21 @@
                             <td>1인 최대 구매수량</td>
                             <td>
                                 <input type="number" name="b_limit_sales_count" required>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>상품 상태</td>
+                            <td>
+                                <select name="bs_no">
+                                    <option>--상품 상태 선택-</option>
+                                    <%
+                                        for(let i = 0; i < selectData.status.length; i++) {
+                                    %>
+                                        <option value="<%= selectData.status[i].BS_NO %>"><%= selectData.status[i].BS_NAME %></option>
+                                    <%
+                                        }
+                                    %>
+                                </select>
                             </td>
                         </tr>
                         <tr>

@@ -33,6 +33,40 @@ const initEvents = () => {
         }
     });
 
+    $(document).on('click', '.b-modify', function () {
+        let b_no = $(this).data('b_no');
+        let b_name = $(this).data('b_name');
+
+        if (confirm(`${b_name} 제품을 수정 하시겠습니까?`)) {
+            location.href = `/product/update?b_no=${b_no}`;
+        } else {
+            alert('요청이 취소되었습니다.');
+        }
+    });
+
+    $(document).on('click', '.b-delete', function () {
+        let b_no = $(this).data('b_no');
+        let b_name = $(this).data('b_name');
+
+        if (confirm(`${b_name} 제품을 정말 삭제하시겠습니까?`)) {
+            axios.post(`/product/delete`, {b_no: b_no})
+                .then(res => {
+                    if (res === 'SUCCESS') {
+                        alert('성공적으로 삭제되었습니다.');
+                        location.reload();
+                    } else {
+                        alert('요청중 오류가 발생했습니다.');
+                    }
+                })
+                .catch(err => {
+                    alert('오류가 발생했습니다.');
+                })
+        } else {
+            alert('요청이 취소되었습니다.');
+        }
+    });
+
+
     $('.category-options .sort-option').on('click', async function (event) {
         event.preventDefault();
 
@@ -161,7 +195,7 @@ const appendList = (list) => {
                 <td>${item.B_PRICE}원</td>
                 <td>${new Date(item.B_REG_DATE).toLocaleString()}</td>
                 <td>${new Date(item.B_MOD_DATE).toLocaleString()}</td>
-                <td>0</td>
+                <td>${item.B_POINT}원</td>
                 <td>
                 ${item.BS_NO === 1 ? "정상" : item.BS_NO === 2 ? "품절" : item.BS_NO === 3 ? "숨김" : "알 수 없음"}
                 </td>
