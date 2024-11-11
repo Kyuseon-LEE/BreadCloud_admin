@@ -11,7 +11,8 @@ router.get('/logout', memberController.logout);
 router.post('/update_part', memberController.updatePart);
 router.post('/update_position', memberController.updatePosition);
 router.post('/update_status', memberController.updateStatus);
-router.get('/management', memberController.management);
+router.get('/admin_management', memberController.adminManagement);
+router.get('/user_management', memberController.userManagement);
 router.get('/get_admin_count', memberController.getAdminCount);
 router.get('/management/:page', memberController.managementPage);
 router.get('/metadata', memberController.getMetadata);
@@ -21,4 +22,6 @@ router.post('/grade_add_confirm', memberController.gradeAddConfirm);
 router.get('/grade_modify', memberController.gradeModifyPage);
 router.post('/grade_modify_confirm', memberController.gradeModifyConfirm);
 router.post('/grade_delete', memberController.gradeDeleteConfirm);
+
+router.post('/getUserList', memberController.getUserList);
 module.exports = router;

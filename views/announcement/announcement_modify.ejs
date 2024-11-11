@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <%- include('../include/title.ejs') %>
-    <link rel="stylesheet" href="/css/board/write.css">
+    <link rel="stylesheet" href="/css/announcement/announcement_modify.css">
 
     <!-- CKEDITOR-->
     <link rel="stylesheet" href="/css/product/ckeditor.css">
@@ -29,14 +29,22 @@
         </div>
 
         <div class="write-box">
-            <form action="/board/modify_confirm" name="board_modify_form" method="post" enctype="multipart/form-data">
+            <form action="/announcement/modify_confirm" name="board_modify_form" method="post" enctype="multipart/form-data">
                 <table>
                     <tbody>
                         <tr>
                             <td>제목</td>
                             <td>
-                                <input type="hidden" name="bd_no" value="<%= board.BD_NO %>">
-                                <input type="text" id="title" name="bd_title" value="<%= board.BD_TITLE%>" placeholder="제목을 입력해주세요.">
+                                <div class="title-input-wrapper">
+                                    <select id="prefix" name="bd_prefix">
+                                        <option value="">선택하세요</option>
+                                        <option value="[공지]" <% if (board.BD_PREFIX === "[공지]") { %> selected <% } %>>[공지]</option>
+                                        <option value="[이벤트]" <% if (board.BD_PREFIX === "[이벤트]") { %> selected <% } %>>[이벤트]</option>
+                                        <option value="[뉴스]" <% if (board.BD_PREFIX === "[뉴스]") { %> selected <% } %>>[뉴스]</option>
+                                    </select>
+                                    <input type="hidden" name="bd_no" value="<%= board.BD_NO %>">
+                                    <input type="text" id="title" name="bd_title" value="<%= board.BD_TITLE %>" placeholder="제목을 입력해주세요.">
+                                </div>
                             </td>
                         </tr>
                         <tr>
@@ -69,8 +77,8 @@
                         </tr>
                         <tr>
                             <td colspan="2">
-                                <button type="submit">등록</button>
-                                <button>초기화</button>
+                                <button type="submit">수정</button>
+                                <button type="reset">초기화</button>
                             </td>
                         </tr>
                     </tbody>

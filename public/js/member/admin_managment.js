@@ -29,7 +29,6 @@ const initEvents = async () => {
                 .then(res => {
                     if (res === 'SUCCESS') {
                         alert('부서 수정이 완료되었습니다');
-                        location.reload()
                     }
 
                     else
@@ -55,7 +54,6 @@ const initEvents = async () => {
                 .then(res => {
                     if (res === 'SUCCESS') {
                         alert('직책 수정이 완료되었습니다');
-                        location.reload()
                     }
 
                     else
@@ -81,7 +79,6 @@ const initEvents = async () => {
                 .then(res => {
                     if (res === 'SUCCESS') {
                         alert('권한 수정이 완료되었습니다');
-                        location.reload()
                     }
 
                     else
