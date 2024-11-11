@@ -2,23 +2,25 @@ $(document).ready(function() {
     const socket = io('http://localhost:3000', {
         withCredentials: true,
         transports: ['websocket'],
+        
     });
+
+    socket.on('newChatRoom', (data) => {
+        console.log(data.message);  
+        const newRoomId = data.chatRoomId;
+        console.log(data);
+        console.log('newRoomId', newRoomId);
+        
+        addNewChatRoomToUI(newRoomId);
+    });
+    
     getChatRooms();
 
-    socket.on('newChatRoom', function(newRoom) {
-        console.log("새로운 채팅방이 생성되었습니다:", newRoom);
-        renderRooms([newRoom], true);
-    })
-
-    socket.on('updateUnreadStatus', function({chatRoomId, count}) {
-        console.log(`${chatRoomId}의 읽지 않은 메시지`, count);
-        updateUnreadUI(chatRoomId, count);
-    })
-    
     // 채팅방 클릭 이벤트 설정
     $(document).on('click', '.chat-room', function() {
         let chatRoomId = $(this).data('room-id');
         console.log(`${chatRoomId}방에 입장하였습니다.`, chatRoomId);
+        $(this).css('background-color', '#f8f8f8');
         openChatWindow(chatRoomId);
 
         // 클릭 시 읽지 않은 메시지 수 초기화
@@ -85,7 +87,7 @@ function getChatRooms() {
 // 채팅방을 클릭하면 새로운 창을 열어 소켓 연결을 시작하는 함수
 function openChatWindow(chatRoomId) {
     let chatUrl = `/chat/chatRoom?chatRoomId=${chatRoomId}`;
-    window.open(chatUrl, '_blank', 'width=600,height=600');
+    window.open(chatUrl, '_blank', 'width=500,height=600');
 }
 
 // 읽지 않은 메시지 수를 업데이트하는 함수
@@ -160,4 +162,48 @@ function updateUnreadUI(chatRoomId, count) {
     let chatRoom = $(`[data-room-id='${chatRoomId}']`);
     chatRoom.find('.unread-count').text(count);  // 읽지 않은 메시지 수 반영
     chatRoom.find('.room-status').text(count === 0 ? '읽음' : '읽지 않음');  // 상태 변경
+}
+
+
+function addNewChatRoomToUI(roomId) {
+    const roomContainer = document.querySelector('.rooms');
+    
+    if (!roomContainer) {
+        console.error('채팅방 리스트를 담을 요소를 찾을 수 없습니다.');
+        return; // 요소가 없으면 함수 종료
+    }
+
+    // 이미 채팅방이 존재하는지 확인
+    let existingRoom = roomContainer.querySelector(`[data-room-id="${roomId}"]`);
+
+    if (existingRoom) {
+        // 채팅방이 존재하면 읽지 않음 카운트를 증가시킴
+        const unreadCount = existingRoom.querySelector('.unread-count');
+        unreadCount.textContent = parseInt(unreadCount.textContent) + 1; // 읽지 않은 메시지 카운트 증가
+        const roomStatus = existingRoom.querySelector('.room-status');
+        roomStatus.textContent = '읽지 않음';  // 읽지 않은 상태로 업데이트
+        existingRoom.style.backgroundColor = 'skyblue';
+        return; // 채팅방을 새로 생성하지 않고 함수 종료
+    }
+
+    // 채팅방이 존재하지 않으면 새 채팅방을 생성
+    const newRoomElement = document.createElement('div');
+    newRoomElement.classList.add('chat-room');
+    newRoomElement.setAttribute('data-room-id', roomId);
+    newRoomElement.style.backgroundColor = 'skyblue';
+
+    const roomName = document.createElement('div');
+    roomName.classList.add('room-name');
+    roomName.textContent = `${roomId}님의 문의입니다.`;  // 채팅방 이름 (예시로 roomId 사용)
+    
+    const roomStatus = document.createElement('div');
+    roomStatus.classList.add('room-status');
+    roomStatus.textContent = '읽지 않음';  // 기본 상태 설정
+    
+    const unreadCount = document.createElement('span');
+    unreadCount.classList.add('unread-count');
+    unreadCount.textContent = '0';  // 기본 읽지 않은 메시지 수
+
+    newRoomElement.append(roomName, roomStatus, unreadCount);
+    roomContainer.prepend(newRoomElement);  // 새로운 채팅방을 목록의 맨 앞에 추가
 }

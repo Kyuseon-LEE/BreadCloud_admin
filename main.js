@@ -8,12 +8,12 @@ const productRouter = require('./routes/prodcutRouter');
 const chatRouter = require('./routes/chatRouter');
 const boardRouter = require('./routes/boardRouter');
 const notionRouter = require('./routes/notionRouter');
+
 const session = require("express-session");
 const Memorystore = require('memorystore')(session);
 const compression = require('compression');
 const { passportConfigure, passport } = require('./config/passportConfigure');
 const cors = require('cors');
-
 const http = require('http');
 const { Server } = require('socket.io');
 const ioClient = require('socket.io-client');
@@ -21,12 +21,14 @@ const ioClient = require('socket.io-client');
 // Session 설정
 const maxAge = 1000 * 60 * 30;
 const sessionObj = {
-  secret: 'green!@#$%^',
+  name: 'admin',
+  secret: 'green!@#$%^1',
   resave: false,
   saveUninitialized: true,
   store: new Memorystore({ checkPeriod: maxAge }),
   cookie: {
     maxAge: maxAge,
+    secure: false 
   }
 };
 
