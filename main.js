@@ -27,21 +27,28 @@ const sessionObj = {
   store: new Memorystore({ checkPeriod: maxAge }),
   cookie: {
     maxAge: maxAge,
-    sameSite: 'None',
   }
 };
+
+main.use(session(sessionObj));
+passportConfigure(main);
+
+main.use((req, res, next) => {
+  res.locals.user = req.user || null;
+  console.log('locals.user',req.user);
+  next();
+});
 
 // View Engine 설정
 main.set('views', path.join(__dirname, 'views'));
 main.set('view engine', 'ejs');
-
-main.use(session(sessionObj));
-passportConfigure(main);
 main.use(express.json());
 main.use(express.urlencoded({ extended: false }));
 main.use(cookieParser());
 main.use(compression());
 main.use(express.static(path.join(__dirname, 'public')));
+
+
 main.use('/', homeRouter);
 main.use('/member', memberRouter);
 main.use('/product', productRouter);

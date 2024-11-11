@@ -43,7 +43,6 @@
             </select>
         </div>
 
-        <!-- 카테고리 필터는 모두 표시 -->
         <div class="category-options">
             <span class="category-title">카테고리</span>
             <a href="#none" class="sort-option" data-filter="category:1">빵</a>
@@ -51,7 +50,6 @@
             <a href="#none" class="sort-option" data-filter="category:2">케이크</a>
         </div>
 
-        <!-- 단일 정렬 옵션 표시 영역 -->
         <div class="sort-options">
             <div class="sort-group" id="sort-number">
                 <span class="sort-title">번호순</span>
@@ -126,11 +124,7 @@
         </tbody>
     </table>
 
-    <div id="pagination" class="pagination">
-        <button id="prev-page" class="page-button">이전</button>
-        <span id="page-numbers"></span>
-        <button id="next-page" class="page-button">다음</button>
-    </div>
+    <div id="pagination_wrap"></div>
 </article>
 <%- include('../include/footer.ejs') %>
 </body>

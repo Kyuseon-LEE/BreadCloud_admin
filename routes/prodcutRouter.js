@@ -6,7 +6,7 @@ router.get('/add', productController.add);
 router.post('/add_confirm', UPLOAD_BREAD_IMG_MIDDLEWARE(), productController.addConfirm);
 router.post('/upload', UPLOAD_BREAD_DETAIL_IMG(), productController.upload);
 router.get('/list', productController.list);
-router.get('/sorted_list', productController.sortedList);
+router.get('/get_products', productController.getProducts);
 router.get('/product_search', productController.productSearch);
 router.get('/bread_list_count', productController.productListCount);
 router.get('/update', productController.productUpdate);
