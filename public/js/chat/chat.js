@@ -1,5 +1,5 @@
 $(document).ready(function() {
-<<<<<<< HEAD
+
     const socket = io('http://localhost:3000', {
         withCredentials: true,
         transports: ['websocket'],
@@ -17,10 +17,6 @@ $(document).ready(function() {
     
     getChatRooms();
 
-=======
-    getChatRooms();
-    
->>>>>>> 6f5d613c53cb0f2cabd56dfdff31ef03a873dce5
     // 채팅방 클릭 이벤트 설정
     $(document).on('click', '.chat-room', function() {
         let chatRoomId = $(this).data('room-id');
@@ -121,6 +117,8 @@ function getUnreadCount(chatRoomId) {
         console.log("[getUnreadCount] axios통신에 실패했습니다");
     });
 }
+
+
 //필터링
 function filterChatRoom (filter) {
     $('.chat-room').each(function () {
