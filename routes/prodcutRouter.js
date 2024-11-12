@@ -13,4 +13,14 @@ router.get('/update', productController.productUpdate);
 router.post('/delete', productController.productDelete);
 router.post('/update_confirm', UPLOAD_BREAD_IMG_MIDDLEWARE(), productController.productUpdateConfirm);
 router.get('/get_product', productController.getProduct);
+
+
+// qna 답변하기
+router.get('/qna_list', productController.qnaList);
+router.post('/qna_answer', productController.saveAnswer);
+
+// 주문 조회
+router.get('/order_list', productController.orderList);
+
+
 module.exports = router;
