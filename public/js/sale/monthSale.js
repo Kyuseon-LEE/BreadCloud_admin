@@ -3,17 +3,17 @@ let categorySalesChart = null;  // 전역 변수로 선언하여 기존 차트�
 $(document).ready(function() {
     console.log("Document ready()");
 
-    getMonthSaleData();
-    getMonthMemberCount();
-    getMonthSaledataFromGender();
-    getMonthsaleFromCategory();
+    getDaySaleData();
+    getDayMemberCount();
+    getDaySaledataFromGender();
+    getDaysaleFromCategory();
     renderGenderChart();
-    getMonthSaleFromAge();
+    getDaySaleFromAge();
     getTopMonthMember();
     // renderChartAboutAge();
 });
 
-function getMonthSaleData() {
+function getDaySaleData() {
     axios.post('/sale/getMonthSaleData')
     .then(response => {
         let total_quantity = parseInt(response.data.result[0].TOTAL_QUANTITY, 10);
@@ -27,7 +27,7 @@ function getMonthSaleData() {
     });
 }
 
-function getMonthMemberCount() {
+function getDayMemberCount() {
     axios.post('/sale/getMonthMemberCount')
     .then(response => {
         const currentMonth = new Date().toISOString().slice(0, 7); // 현재 연도-월 (YYYY-MM 형식)
@@ -43,7 +43,7 @@ function getMonthMemberCount() {
     });
 }
 
-function getMonthSaledataFromGender() {
+function getDaySaledataFromGender() {
     axios.post('/sale/getMonthSaledataFromGender')
     .then(response => {
         const result = response.data;
@@ -59,7 +59,7 @@ function getMonthSaledataFromGender() {
     });
 }
 
-function getMonthsaleFromCategory() {
+function getDaysaleFromCategory() {
     axios.post('/sale/getMonthsaleFromCategory')
     .then(response => {
         const result = response.data;
@@ -167,7 +167,7 @@ function renderSalesChart(labels, categorySales, totalAmountData) {
         }
     });
 }
-function getMonthSaleFromAge () {
+function getDaySaleFromAge () {
     axios.post('/sale/getMonthSaleFromAge')
     .then(response => {
         let data = response.data;

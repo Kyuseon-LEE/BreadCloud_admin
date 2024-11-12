@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/sale/daySale.css">
+    <%- include('../include/title.ejs') %>
+
+    <!-- script -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="/js/sale/daySale.js"></script>
+    
+</head>
+<body>
+    <%- include('../include/header.ejs') %>
+    <%- include('../include/nav.ejs') %>
+    <article>
+        <div class="article_wrap">
+            <div class="top">
+                <div class="amount_container">
+                    <div class="summary">일일 판매 건수</div>
+                    <div class="amount"></div>
+                </div>
+                <div class="price_container">
+                    <div class="summary">일일 판매금액</div>
+                    <div class="price"></div>
+                </div>
+                <div class="member_container">
+                    <div class="summary">일일 가입회원</div>
+                    <div class="member"></div>
+                </div>
+            </div>
+            <div class="middle">
+                <div class="gender_graph">
+                  <div class="summary">일일 구매 성비</div>
+                  <canvas id="genderChart" width="1600" height="400"></canvas>
+                </div>
+            </div>
+            <div class="category_graph"> <!-- 카테고리에따른 구매량 graph -->
+                <div class="summary">일일상품별 매출</div>
+                <canvas id="salesCategoryChart" width="1600" height="400"></canvas>
+            </div>
+            <div class="age_graph"> <!-- 카테고리에따른 구매량 graph -->
+                <div class="summary">일일연령별 매출</div>
+                <canvas id="ageSaleChart" ></canvas>
+            </div>
+            <div class="bottom">
+                <div class="summary"><h2>일일매출 TOP10</h2></div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>유저ID</th>
+                            <th>닉네임</th>
+                            <th>구매건수</th>
+                            <th>구매금액</th>
+                            <th>등급</th>
+                            <th>메일</th>
+                            <th>연락처</th>
+                        </tr>
+                    </thead>
+                    <tbody id="memberTableBody">
+                        <!-- 데이터가 여기에 들어갑니다 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </article>
+    <%- include('../include/footer.ejs') %>
+</body>
+</html>

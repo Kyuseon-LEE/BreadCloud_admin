@@ -1,7 +1,8 @@
 const router = require('express').Router();
 const req = require('express/lib/request');
 const totalSaleService = require('../lib/sale/totalSaleService');
-const MonthSaleService = require('../lib/sale/monthSaleService.js')
+const MonthSaleService = require('../lib/sale/monthSaleService.js');
+const daySaleService = require('../lib/sale/daySaleService.js');
 router.get('/totalSale', (req, res) => {
     res.render('sale/totalSale');
 });
@@ -37,13 +38,36 @@ router.post('/getMonthSaledataFromGender', (req, res) => {
     MonthSaleService.getMonthSaledataFromGender(req, res);
 })
 router.post('/getMonthsaleFromCategory', (req, res) => {
-    MonthSaleService.getMonthsaleFromCategory(req, res);
+    MonthSaleService.getmonthsaleFromCategory(req, res);
 })
 router.post('/getMonthSaleFromAge', (req, res) => {
     MonthSaleService.getMonthSaleFromAge(req, res);
 })
 router.post('/getTopMonthMember', (req, res) => {
-    totalSaleService.getTopMonthMember(req, res);
+    MonthSaleService.getTopMonthMember(req, res);
+}),
+
+//하루
+router.get('/daySale', (req, res) => {
+    res.render('sale/daySale');
+});
+router.post('/getDaySaleData', (req, res) => {
+    daySaleService.getDaySaleData(req, res);
+});
+router.post('/getDayMemberCount', (req, res) => {
+    daySaleService.getDayMemberCount(req, res);
+});
+router.post('/getDaySaledataFromGender', (req, res) => {
+    daySaleService.getDaySaledataFromGender(req, res);
+})
+router.post('/getDaysaleFromCategory', (req, res) => {
+    daySaleService.getDaysaleFromCategory(req, res);
+})
+router.post('/getDaySaleFromAge', (req, res) => {
+    daySaleService.getDaySaleFromAge(req, res);
+})
+router.post('/getTopDayMember', (req, res) => {
+    daySaleService.getTopDayMember(req, res);
 }),
 
 module.exports = router;

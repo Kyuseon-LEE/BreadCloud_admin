@@ -1,0 +1,199 @@
+.article_wrap {
+    width: 100%;
+    margin: 0 auto;
+}
+.summary {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.article_wrap .top {
+    width: 85%;
+    margin: 30px auto;
+    display: flex;
+    justify-content: space-between;
+    /* background-color:  */
+}
+
+.article_wrap .top .amount_container {
+    border: 2px solid #ddd;
+    border-radius: 7px;
+    box-shadow: 10px 5px 5px #ddd;
+    width: 300px;
+    height: 150px;
+    
+}
+.article_wrap .top .amount_container .summary {
+    margin-left: 20px;
+    margin-top: 20px;
+    border-bottom: 1px solid #ddd;
+    
+}
+
+
+.article_wrap .top .amount_container .amount {
+    margin-top: 30px;
+    margin-left: 30px;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.article_wrap .top .price_container {
+    border: 2px solid #ddd;
+    border-radius: 7px;
+    box-shadow: 10px 5px 5px #ddd;
+    width: 300px;
+    height: 150px;
+    
+}
+
+.article_wrap .top .price_container .summary {
+    margin-left: 20px;
+    margin-top: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.article_wrap .top .price_container .price {
+    margin-top: 30px;
+    margin-left: 30px;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+
+
+.article_wrap .top .member_container {
+    border: 2px solid #ddd;
+    border-radius: 7px;
+    box-shadow: 10px 5px 5px #ddd;
+    width: 300px;
+    height: 150px;
+    
+}
+
+.article_wrap .top .member_container .summary {
+    margin-left: 20px;
+    margin-top: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.article_wrap .top .member_container .member {
+    margin-top: 30px;
+    margin-left: 30px;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* chart start */
+
+.middle {
+    display: flex;
+    width: 95%;
+    margin: 0 auto;
+    margin-top: 30px;
+}
+
+.middle .gender_graph {
+    width: 100%;  /* 부모 컨테이너의 너비를 100%로 설정 */
+    height: 350px; /* 고정 높이 */
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    box-shadow: 5px 5px 5px #ddd;
+    position: relative;
+    margin: 0 auto;  /* 가운데 정렬 */
+    padding-bottom: 50px;
+}
+
+.middle .gender_graph .summary {
+    margin-left: 20px;
+    padding-bottom: 5px;
+    margin-top: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.category_graph {
+    margin-top: 40px;
+    margin-left: 40px;
+    width: 95%;
+    height: 350px;
+    padding-bottom: 50px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    box-shadow: 5px 5px 5px #ddd;
+}
+
+.category_graph .summary {
+    margin-left: 20px;
+    padding-bottom: 5px;
+    margin-top: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+/* 연령 별 매출 */
+.age_graph {
+    width: 90%;  /* 부모 컨테이너의 너비를 100%로 설정 */
+    height: 500px; /* 고정 높이 */
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    box-shadow: 5px 5px 5px #ddd;
+    position: relative;
+    margin: 5% auto;  /* 가운데 정렬 */
+    padding-bottom: 50px;
+}
+.age_graph .summary {
+    margin-left: 20px;
+    padding-bottom: 5px;
+    margin-top: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+/* 테이블 */
+.article_wrap .bottom {
+    margin-top: 60px;
+}
+
+.article_wrap .bottom .summary {
+    margin-left: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid #000;
+}
+
+.article_wrap .bottom table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+    margin-top: 40px;
+}
+
+.article_wrap .bottom th, .article_wrap .bottom td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #f4f4f4;
+}
+
+.article_wrap .bottom th {
+    background-color: #f4f4f4;
+    font-weight: 700;
+    color: #333;
+}
+
+.article_wrap .bottom td {
+    color: #555;
+}
+
+.article_wrap .bottom tr:hover {
+    background-color: #f1f1f1;
+    cursor: pointer;
+}
+
+.article_wrap .bottom .summary {
+    font-weight: 700;
+    font-size: 18px;
+    color: #333;
+}
+#ageSaleChart {
+    width: 80% !important;  /* 차트 가로 크기 */
+    height: 500px !important;  /* 차트 세로 크기 */
+    padding-bottom: 50px;
+    margin: 0 auto;
+}
