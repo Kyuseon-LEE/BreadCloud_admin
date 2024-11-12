@@ -20,16 +20,16 @@
                     <!-- 검색 결과 항목 -->
                 </ul>
             </div>
-            <button>검색</button>
-            <button type="reset">초기화</button>
+            <button class="searchBtn">검색</button>
+            <button class="searchReset" type="reset">초기화</button>
         </div>
     </div>
 
     <div class="menu-tab">
-        <div>전체</div>
-        <div>정상</div>
-        <div>품절</div>
-        <div>숨김</div>
+        <div class="allProdDiv">전체<span class="allCount"></span></div>
+        <div class="normalProdDiv">정상<span class="normalCount"></span></div>
+        <div class="soldOutProdDiv">품절<span class="soldOutCount"></span></div>
+        <div class="hiddenProdDiv">숨김<span class="hiddenCount"></span></div>
     </div>
 
     <div class="sort-menu">
@@ -104,7 +104,6 @@
     <table>
         <thead>
         <tr>
-            <th>선택</th>
             <th>번호</th>
             <th>상품명</th>
             <th>판매가</th>
@@ -112,7 +111,6 @@
             <th>상품 수정일</th>
             <th>적립금</th>
             <th>상태</th>
-            <th>주문</th>
             <th>판매</th>
             <th>별점</th>
             <th>재고</th>

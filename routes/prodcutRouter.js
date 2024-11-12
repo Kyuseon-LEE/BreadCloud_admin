@@ -13,7 +13,9 @@ router.get('/update', productController.productUpdate);
 router.post('/delete', productController.productDelete);
 router.post('/update_confirm', UPLOAD_BREAD_IMG_MIDDLEWARE(), productController.productUpdateConfirm);
 router.get('/get_product', productController.getProduct);
-
+router.get('/getProdStatus', productController.getProdStatus);
+router.get('/getProdListByStatus', productController.getProdListByStatus);
+router.post('/getProdByProdName', productController.getProdByProdName);
 
 // qna 답변하기
 router.get('/qna_list', productController.qnaList);
