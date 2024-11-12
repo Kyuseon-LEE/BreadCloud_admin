@@ -3,17 +3,17 @@ let categorySalesChart = null;  // 전역 변수로 선언하여 기존 차트�
 $(document).ready(function() {
     console.log("Document ready()");
 
-    getTotalSaleData();
-    getMemberCount();
-    getSaledataFromGender();
-    getTotalsaleFromCategory();
+    getMonthSaleData();
+    getMonthMemberCount();
+    getMonthSaledataFromGender();
+    getMonthsaleFromCategory();
     renderPieChart();
     getTotalSaleFromAge();
     getTopMember();
     renderChartAboutAge();
 });
 
-function getTotalSaleData() {
+function getMonthSaleData() {
     axios.post('/sale/getTotalSaleData')
     .then(response => {
         let total_quantity = parseInt(response.data.result[0].TOTAL_QUANTITY, 10);
@@ -27,7 +27,7 @@ function getTotalSaleData() {
     });
 }
 
-function getMemberCount() {
+function getMonthMemberCount() {
     axios.post('/sale/getMemberCount')
     .then(response => {
         let memberCount = response.data[0].COUNT;
@@ -38,7 +38,7 @@ function getMemberCount() {
     });
 }
 
-function getSaledataFromGender() {
+function getMonthSaledataFromGender() {
     axios.post('/sale/getSaledataFromGender')
     .then(response => {
         const result = response.data;
@@ -52,7 +52,7 @@ function getSaledataFromGender() {
     });
 }
 
-function getTotalsaleFromCategory() {
+function getMonthsaleFromCategory() {
     axios.post('/sale/getTotalsaleFromCategory')
     .then(response => {
         const result = response.data;
@@ -130,9 +130,9 @@ function renderChartAboutCategory(labels, data) {
                 label: '카테고리별 총 판매 금액',
                 data: data,
                 backgroundColor: [
-                    'rgba(255, 99, 132, 0.7)',
-                    'rgba(54, 162, 235, 0.7)',
-                    'rgba(75, 192, 192, 0.7)'
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(75, 192, 192, 1)'
                 ],
                 borderColor: [
                     'rgba(255, 99, 132, 1)',
