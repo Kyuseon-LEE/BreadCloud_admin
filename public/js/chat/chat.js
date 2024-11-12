@@ -27,8 +27,54 @@ $(document).ready(function() {
         // 클릭 시 읽지 않은 메시지 수 초기화
         updateUnreadCount(chatRoomId, 0);  // 클릭 시 해당 채팅방의 메시지를 읽음 처리
     });
+    // 검색 버튼 클릭 시 검색 적용
+    $('#searchBtn').on('click', function() {
+        let searchValue = $('#searchInput').val();
+        searchChatRooms(searchValue);
+    });
 
+    // 검색 함수
+    function searchChatRooms(searchValue) {
+        $('.chat-room').each(function() {
+            let chatRoomId = $(this).data('room-id').toString();
+            console.log("chatRoomId", chatRoomId);
+
+            if (searchValue ==="" || chatRoomId.includes(searchValue)) {
+                $(this).show();
+            } else {
+                $(this).hide();
+            }
+        });
+    }
+
+    //필터링 함수호출
+    $('#filterSelect').on('change', function() {
+        filterChatRoom();
+    });
+
+    function filterChatRoom() {
+        let selectedFilter = $('#filterSelect').val();  // 선택된 필터값
+        $('.chat-room').each(function() {
+            let roomStatus = $(this).find('.room-status').text().trim(); // 채팅방의 상태 값 가져오기
+            console.log("roomStatus", roomStatus);
+
+            // 필터 조건에 맞는 채팅방만 표시
+            if (selectedFilter === '전체') {
+                $(this).show();  // 모든 채팅방을 표시
+            } else if (selectedFilter === '읽음' && roomStatus === '읽음') {
+                $(this).show();  // '읽음' 상태인 채팅방만 표시
+            } else if (selectedFilter === '읽지않음' && roomStatus === '읽지않음') {
+                $(this).show();  // '읽지않음' 상태인 채팅방만 표시
+            } else {
+                $(this).hide();  // 조건에 맞지 않으면 숨기기
+            }
+        });
+    }
+
+    // 처음 필터 적용 시 바로 호출
+    filterChatRoom();
 });
+
 
 // 채팅방 가져오기
 function getChatRooms() {
@@ -67,7 +113,7 @@ function renderRooms(chatRooms) {
         
         let roomStatus = $('<div>')
             .addClass('room-status')
-            .text(room.isRead ? '모두읽음' : '읽지 않음'); // 서버에서 상태값을 제대로 전달하도록 확인
+            .text(room.isRead ? '읽음' : '읽지않음'); // 서버에서 상태값을 제대로 전달하도록 확인
 
         // 읽지 않은 메시지 수 표시
         let unreadCount = $('<span>')
@@ -82,7 +128,7 @@ function renderRooms(chatRooms) {
 // 채팅방을 클릭하면 새로운 창을 열어 소켓 연결을 시작하는 함수
 function openChatWindow(chatRoomId) {
     let chatUrl = `/chat/chatRoom?chatRoomId=${chatRoomId}`;
-    window.open(chatUrl, '_blank', 'width=500,height=600');
+    window.open(chatUrl, '_blank', 'width=480,height=600');
 }
 
 // 읽지 않은 메시지 수를 업데이트하는 함수
@@ -93,7 +139,7 @@ function updateUnreadCount(chatRoomId, count) {
         // 상태 업데이트 후 UI 변경
         let chatRoom = $(`[data-room-id='${chatRoomId}']`);
         chatRoom.find('.unread-count').text(0);  // 읽지 않은 메시지 수 0으로 초기화
-        chatRoom.find('.room-status').text('모두읽음');  // 상태를 '읽음'으로 변경
+        chatRoom.find('.room-status').text('읽음');  // 상태를 '읽음'으로 변경
     })
     .catch(err => {
         console.log("[updateUnreadCount] axios통신에 실패했습니다.");
@@ -110,7 +156,7 @@ function getUnreadCount(chatRoomId) {
         let chatRoom = $(`[data-room-id='${chatRoomId}']`);
         chatRoom.find('.unread-count').text(unreadCount);  // 메시지 수 업데이트
         if (unreadCount === 0) {
-            chatRoom.find('.room-status').text('모두읽음');  // 읽지 않은 메시지가 0이면 상태 변경
+            chatRoom.find('.room-status').text('읽음');  // 읽지 않은 메시지가 0이면 상태 변경
         }
     })
     .catch(err => {
@@ -119,45 +165,11 @@ function getUnreadCount(chatRoomId) {
 }
 
 
-//필터링
-function filterChatRoom (filter) {
-    $('.chat-room').each(function () {
-        let isRead = $(this).find('.room-status').text() === '읽음';
-
-        if(filter === '전체') {
-            $(this).show();
-        } else if(filter === '읽음' && isRead) {
-            $(this).show()
-        } else if(filter ==='읽지않음' && !isRead) {
-            $(this).show();
-        } else {
-            $(this).hide();
-        }
-    })
-}
-
-
-//검색
-// 검색 함수
-function searchChatRooms(searchValue) {
-    console.log("searchChatRooms()");
-
-    $('.chat-room').each(function() {
-        let chatRoomId = $(this).data('room-id').toString();
-
-        if (searchValue === "" || chatRoomId.includes(searchValue)) {
-            $(this).show();
-        } else {
-            $(this).hide();
-        }
-    });
-}
-
  // 읽지 않은 메시지 수 업데이트 UI 반영
 function updateUnreadUI(chatRoomId, count) {
     let chatRoom = $(`[data-room-id='${chatRoomId}']`);
     chatRoom.find('.unread-count').text(count);  // 읽지 않은 메시지 수 반영
-    chatRoom.find('.room-status').text(count === 0 ? '읽음' : '읽지 않음');  // 상태 변경
+    chatRoom.find('.room-status').text(count === 0 ? '읽음' : '읽지않음');  // 상태 변경
 }
 
 

@@ -8,6 +8,7 @@ const productRouter = require('./routes/prodcutRouter');
 const chatRouter = require('./routes/chatRouter');
 const notionRouter = require('./routes/notionRouter');
 const announcementRouter = require('./routes/announcementRouter');
+const saleRouter = require('./routes/saleRouter');
 
 const session = require("express-session");
 const Memorystore = require('memorystore')(session);
@@ -57,6 +58,7 @@ main.use('/product', productRouter);
 main.use('/chat', chatRouter);
 main.use('/notion', notionRouter);
 main.use('/announcement', announcementRouter);
+main.use('/sale', saleRouter);
 // Express 서버 설정
 const server = http.createServer(main);
 const io = new Server(server, {

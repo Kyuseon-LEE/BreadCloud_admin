@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/sale/totalSale.css">
+    <%- include('../include/title.ejs') %>
+
+    <!-- script -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="/js/sale/totalSale.js"></script>
+    
+</head>
+<body>
+    <%- include('../include/header.ejs') %>
+    <%- include('../include/nav.ejs') %>
+    <article>
+        <div class="article_wrap">
+            <div class="top">
+                <div class="amount_container">
+                    <div class="summary">총 판매 건수</div>
+                    <div class="amount"></div>
+                </div>
+                <div class="price_container">
+                    <div class="summary">총 판매금액</div>
+                    <div class="price"></div>
+                </div>
+                <div class="member_container">
+                    <div class="summary">총 회원수</div>
+                    <div class="member"></div>
+                </div>
+            </div>
+            <div class="middle">
+                <div class="gender_graph"> <!-- 판매량에 대한 구매성비 pie -->
+                  <div class="summary">상품 구매 성비</div>
+                  <div>파이그래프!</div>
+                </div>
+                <div class="category_graph"> <!-- 카테고리에따른 구매량 graph -->
+                    <div class="summary">상품별 매출</div>
+                    <div>그래프!</div>
+                </div>
+            </div>
+            <div class="bottom">
+                <div class="summary"><h2>매출 TOP10</h2></div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>유저ID</th>
+                            <th>구매건수</th>
+                            <th>총 금액</th>
+                            <th>메일</th>
+                            <th>연락처</th>
+                            <th>등급</th>
+                        </tr>
+                    </thead>
+                    <tbodt>
+                        <tr>
+                            <td>익현</td>
+                            <td>10건</td>
+                            <td>100,000원</td>
+                            <td>남성</td>
+                            <td>남성</td>
+                            <td>남성</td>
+                        </tr>
+                        <tr>
+                            <td>익현</td>
+                            <td>10건</td>
+                            <td>100,000원</td>
+                            <td>남성</td>
+                            <td>남성</td>
+                            <td>남성</td>
+                        </tr>
+                        <tr>
+                            <td>익현</td>
+                            <td>10건</td>
+                            <td>100,000원</td>
+                            <td>남성</td>
+                            <td>남성</td>
+                            <td>남성</td>
+                        </tr>
+                    </tbodt>
+                </table>
+            </div>
+        </div>
+    </article>
+    <%- include('../include/footer.ejs') %>
+</body>
+</html>

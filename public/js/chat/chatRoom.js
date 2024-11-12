@@ -71,14 +71,15 @@ $(document).ready(function() {
         const chatContainer = $('#chat');
         const messageWrapper = $('<div>').addClass('message-wrapper');
         const isUserMessage = msg.A_ID !== null;  // A_ID가 null이 아니면 사용자 메시지로 간주
-
+5
         // A_ID가 null이면 other-message, 아니면 user-message
         const messageDiv = $('<div>').addClass(isUserMessage ? 'user-message' : 'other-message');
         const messageContent = $('<div>').addClass('message').text(msg.message || msg.CHAT_MESSAGE);
 
         if (msg.imageFile || msg.CHAT_IMG_URL) {
-            const imageUrl = msg.imageFile ? `/uploads/${msg.imageFile}` : `/uploads/${msg.CHAT_IMG_URL}`;
-            const img = $('<img>').attr('src', imageUrl).addClass('message-img');
+            console.log("msg.imageFile---->", msg.imageFile);
+            const imageUrl = msg.imageFile ? `/messageImg/${msg.imageFile}` : `/messageImg/${msg.CHAT_IMG_URL}`;
+            const img = $('<img>').attr('src', `${imageUrl}`).addClass('message-img');
             img.on('click', function() {
                 $('#modalImage').attr('src', imageUrl);
                 $('#imageModal').show();
@@ -109,8 +110,32 @@ $(document).ready(function() {
             });
     }
 
-    // 모달 닫기
-    $('#closeModal').on('click', function() {
-        $('#imageModal').hide();
+    
+    // 이미지 첨부 시 미리보기 표시
+    $('#imageInput').on('change', function(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          $('#preview').attr('src', e.target.result);
+          $('#preview_container').show();
+        };
+        reader.readAsDataURL(file);
+      }
     });
+
+    // 미리보기 이미지 클릭 시 모달 창 열기
+    $('#preview').on('click', function() {
+      $('#modalImage').attr('src', $(this).attr('src'));
+      $('#imageModal').show();
+    });
+
+    // 모달 창 닫기
+    $('#closeModal').on('click', function() {
+      $('#imageModal').hide();
+    });
+
+
 });
+
+
