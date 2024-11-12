@@ -1,0 +1,204 @@
+article {
+    width:100%;
+    margin-top:50px;
+    margin-bottom:80px;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+}
+a:hover{
+    text-decoration: none;
+}
+.article_wrap{
+    width:90%;
+    margin: 0 auto;
+    margin-bottom:150px;    
+}
+.article_wrap h2{
+    text-align: center;
+    margin-bottom:50px;
+}
+.article_wrap > h4{
+    margin-bottom: 30px;
+}
+.order_container {
+    margin-top: 20px;
+}
+
+.order_table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 50px;
+    border: 1px solid #ddd;
+}
+.order_table tbody{
+    font-size: 0.9em;
+}
+
+.order_table th, .order_table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+}
+.order_table td{
+    height:90px;
+}
+.order_table th{
+    background-color: #d0ac88;
+    color: #fff;
+    font-weight: 300;
+}
+.order_table{
+    text-align: center;
+}
+.order_table tr th:first-child{
+    width:18%;
+}
+.order_table tr th:nth-child(3){
+    width:22%;
+}
+.order_table tr th:nth-child(4){
+    width:8%;
+}
+.order_table tr th:nth-child(5){
+    width:7%;
+}
+.order_table tr th:nth-child(6){
+    width:7%;
+}
+.order_table tr th:nth-child(7){
+    width:23%;
+}
+.recipient{
+    font-weight: bold;
+    display: inline-block;
+}
+
+.product-info {
+    padding: 10px;
+    border: none; 
+}
+
+.product-content {
+    display: flex;
+    align-items: center;
+}
+
+.product-content img {
+    margin-right: 10px;
+}
+
+.b_name {
+    margin: 0;
+    font-size: 16px;
+}
+.address{
+    color:#5c5c5c;
+    margin-top:10px;
+    display: block;
+}
+
+.message{
+    margin-top:10px;
+    display: block;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+}
+
+.pagination a {
+    padding: 8px 16px;
+    margin: 0 4px;
+    text-decoration: none;
+    color: #333;
+}
+
+.pagination a.active {
+    font-weight: bold;
+    color: #000;
+}
+
+.pagination a:hover {
+    text-decoration: underline;
+}
+.quantity_modify,
+.quantity_save{
+    background-color: #d0ac88;
+    color: #fff;
+    border:none;
+    padding:5px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+}
+.quantity {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.quantity input,
+.quantity button,
+.quantity span {
+    display: inline-block;
+    margin: 5px 0;
+}
+
+.quantity-input {
+    margin-top:-10px;
+    margin-bottom: 5px;
+    width:70px;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+}
+.quantity .quantity-input {
+    margin-top: 5px;
+}
+
+.quantity .quantity_save,
+.quantity .quantity_modify {
+    display: inline-block;
+}
+.order_cancle{
+    background-color: #d0ac88;
+    color: #fff;
+    border:none;
+    padding:5px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    margin-top:5px;
+}
+
+/* 취소선 적용 */
+.canceled {
+    text-decoration: line-through;
+    color: gray; /* 옵션: 색상 변경 */
+}
+
+/* 수량 변경 버튼 비활성화 스타일 */
+.canceled .quantity_modify {
+    display: none; /* 버튼을 숨김 */
+}
+
+.canceled .quantity_save {
+    display: none; /* 저장 버튼 숨김 */
+}
+
+#pagination_wrap {
+    margin-top: 50px;
+    text-align: center;
+}
+
+.page-button {
+    display: inline-block;
+    margin: 0 5px;
+    padding: 5px 10px;
+    border: 1px solid #ddd;
+    background-color: #f9f9f9;
+    cursor: pointer;
+}
+
+.page-button.active {
+    background-color: #007bff;
+    color: #fff;
+    font-weight: bold;
+}

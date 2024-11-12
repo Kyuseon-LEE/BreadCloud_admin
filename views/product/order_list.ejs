@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%- include('../include/title.ejs') %>
+
+    <!-- CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@100;200;300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/product/order_list.css">
+
+    <!-- script -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="/js/product/order_list.js"></script>
+</head>
+<body>
+
+    <%- include('../include/header.ejs') %>
+    <%- include('../include/nav.ejs') %>
+
+    <article>
+        <div class="article_wrap">
+            <h2>주문조회</h2>
+            <table class="order_table">
+                <thead>
+                    <tr>
+                        <th>주문일자(주문번호)</th>
+                        <th>아이디</th>
+                        <th>상품정보</th>
+                        <th>수량</th>
+                        <th>상품금액</th>
+                        <th>진행상태</th>
+                        <th>수령인 정보</th>
+                        <th>총 주문금액</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- ORDER_NO별로 그룹화 -->
+                    <% let groupedOrders = {}; %>
+                    <% orderData.forEach(order => {
+                        if (!groupedOrders[order.ORDER_NO]) {
+                            groupedOrders[order.ORDER_NO] = [];
+                        }
+                        groupedOrders[order.ORDER_NO].push(order);
+                    }); %>
+            
+                    <% Object.keys(groupedOrders).forEach(orderNo => { %>
+                        <% const orderGroup = groupedOrders[orderNo]; %>
+                        <% orderGroup.forEach((order, index) => { %>
+                            <tr>
+                                <!-- 주문일자, 아이디, 수령인 정보, 총 주문금액 병합 -->
+                                <% if (index === 0) { %>
+                                    <td rowspan="<%= orderGroup.length %>">
+                                        <%= order.ORDER_DATE.toLocaleString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }) %>
+                                        (<%= order.ORDER_ID %>)
+                                    </td>
+                                    <td rowspan="<%= orderGroup.length %>"><%= order.M_ID %></td>
+                                <% } %>
+            
+                                <!-- 상품정보 -->
+                                <td>
+                                    <div class="product-content">
+                                        <img src="<%= order.B_IMG_NAME1 %>" alt="<%= order.B_NAME %>" width="60">
+                                        <p class="b_name"><%= order.B_NAME %></p>
+                                    </div>
+                                </td>
+                                <!-- 수량 -->
+                                <td><%= order.QUANTITY %></td>
+                                <!-- 상품금액 -->
+                                <td><%= order.PRICE.toLocaleString('ko-KR') %></td>
+                                <!-- 진행상태 -->
+                                <td>
+                                    <% if (order.ORDER_STATUS == 1) { %>
+                                        결제완료
+                                        <button class="order_cancle" onclick="toggleStatusSelect('<%= order.ORDER_ITEM_NO %>')">진행변경</button>
+                                    <% } else if (order.ORDER_STATUS == 2) { %>
+                                        배송중
+                                        <button class="order_cancle" onclick="toggleStatusSelect('<%= order.ORDER_ITEM_NO %>')">진행변경</button>
+                                    <% } else if (order.ORDER_STATUS == 0) { %>
+                                        주문취소
+                                    <% } else if (order.ORDER_STATUS == 3) { %>
+                                        배송완료
+                                    <% } %>
+                                
+                                    <!-- 고유 id를 가진 상태 변경 셀렉트 박스 -->
+                                    <div id="statusSelect_<%= order.ORDER_ITEM_NO %>" class="status-select" style="display: none;">
+                                        <select onchange="updateOrderStatus('<%= order.ORDER_ITEM_NO %>', this.value)">
+                                            <option value="1" <%= order.ORDER_STATUS == 1 ? 'selected' : '' %>>결제완료</option>
+                                            <option value="2" <%= order.ORDER_STATUS == 2 ? 'selected' : '' %>>배송중</option>
+                                            <option value="3" <%= order.ORDER_STATUS == 3 ? 'selected' : '' %>>배송완료</option>
+                                            <option value="0" <%= order.ORDER_STATUS == 0 ? 'selected' : '' %>>주문취소</option>
+                                        </select>
+                                    </div>
+                                </td>
+                                
+            
+                                <!-- 수령인 정보 병합 -->
+                                <% if (index === 0) { %>
+                                    <td rowspan="<%= orderGroup.length %>">
+                                        <p class="recipient"><%= order.RECIPIENT %></p> / <%= order.PHONE %><br>
+                                        <p class="address"><%= order.ADDRESS %> <%= order.ZIPCODE %></p>
+                                        <p class="message">
+                                            <% if (order.DELIVERY_MESSAGE == "1") { %>
+                                                부재 시 문 앞에 놓아주세요
+                                            <% } else if (order.DELIVERY_MESSAGE == "2") { %>
+                                                경비실에 맡겨주세요
+                                            <% } else if (order.DELIVERY_MESSAGE == "3") { %>
+                                                직접 받겠습니다
+                                            <% } else { %>
+                                                배송 메시지가 없습니다
+                                            <% } %>
+                                        </p>
+                                    </td>
+                                <% } %>
+            
+                                <!-- 총 주문금액 병합 -->
+                                <% if (index === 0) { %>
+                                    <td rowspan="<%= orderGroup.length %>"><%= order.ORDER_AMOUNT.toLocaleString('ko-KR') %></td>
+                                <% } %>
+                            </tr>
+                        <% }); %>
+                    <% }); %>
+                </tbody>
+            </table>
+            
+            
+            
+            <div id="pagination_wrap"></div>
+        </div>
+    </article>
+    
+    <%- include('../include/footer.ejs') %> 
+    
+</body>
+</html>
