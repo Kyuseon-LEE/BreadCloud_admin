@@ -93,11 +93,14 @@
 }
 
 .middle .gender_graph {
-    width: 1200px;
-    height: 400px;
+    width: 100%;  /* 부모 컨테이너의 너비를 100%로 설정 */
+    height: 350px; /* 고정 높이 */
     border: 1px solid #ddd;
     border-radius: 7px;
     box-shadow: 5px 5px 5px #ddd;
+    position: relative;
+    margin: 0 auto;  /* 가운데 정렬 */
+    padding-bottom: 50px;
 }
 
 .middle .gender_graph .summary {
@@ -109,7 +112,7 @@
 
 .middle .category_graph {
     margin-left: 50px;
-    width: 1200px;
+    width: 100%;
     height: 400px;
     border: 1px solid #ddd;
     border-radius: 7px;
@@ -117,6 +120,24 @@
 }
 
 .middle .category_graph .summary {
+    margin-left: 20px;
+    padding-bottom: 5px;
+    margin-top: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+/* 연령 별 매출 */
+.age_graph {
+    width: 85%;  /* 부모 컨테이너의 너비를 100%로 설정 */
+    height: 500px; /* 고정 높이 */
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    box-shadow: 5px 5px 5px #ddd;
+    position: relative;
+    margin: 5% auto;  /* 가운데 정렬 */
+    padding-bottom: 50px;
+}
+.age_graph .summary {
     margin-left: 20px;
     padding-bottom: 5px;
     margin-top: 20px;
@@ -167,4 +188,9 @@
     font-size: 18px;
     color: #333;
 }
-
+#ageSaleChart {
+    width: 80% !important;  /* 차트 가로 크기 */
+    height: 500px !important;  /* 차트 세로 크기 */
+    padding-bottom: 50px;
+    margin: 0 auto;
+}

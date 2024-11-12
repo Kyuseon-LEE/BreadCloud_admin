@@ -14,8 +14,13 @@ router.post('/getSaledataFromGender', (req, res) => {
     totalSaleService.getSaledataFromGender(req, res);
 })
 router.post('/getTotalsaleFromCategory', (req, res) => {
-    console.log("###########")
     totalSaleService.getTotalsaleFromCategory(req, res);
+})
+router.post('/getTotalSaleFromAge', (req, res) => {
+    totalSaleService.getTotalSaleFromAge(req, res);
+})
+router.post('/getTopMember', (req, res) => {
+    totalSaleService.getTopMember(req, res);
 })
 
 

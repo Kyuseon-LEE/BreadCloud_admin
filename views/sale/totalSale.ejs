@@ -35,12 +35,16 @@
             <div class="middle">
                 <div class="gender_graph"> <!-- 판매량에 대한 구매성비 pie -->
                   <div class="summary">상품 구매 성비</div>
-                  <div>파이그래프!</div>
+                  <canvas id="genderSalesChart" width="700" height="400"></canvas>
                 </div>
                 <div class="category_graph"> <!-- 카테고리에따른 구매량 graph -->
                     <div class="summary">상품별 매출</div>
-                    <div>그래프!</div>
+                    <canvas id="categorySalesChart"></canvas>
                 </div>
+            </div>
+            <div class="age_graph"> <!-- 카테고리에따른 구매량 graph -->
+                <div class="summary">연령별 매출</div>
+                <canvas id="ageSaleChart"></canvas>
             </div>
             <div class="bottom">
                 <div class="summary"><h2>매출 TOP10</h2></div>
@@ -48,39 +52,17 @@
                     <thead>
                         <tr>
                             <th>유저ID</th>
+                            <th>닉네임</th>
                             <th>구매건수</th>
-                            <th>총 금액</th>
+                            <th>구매금액</th>
+                            <th>등급</th>
                             <th>메일</th>
                             <th>연락처</th>
-                            <th>등급</th>
                         </tr>
                     </thead>
-                    <tbodt>
-                        <tr>
-                            <td>익현</td>
-                            <td>10건</td>
-                            <td>100,000원</td>
-                            <td>남성</td>
-                            <td>남성</td>
-                            <td>남성</td>
-                        </tr>
-                        <tr>
-                            <td>익현</td>
-                            <td>10건</td>
-                            <td>100,000원</td>
-                            <td>남성</td>
-                            <td>남성</td>
-                            <td>남성</td>
-                        </tr>
-                        <tr>
-                            <td>익현</td>
-                            <td>10건</td>
-                            <td>100,000원</td>
-                            <td>남성</td>
-                            <td>남성</td>
-                            <td>남성</td>
-                        </tr>
-                    </tbodt>
+                    <tbody id="memberTableBody">
+                        <!-- 데이터가 여기에 들어갑니다 -->
+                    </tbody>
                 </table>
             </div>
         </div>
