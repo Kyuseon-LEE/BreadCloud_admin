@@ -1,0 +1,45 @@
+article {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-color: #f4f4f4;
+    font-family: Arial, sans-serif;
+    color: #333;
+    margin: 0;
+}
+
+/* 컨텐츠 박스 스타일 */
+article div {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    padding: 20px 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+/* 텍스트 스타일 */
+article div {
+    font-size: 1.2em;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+/* 링크 스타일 */
+article div a {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 20px;
+    color: #ffffff;
+    background-color: #007bff;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+article div a:hover {
+    background-color: #0056b3;
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <%- include('../include/title.ejs') %>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="/css/member/part_add.css">
+    <script src="/js/member/admin_part_modify.js"></script>
+
+</head>
+<body>
+<%- include('../include/header.ejs') %>
+<%- include('../include/nav.ejs') %>
+<article>
+    <div class="article">
+        <div class="word">
+            어드민 부서관리 시스템
+        </div>
+        <div class="content">
+            <form action="/member/part_modify_confirm" name="admin_part_modify_form" method="post">
+            <table>
+                <tbody>
+                    <tr>
+                        <td>부서 이름</td>
+                        <td>
+                            <input type="hidden" name="part_no" value="<%= PART_NO %>">
+                            <input type="text" name="part_name" value="<%= PART_NAME %>" placeholder="부서이름을 입력해주세요.">
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="button-container">
+                <button class="add-button" type="submit">수정</button>
+                <button class="delete-button" type="button" onclick="deleteBtnClickHandle()">삭제</button>
+            </div>
+            </form>
+        </div>
+
+    </div>
+</article>
+<%- include('../include/footer.ejs') %>
+</body>
+
+</html>

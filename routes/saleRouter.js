@@ -3,6 +3,8 @@ const req = require('express/lib/request');
 const totalSaleService = require('../lib/sale/totalSaleService');
 const MonthSaleService = require('../lib/sale/monthSaleService.js');
 const daySaleService = require('../lib/sale/daySaleService.js');
+const PDFDocument = require('pdfkit');
+
 router.get('/totalSale', (req, res) => {
     res.render('sale/totalSale');
 });
@@ -69,6 +71,12 @@ router.post('/getDaySaleFromAge', (req, res) => {
 router.post('/getTopDayMember', (req, res) => {
     daySaleService.getTopDayMember(req, res);
 }),
+
+//pdf
+router.post('/pdf', (req, res) => {
+    totalSaleService.downloadTotalPdf(req, res);
+  });
+  
 
 module.exports = router;
 

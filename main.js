@@ -9,6 +9,7 @@ const chatRouter = require('./routes/chatRouter');
 const notionRouter = require('./routes/notionRouter');
 const announcementRouter = require('./routes/announcementRouter');
 const saleRouter = require('./routes/saleRouter');
+const PDFDocument = require('pdfkit');
 
 const session = require("express-session");
 const Memorystore = require('memorystore')(session);
@@ -38,9 +39,14 @@ passportConfigure(main);
 
 main.use((req, res, next) => {
   res.locals.user = req.user || null;
-  console.log('locals.user',req.user);
   next();
 });
+function requireAuth(req, res, next) {
+  if (!req.session.user) {
+    return res.render('member/login');
+  }
+  next();
+}
 
 // View Engine 설정
 main.set('views', path.join(__dirname, 'views'));
@@ -59,6 +65,7 @@ main.use('/chat', chatRouter);
 main.use('/notion', notionRouter);
 main.use('/announcement', announcementRouter);
 main.use('/sale', saleRouter);
+main.use(requireAuth);
 // Express 서버 설정
 const server = http.createServer(main);
 const io = new Server(server, {
