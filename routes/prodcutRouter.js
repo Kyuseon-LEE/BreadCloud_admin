@@ -23,6 +23,10 @@ router.post('/qna_answer', productController.saveAnswer);
 
 // 주문 조회
 router.get('/order_list', productController.orderList);
+router.post('/updateOrderStatus', productController.updateOrderStatus);
+
+// 엑셀 다운로드 라우트 추가
+router.get('/downloadExcel', productController.downloadExcel);
 
 
 module.exports = router;
