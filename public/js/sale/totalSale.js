@@ -302,7 +302,7 @@ function pdfDownload() {
         axios({
             url: '/sale/pdf',
             method: 'POST',
-            responseType: 'blob'
+            responseType: 'blob' // PDF 파일을 바이너리로 받아오기 위해 responseType을 'blob'으로 설정
         })
         .then(response => {
             console.log("[axios] 다운로드 성공");
@@ -314,7 +314,7 @@ function pdfDownload() {
             const downloadUrl = URL.createObjectURL(blob);
             const link = document.createElement('a');
             link.href = downloadUrl;
-            link.download = '총매출.pdf';
+            link.download = 'data_report.pdf'; // 다운로드 파일 이름 설정
             link.click();
             
             // 메모리 해제

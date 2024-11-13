@@ -39,7 +39,6 @@ passportConfigure(main);
 
 main.use((req, res, next) => {
   res.locals.user = req.user || null;
-  console.log('locals.user',req.user);
   next();
 });
 
