@@ -27,6 +27,10 @@ router.post('/grade_modify_confirm', memberController.gradeModifyConfirm);
 router.post('/grade_delete', memberController.gradeDeleteConfirm);
 router.get('/grade_status', memberController.gradeStatus);
 router.get('/get_grade_status', memberController.getGradeStatus);
+router.post('/user_delete_confirm', memberController.userDeleteConfirm);
+router.get('/user_statistics', memberController.userStatistics);
+router.get('/getSignUpTrend', memberController.getSignUpTrend);
+router.get('/getGenderAndAgeTrend', memberController.getGenderAndAgeTrend);
 
 // SUPER ADMIN 전용
 router.get('/admin_management', authorizationCheck, memberController.adminManagement);
