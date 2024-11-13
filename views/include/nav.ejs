@@ -1,3 +1,4 @@
+<% if (user) {%>
 <nav id="sidebar" class="sidebar">
     <button class="toggle-btn" onclick="toggleSidebar()">&#x276F;</button>
     <div class="menu-item">홈
@@ -9,13 +10,22 @@
     <div class="menu-item">멤버쉽
         <div class="submenu memberShip">
             <a href="/member/grade_list">멤버쉽 등급 관리</a>
+            <a href="/member/grade_status">멤버쉽 등급 현황</a>
         </div>
     </div>
-    <div class="menu-item">어드민
-        <div class="submenu memberShip">
-            <a href="/member/admin_management">어드민 가입관리</a>
+    <%
+        if (user.AS_NO === 3) {
+            %>
+        <div class="menu-item">어드민
+            <div class="submenu memberShip">
+                <a href="/member/admin_management">어드민 가입관리</a>
+                <a href="/member/admin_part">어드민 부서관리</a>
+                <a href="/member/admin_position">어드민 직책관리</a>
+            </div>
         </div>
-    </div>
+    <%
+        }
+    %>
     <div class="menu-item">유저
         <div class="submenu user_menu">
             <a href="/member/user_management">유저 가입현황</a>
@@ -46,7 +56,12 @@
         </div>
     </div>
 </nav>
-
+<%} else { %>
+<script>
+    alert('로그인이 필요한 서비스입니다.');
+    location.href = '/member/login';
+</script>
+<% } %>
 <script>
     function toggleSidebar() {
         const sidebar = document.getElementById("sidebar");

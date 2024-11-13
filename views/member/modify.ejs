@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%- include('../include/title.ejs') %>
+
+    <link href='/css/member/signup.css' rel="stylesheet">
+    <script src='/js/member/form.js'></script>
+    <title>어드민</title>
+</head>
+<body>
+    <article>
+        <div>
+            <div class="logo">
+                <img src="/img/logo.png">
+                <h4>어드민 정보수정</h4>
+            </div>
+            <div class="form">
+                <form action="/member/modify_confirm" name="admin_modify_form" method="post">
+                    <label>
+                        아이디
+                        <input type="hidden" value="<%= user.A_NO %>" name="a_no">
+                        <input type="text" value="<%= user.A_ID %>" readonly disabled>
+                    </label><br>
+                    <label>
+                        연락처
+                        <input type="text" name="a_phone" value="<%= user.A_PHONE %>" placeholder="연락처를 입력해주세요.">
+                    </label><br>
+                    <label>
+                        이메일
+                        <input type="email" name="a_mail" value="<%= user.A_MAIL %>" placeholder="이메일을 입력해주세요.">
+                    </label><br>
+                    <label>
+                        부서
+                        <select name="a_part">
+                            <option value="">--부서 선택--</option>
+                            <%
+                                if (selectData !== null) {
+
+                                    for (let i = 0; i < selectData.adminPartData.length; i++) {
+                                    %>
+                                    <option value="<%= selectData.adminPartData[i].PART_NO %>"  <%= selectData.adminPartData[i].PART_NO === user.A_PART ? 'selected' : '' %>>
+                                        <%= selectData.adminPartData[i].PART_NAME %>
+                                    </option>
+                                    <%
+                                    }
+                                }
+                            %>
+                        </select>
+                    </label><br>
+                    <label>
+                        직책
+                        <select name="a_position">
+                            <option value="">--직책 선택--</option>
+                            <%
+                            if (selectData !== null) {
+
+                            for (let i = 0; i < selectData.adminPositionData.length; i++) {
+                            %>
+                                <option value="<%= selectData.adminPositionData[i].POSITION_NO %>" <%= selectData.adminPositionData[i].POSITION_NO === user.A_POSITION ? 'selected' : '' %>>
+                                    <%= selectData.adminPositionData[i].POSITION_NAME %>
+                                </option>
+                            <%
+                            }
+                            }
+                            %>
+                        </select>
+                    </label><br>
+                    <input type="button" value="정보수정" onclick="modifyForm()">
+                    <input type="reset" value="비밀번호 변경">
+                </form>
+            </div>
+
+            <div class="other">
+                <a href='/member/login'>관리자 로그인</a>
+            </div>
+        </div>
+    </article>
+</body>
+
+
+</html>
