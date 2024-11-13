@@ -2,7 +2,7 @@ let currentPage = 1;
 let totalPage;
 let totalCount;
 let filters = { category: null, sort: null };
-const cache = {};
+let cache = {};
 
 $(document).ready(async function () {
 
@@ -66,13 +66,19 @@ const initEvents = () => {
             alert('요청이 취소되었습니다.');
         }
     });
+    $('.allProdDiv').addClass('active');
 
     $('.allProdDiv').on('click', async function () {
         currentPage = 1;
         await getProdList(currentPage);
+        $('.allProdDiv, .normalProdDiv, .soldOutProdDiv, .hiddenProdDiv').removeClass('active');
+        $(this).addClass('active');
     });
 
     $('.normalProdDiv').on('click', function () {
+        $('.allProdDiv, .normalProdDiv, .soldOutProdDiv, .hiddenProdDiv').removeClass('active');
+        $(this).addClass('active');
+
         axios.get('/product/getProdListByStatus?bs_no=1')
             .then(res => {
                 let list = res.data.list;
@@ -85,6 +91,9 @@ const initEvents = () => {
     });
 
     $('.soldOutProdDiv').on('click', function () {
+        $('.allProdDiv, .normalProdDiv, .soldOutProdDiv, .hiddenProdDiv').removeClass('active');
+        $(this).addClass('active');
+
         axios.get('/product/getProdListByStatus?bs_no=2')
             .then(res => {
                 let list = res.data.list;
@@ -97,6 +106,9 @@ const initEvents = () => {
     });
 
     $('.hiddenProdDiv').on('click', function () {
+        $('.allProdDiv, .normalProdDiv, .soldOutProdDiv, .hiddenProdDiv').removeClass('active');
+        $(this).addClass('active');
+
         axios.get('/product/getProdListByStatus?bs_no=3')
             .then(res => {
                 let list = res.data.list;
@@ -209,6 +221,7 @@ const initEvents = () => {
         const categoryValue = $(this).data('filter').split(":")[1];
         filters.category = categoryValue;
         currentPage = 1;
+        cache = {};
         await getProdList(currentPage);
     });
 
@@ -244,7 +257,81 @@ const initEvents = () => {
 
     $('#items-per-page').on('change', async function () {
         await getProdList(currentPage);
-    })
+    });
+
+    $('.filter-reset').on('click', async function () {
+        currentPage = 1;
+        $('#items-per-page').val(10);
+        $('.sort-options .sort-option').removeClass('active');
+        $('.category-options .sort-option').removeClass('active');
+        $('.sort-options .sort-group').each(function () {
+            $(this).find('.asc').show();
+            $(this).find('.desc').hide();
+        });
+        filters.category = null;
+        filters.sort = null;
+        await getProdList(currentPage);
+    });
+
+    $('#export-to-excel').on('click', function () {
+
+        const tableClone = $('table').clone();
+
+        tableClone.find('thead tr').each(function () {
+            $(this).find('th:last-child').remove();
+            $(this).find('th:last-child').remove();
+        });
+
+        tableClone.find('tbody tr').each(function () {
+            $(this).find('td:last-child').remove();
+            $(this).find('td:last-child').remove();
+        });
+
+        const worksheet = XLSX.utils.table_to_sheet(tableClone.get(0));
+
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, '상품 리스트');
+
+        XLSX.writeFile(workbook, 'products_list.xlsx');
+    });
+
+    $('#json-to-excel').on('click', async function () {
+        try {
+            const result = await axios.get('/product/getAllProducts');
+            const data = result.data;
+            console.log(data)
+            if (!result.data || result.data.length === 0) {
+                alert('내보낼 데이터가 없습니다.');
+                return;
+            }
+            const transformedData = data.map(item => ({
+                "상품 번호": item.B_NO,
+                "상품 이름": item.B_NAME,
+                "가격": item.B_PRICE,
+                "카테고리": item.B_CATEGORY,
+                "알레르기 정보": item.AL_NO,
+                "상품 상태": item.BS_NO,
+                "상품 등록일": item.B_REG_DATE,
+                "상품 수정일": item.B_MOD_DATE,
+                "적립금": item.B_POINT,
+                "총 판매 수량": item.B_TOTAL_SALES_QUANTITY,
+                "재고 수량": item.B_INVENTORY,
+                "중량": item.B_WEIGHT,
+                "원산지": item.B_ORIGIN,
+                "1인 구매 제한개수": item.B_LIMIT_SALES_COUNT
+            }));
+            const worksheet = XLSX.utils.json_to_sheet(transformedData);
+
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, 'Products');
+
+            XLSX.writeFile(workbook, 'products_list.xlsx');
+
+        } catch (error) {
+            console.error("전체 데이터를 가져오는 중 오류 발생:", error);
+            alert('엑셀 파일을 생성하는 중 오류가 발생했습니다.');
+        }
+    });
 }
 
 const getProdList = async (page) => {
@@ -333,7 +420,7 @@ const appendList = (list) => {
                 <td>
                 ${item.BS_NO === 1 ? "정상" : item.BS_NO === 2 ? "품절" : item.BS_NO === 3 ? "숨김" : "알 수 없음"}
                 </td>
-                <td>0</td>
+                <td>${item.B_TOTAL_SALES_QUANTITY}개</td>
                 <td>${item.B_RANK}점</td>
                 <td>${item.B_INVENTORY}개</td>
                 <td class="b-modify" data-b_no="${item.B_NO}" data-b_name="${item.B_NAME}">
@@ -362,7 +449,8 @@ const getProdStatus = () => {
         })
         .catch(err => {
             alert('요청중 오류가 발생했습니다.');
-        })
+        });
+
 }
 
 const renderProdStatusCount = (normal, soldOut, hidden) => {

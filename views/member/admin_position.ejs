@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <%- include('../include/title.ejs') %>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="/js/member/admin_position.js"></script>
+    <link rel="stylesheet" href="/css/member/admin_part.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+<%- include('../include/header.ejs') %>
+<%- include('../include/nav.ejs') %>
+<article>
+    <div class="article">
+        <div class="word">
+            어드민 직책관리 시스템
+        </div>
+        <div class="content">
+            <table>
+                <thead>
+                    <tr>
+                        <th>고유 번호</th>
+                        <th>직책 이름</th>
+                        <th>직책 등록일</th>
+                        <th>직책 수정일</th>
+                    </tr>
+                </thead>
+                <tbody>
+                <% for (let i = 0; i < position.length; i ++) { %>
+                    <tr data-position_no="<%= position[i].POSITION_NO %>" data-position_name="<%= position[i].POSITION_NAME %>">
+                        <td ><%= position[i].POSITION_NO %></td>
+                        <td><%= position[i].POSITION_NAME %></td>
+                        <td><%= new Date(position[i].POSITION_REG_DATE).toLocaleString() %></td>
+                        <td><%= new Date(position[i].POSITION_MOD_DATE).toLocaleString()  %></td>
+                    </tr>
+                <%}%>
+                </tbody>
+            </table>
+            <div class="button-container">
+                <button class="add-button" onclick="addBtnClickHandle()">추가</button>
+            </div>
+        </div>
+    </div>
+</article>
+<%- include('../include/footer.ejs') %>
+</body>
+
+</html>

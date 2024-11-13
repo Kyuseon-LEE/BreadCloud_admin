@@ -13,6 +13,9 @@ const passportLocalLogin = (req, res, next) => {
       }
 
       if (!user) {
+          if(info && info.message === 'ACCESS DENIED') {
+              return res.render('error/access_denied');
+          }
         return res.render("member/login_fail");
       } else {
         req.login(user, (loginErr) => {

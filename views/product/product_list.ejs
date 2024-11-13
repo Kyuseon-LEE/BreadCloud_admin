@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" xmlns="http://www.w3.org/1999/html">
 <head>
     <meta charset="UTF-8">
     <%- include('../include/title.ejs') %>
     <link rel="stylesheet" href="/css/product/list.css">
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script src="/js/product/list.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
 </head>
 <body>
@@ -30,6 +31,9 @@
         <div class="normalProdDiv">정상<span class="normalCount"></span></div>
         <div class="soldOutProdDiv">품절<span class="soldOutCount"></span></div>
         <div class="hiddenProdDiv">숨김<span class="hiddenCount"></span></div>
+
+        <button id="json-to-excel">전체 상품 엑셀 내보내기</button>
+        <button id="export-to-excel">현재 페이지 엑셀 내보내기</button>
     </div>
 
     <div class="sort-menu">
@@ -41,6 +45,9 @@
                 <option value="20">20</option>
                 <option value="30">30</option>
             </select>
+            <div>
+                <button class="filter-reset">필터 초기화</button>
+            </div>
         </div>
 
         <div class="category-options">

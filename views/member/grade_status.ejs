@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <%- include('../include/title.ejs') %>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="/css/member/grade_status.css">
+    <script src="/js/member/grade_status.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+</head>
+<body>
+<%- include('../include/header.ejs') %>
+<%- include('../include/nav.ejs') %>
+<article>
+    <div class="article">
+        <div class="word">
+            유저 등급 현황 시스템
+        </div>
+        <div class="content">
+            <div class="normal">
+                <table>
+                    <tbody>
+                    <tr>
+                        <td>등급</td>
+                        <td>가입자 수</td>
+                    </tr>
+                    <tr>
+                        <td>일반</td>
+                        <td class="normalCount"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="bronze">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>등급</td>
+                            <td>가입자 수</td>
+                        </tr>
+                        <tr>
+                            <td>브론즈</td>
+                            <td class="bronzeCount"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="silver">
+                <table>
+                    <tbody>
+                    <tr>
+                        <td>등급</td>
+                        <td>가입자 수</td>
+                    </tr>
+                    <tr>
+                        <td>실버</td>
+                        <td class="silverCount"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="gold">
+                <table>
+                    <tbody>
+                    <tr>
+                        <td>등급</td>
+                        <td>가입자 수</td>
+                    </tr>
+                    <tr>
+                        <td>골드</td>
+                        <td class="goldCount"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="platinum">
+                <table>
+                    <tbody>
+                    <tr>
+                        <td>등급</td>
+                        <td>가입자 수</td>
+                    </tr>
+                    <tr>
+                        <td>플래티넘</td>
+                        <td class="platinumCount"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="download-btn-container">
+            <button class="table-to-excel">엑셀로 내려받기</button>
+        </div>
+    </div>
+
+</article>
+
+<div class="chart-container" style="width: 80%; max-width: 600px; margin: 0 auto;">
+    <canvas id="userGradeChart"></canvas>
+</div>
+
+<%- include('../include/footer.ejs') %>
+</body>
+
+</html>

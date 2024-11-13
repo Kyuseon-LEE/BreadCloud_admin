@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <%- include('../include/title.ejs') %>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="/js/member/admin_part.js"></script>
+    <link rel="stylesheet" href="/css/member/admin_part.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+<%- include('../include/header.ejs') %>
+<%- include('../include/nav.ejs') %>
+<article>
+    <div class="article">
+        <div class="word">
+            어드민 부서관리 시스템
+        </div>
+        <div class="content">
+            <table>
+                <thead>
+                    <tr>
+                        <th>고유 번호</th>
+                        <th>부서 이름</th>
+                        <th>부서 인원</th>
+                        <th>부서 등록일</th>
+                        <th>부서 수정일</th>
+                    </tr>
+                </thead>
+                <tbody>
+                <% for (let i = 0; i < result.part.length; i ++) { %>
+                    <tr data-part_no="<%= result.part[i].PART_NO %>" data-part_name="<%= result.part[i].PART_NAME %>">
+                        <td ><%= result.part[i].PART_NO %></td>
+                        <td><%= result.part[i].PART_NAME %></td>
+                        <%
+                            const partCount = result.count.find(countItem => countItem.A_PART === result.part[i].PART_NO);
+                        %>
+                        <td><%= partCount ? partCount.PART_COUNT : 0 %></td>
+                        <td><%= new Date(result.part[i].PART_REG_DATE).toLocaleString() %></td>
+                        <td><%= new Date(result.part[i].PART_MOD_DATE).toLocaleString()  %></td>
+                    </tr>
+                <%}%>
+                </tbody>
+            </table>
+            <div class="button-container">
+                <button class="add-button" onclick="addBtnClickHandle()">추가</button>
+            </div>
+        </div>
+    </div>
+</article>
+<%- include('../include/footer.ejs') %>
+</body>
+
+</html>

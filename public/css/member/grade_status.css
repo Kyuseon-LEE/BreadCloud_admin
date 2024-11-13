@@ -1,0 +1,109 @@
+article {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    max-width: 1000px;
+    margin: 20px auto;
+}
+
+.article {
+    width: 100%;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 10px;
+}
+
+.word {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.content {
+    display: flex;
+    gap: 15px;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    padding: 10px;
+}
+
+
+table {
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    min-width: 150px;
+    max-width: 180px;
+    border: 1px solid #ccc;
+    background-color: #fdfdfd;
+}
+
+td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: center;
+    color: #333;
+}
+
+
+tbody tr:first-child td {
+    font-weight: bold;
+    background-color: #f2f2f2;
+}
+
+.normal td {
+    color: #333333;
+}
+
+.bronze td {
+    color: #8b4513;
+}
+
+.silver td {
+    color: #555555;
+}
+
+.gold td {
+    color: #b8860b;
+}
+
+.platinum td {
+    color: #4b0082;
+}
+
+@media (max-width: 768px) {
+    .content {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    table {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+.download-btn-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.table-to-excel {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #007bff;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.table-to-excel:hover {
+    background-color: #0056b3;
+}
