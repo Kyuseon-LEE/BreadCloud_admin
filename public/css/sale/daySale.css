@@ -6,6 +6,37 @@
     font-size: 18px;
     font-weight: 700;
 }
+.download {
+    display: flex;
+    justify-content: right;
+    margin-top: 20px;
+    margin-right: 40px;
+}
+#downloadBtn {
+    background-color: #fff;
+    border: none;
+    border-bottom: 1px solid #ddd;
+    font-size: 18px;
+    font-weight: 600;
+    box-shadow: 3px 3px 0px #ddd;
+    
+}
+#ExceldownloadBtn {
+    background-color: #fff;
+    border: none;
+    border-bottom: 1px solid #ddd;
+    font-size: 18px;
+    font-weight: 600;
+    box-shadow: 3px 3px 0px #ddd;
+}
+#downloadBtn:hover {
+    cursor: pointer;
+    box-shadow: 10px 0 0 1;
+}
+#ExceldownloadBtn:hover {
+    cursor: pointer;
+    box-shadow: 10px 0 0 1;
+}
 
 .article_wrap .top {
     width: 85%;

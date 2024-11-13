@@ -3,6 +3,7 @@ let categorySalesChart = null;  // 전역 변수로 선언하여 기존 차트�
 $(document).ready(function() {
     console.log("Document ready()");
 
+    excelDownload();
     pdfDownload();
     getMonthSaleData();
     getMonthMemberCount();
@@ -325,3 +326,26 @@ function pdfDownload() {
         });
     });
 }
+
+function excelDownload() {
+    $('#ExceldownloadBtn').on('click', function () {
+        console.log("ExceldownloadBtn click!!")
+      axios({
+        method: 'POST',
+        url: '/sale/excelDownload',  // 서버에서 Excel을 생성하는 URL
+        responseType: 'blob',  // 서버 응답을 blob 형식으로 처리
+      })
+      .then(response => {
+        const blob = response.data;  // Axios에서 반환된 blob 데이터
+        const url = window.URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'TotalSale.xlsx';  // 다운로드될 파일명
+        link.click();
+        // URL 객체 해제
+        window.URL.revokeObjectURL(url);
+      })
+      .catch(error => console.error('Error downloading file:', error));
+    });
+  }
+
