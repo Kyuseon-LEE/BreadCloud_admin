@@ -3,6 +3,7 @@ let categorySalesChart = null;  // 전역 변수로 선언하여 기존 차트�
 $(document).ready(function() {
     console.log("Document ready()");
 
+    pdfDownload();
     getMonthSaleData();
     getMonthMemberCount();
     getMonthSaledataFromGender();
@@ -293,5 +294,34 @@ function renderChartAboutAge(labels, totalQuantityData, totalSalesData) {
         type: 'line',  // 차트 타입 (선 차트)
         data: chartData,
         options: chartOptions
+    });
+}
+
+function pdfDownload() {
+    $('#downloadBtn').on('click', function () {
+        axios({
+            url: '/sale/pdf',
+            method: 'POST',
+            responseType: 'blob'
+        })
+        .then(response => {
+            console.log("[axios] 다운로드 성공");
+
+            // Blob 객체 생성
+            const blob = new Blob([response.data], { type: 'application/pdf' });
+            
+            // 다운로드 링크 생성 및 클릭
+            const downloadUrl = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = downloadUrl;
+            link.download = '총매출.pdf';
+            link.click();
+            
+            // 메모리 해제
+            URL.revokeObjectURL(downloadUrl);
+        })
+        .catch(err => {
+            console.log("[axios] 다운로드 실패", err);
+        });
     });
 }

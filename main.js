@@ -9,6 +9,7 @@ const chatRouter = require('./routes/chatRouter');
 const notionRouter = require('./routes/notionRouter');
 const announcementRouter = require('./routes/announcementRouter');
 const saleRouter = require('./routes/saleRouter');
+const PDFDocument = require('pdfkit');
 
 const session = require("express-session");
 const Memorystore = require('memorystore')(session);
