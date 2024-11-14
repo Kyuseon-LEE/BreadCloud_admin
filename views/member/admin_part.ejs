@@ -26,19 +26,23 @@
                         <th>부서 인원</th>
                         <th>부서 등록일</th>
                         <th>부서 수정일</th>
+                        <th>수정</th>
+                        <th>삭제</th>
                     </tr>
                 </thead>
                 <tbody>
                 <% for (let i = 0; i < result.part.length; i ++) { %>
                     <tr data-part_no="<%= result.part[i].PART_NO %>" data-part_name="<%= result.part[i].PART_NAME %>">
                         <td ><%= result.part[i].PART_NO %></td>
-                        <td><%= result.part[i].PART_NAME %></td>
+                        <td style="font-weight: bolder"><%= result.part[i].PART_NAME %></td>
                         <%
                             const partCount = result.count.find(countItem => countItem.A_PART === result.part[i].PART_NO);
                         %>
                         <td><%= partCount ? partCount.PART_COUNT : 0 %></td>
                         <td><%= new Date(result.part[i].PART_REG_DATE).toLocaleString() %></td>
                         <td><%= new Date(result.part[i].PART_MOD_DATE).toLocaleString()  %></td>
+                        <td><button class="modify-btn" data-part_no="<%= result.part[i].PART_NO %>" data-part_name="<%= result.part[i].PART_NAME %>">수정</button></td>
+                        <td><button class="delete-btn" data-part_no="<%= result.part[i].PART_NO %>" data-part_name="<%= result.part[i].PART_NAME %>">삭제</button></td>
                     </tr>
                 <%}%>
                 </tbody>

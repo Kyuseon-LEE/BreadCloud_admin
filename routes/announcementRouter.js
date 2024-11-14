@@ -10,4 +10,5 @@ router.get("/list", announcementController.list);
 router.get("/getList", announcementController.getList);
 router.get("/detail", announcementController.detail);
 router.get("/search", announcementController.search);
+router.post('/delete', announcementController.delete);
 module.exports = router;

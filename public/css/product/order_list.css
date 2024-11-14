@@ -227,3 +227,12 @@ a:hover{
     margin-right:10px;
     font-weight: bold;
 }
+.date_filter p{
+    display: inline;
+    margin-right:10px;
+    font-weight: bold;
+}
+.date_filter button{
+    width:50px;
+    height:30px;
+}

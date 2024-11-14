@@ -2,6 +2,18 @@ $(document).ready(function () {
 
     getSignUpTrend();
     getGenderAndAgeTrend();
+
+    $(document).ready(function () {
+        $('.tab-btn').on('click', function () {
+            $('.tab-btn').removeClass('active');
+            $(this).addClass('active');
+
+            $('.tab-content').hide();
+
+            const tabId = $(this).data('tab');
+            $('#' + tabId).show();
+        });
+    });
 })
 
 const getSignUpTrend = () => {

@@ -29,10 +29,13 @@ const initEvents = async () => {
                 .then(res => {
                     if (res === 'SUCCESS') {
                         alert('부서 수정이 완료되었습니다');
+                        location.reload();
                     }
 
-                    else
+                    else {
                         alert('요청중 서버에 오류가 발생했습니다');
+                        location.reload();
+                    }
                 });
         } else {
             $(this).val(prevValue);
@@ -54,10 +57,13 @@ const initEvents = async () => {
                 .then(res => {
                     if (res === 'SUCCESS') {
                         alert('직책 수정이 완료되었습니다');
+                        location.reload();
                     }
 
-                    else
+                    else {
                         alert('요청중 서버에 오류가 발생했습니다');
+                        location.reload();
+                    }
                 });
         } else {
             $(this).val(prevValue);
@@ -79,15 +85,40 @@ const initEvents = async () => {
                 .then(res => {
                     if (res === 'SUCCESS') {
                         alert('권한 수정이 완료되었습니다');
+                        location.reload();
                     }
 
-                    else
+                    else {
                         alert('요청중 서버에 오류가 발생했습니다');
+                        location.reload();
+                    }
                 });
         } else {
             $(this).val(prevValue);
         }
     });
+
+    $(document).on('click', '.delete-btn', function () {
+        let a_id = $(this).data('a_id');
+        let a_no = $(this).data('a_no');
+        if (confirm(`${a_id} 유저를 정말 탈퇴시키시겠습니까?`)) {
+            axios.post('/member/admin_delete', {a_no})
+                .then(res => {
+                    let msg = res.data.message;
+                    if (msg === 'SUCCESS') {
+                        alert('탈퇴 처리가 완료되었습니다.');
+                        location.reload();
+                    } else {
+                        alert('요청중 오류가 발생했습니다.');
+                        location.reload();
+                    }
+                })
+                .catch(err => {
+                    alert('요청중 오류가 발생했습니다.');
+                    location.reload();
+                });
+        }
+    })
 
 }
 
@@ -183,6 +214,8 @@ const renderTable = (data) => {
         });
         row.append($('<td>').append(statusSelect));
 
+        const deleteButton = $(`<button class="delete-btn" data-a_no="${admin.A_NO}" data-a_id="${admin.A_ID}">탈퇴</button>`);
+        row.append($('<td>').append(deleteButton));
         // 테이블 행을 tbody에 추가
         tbody.append(row);
     });

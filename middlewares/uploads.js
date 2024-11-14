@@ -8,7 +8,7 @@ const uploads = {
     UPLOAD_BREAD_IMG_MIDDLEWARE: () => {
         const upload = multer({
             storage: multer.memoryStorage(),
-            limits: { fileSize: 100 * 1024 * 1024 },
+            limits: { fileSize: 200 * 1024 * 1024 },
         });
 
         return async (req, res, next) => {

@@ -12,7 +12,7 @@ const getGradeInfo = () => {
         .then(res => {
             let data = res.data;
 
-            let gradeLabels = ['일반', '브론즈', '실버', '골드', '플래티넘'];
+            let gradeLabels = ['일반', '브론즈', '실버', '골드'];
             let gradeCounts = [0, 0, 0, 0, 0];
 
             $.each(data, function(index, item) {
@@ -33,10 +33,6 @@ const getGradeInfo = () => {
                         $('.goldCount').text(item.count);
                         gradeCounts[3] = item.count;
                         break;
-                    case 5:
-                        $('.platinumCount').text(item.count);
-                        gradeCounts[4] = item.count;
-                        break;
                     default:
                         break;
                 }
@@ -46,7 +42,6 @@ const getGradeInfo = () => {
             $('.bronzeCount').text(gradeCounts[1]);
             $('.silverCount').text(gradeCounts[2]);
             $('.goldCount').text(gradeCounts[3]);
-            $('.platinumCount').text(gradeCounts[4]);
 
             const ctx = $('#userGradeChart')[0].getContext('2d');
             new Chart(ctx, {
@@ -61,14 +56,12 @@ const getGradeInfo = () => {
                             'rgba(255, 159, 64, 0.6)',  // 브론즈
                             'rgba(54, 162, 235, 0.6)',  // 실버
                             'rgba(255, 206, 86, 0.6)',  // 골드
-                            'rgba(75, 192, 192, 0.6)'   // 플래티넘
                         ],
                         borderColor: [
                             'rgba(153, 102, 255, 1)',
                             'rgba(255, 159, 64, 1)',
                             'rgba(54, 162, 235, 1)',
                             'rgba(255, 206, 86, 1)',
-                            'rgba(75, 192, 192, 1)'
                         ],
                         borderWidth: 1
                     }]

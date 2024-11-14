@@ -101,6 +101,26 @@ button:active {
 }
 
 .button-group {
-    text-align: center;
+    text-align: right;
     margin-top: 20px;
+}
+
+.bottom-button-group {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.bottom-button-group button {
+    padding: 10px 30px;
+    font-size: 16px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.bottom-button-group button:hover {
+    background-color: #0056b3;
 }
