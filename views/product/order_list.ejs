@@ -56,6 +56,24 @@
                 <p>엑셀다운로드</p>
                 <button class="order_menu" id="download-excel">엑셀 다운로드</button>
             </div>
+
+            <div class="date_filter">
+                <p>주문일자</p>
+                <button class="order_menu" id="filter-today">오늘</button>
+                <button class="order_menu" id="filter-week">1주일</button>
+                <button class="order_menu" id="filter-month">1달</button>
+                <button class="order_menu" id="filter-all">전체</button>
+            </div>
+
+            <!-- <div class="search-container">
+                <select>
+                    <option value="1">아이디</option>
+                    <option value="2">상품명</option>
+                    <option value="3">수령인</option>
+                </select>
+                <input type="text" name="search" placeholder="검색어를 입력하세요" id="searchInput">
+                <button class="searchBtn">검색</button>
+            </div> -->
             
             <table class="order_table">
                 <thead>
@@ -80,7 +98,7 @@
                             
                             
                             <!-- 주문 날짜와 주문 ID 표시 -->
-                            <td>
+                            <td class="order-date">
                                 <%= order.ORDER_DATE.toLocaleString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }) %>
                                 (<%= order.ORDER_ID %>)
                             </td>
