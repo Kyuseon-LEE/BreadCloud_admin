@@ -2,7 +2,7 @@ let currentPage = 1;
 let totalPage;
 let totalCount;
 let memberGradeData;
-const cache = {};
+let cache = {};
 
 $(document).ready(function(){
     initEvents();
@@ -41,7 +41,8 @@ const initEvents = () => {
                     let message = res.data.message;
                     if (message === 'SUCCESS') {
                         alert('탈퇴처리가 완료되었습니다.');
-                        location.reload();
+                        cache[currentPage] = null;
+                        getUserList(currentPage);
                     } else {
                         alert('요청중 오류가 발생했습니다.');
                     }
@@ -52,7 +53,30 @@ const initEvents = () => {
         } else {
             alert('요청이 취소되었습니다.');
         }
-    })
+    });
+
+    $(document).on('change', '.grade', function () {
+        if (confirm('유저 등급을 변경하시겠습니까?')) {
+            let m_no = $(this).data('m_no');
+            let mg_no = $(this).val();
+            axios.post(`/member/user_grade_change`, {m_no: m_no, mg_no: mg_no})
+                .then(res => {
+                    let msg = res.data.message;
+                    if (msg === 'SUCCESS') {
+                        alert('정상적으로 처리되었습니다.');
+                        cache[currentPage] = null;
+                        getUserList(currentPage);
+                    } else {
+                        alert('요청중 오류가 발생했습니다.');
+                    }
+                })
+                .catch(err => {
+                    alert('오류가 발생했습니다.');
+                })
+        } else {
+            alert('요청이 취소되었습니다.');
+        }
+    });
 }
 
 function getUserList(page) {
@@ -93,11 +117,11 @@ const appendList = (list) => {
                 <td>${new Date(item.M_REG_DATE).toLocaleString()}</td>
                 <td>${new Date(item.M_MOD_DATE).toLocaleString()}</td>
                 <td>
-                    <select name="mg_no">
+                    <select data-m_no=${item.M_NO} class="grade" name="mg_no">
                         <option value="1" ${item.MG_NO === 1 ? 'selected' : ''}>일반</option>
                         <option value="2" ${item.MG_NO === 2 ? 'selected' : ''}>브론즈</option>
                         <option value="3" ${item.MG_NO === 3 ? 'selected' : ''}>실버</option>
-                        <option value="4" ${item.MG_NO === 4 ? 'selected' : ''}>플래티넘</option>
+                        <option value="4" ${item.MG_NO === 4 ? 'selected' : ''}>골드</option>
                     </select>
                 </td>
                 <td class="delete-btn" data-m_no="${item.M_NO}" data-m_id="${item.M_ID}"><a href="#none">탈퇴</a> </td>

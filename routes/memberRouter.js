@@ -33,7 +33,8 @@ router.post('/user_delete_confirm', memberController.userDeleteConfirm);
 router.get('/user_statistics', memberController.userStatistics);
 router.get('/getSignUpTrend', memberController.getSignUpTrend);
 router.get('/getGenderAndAgeTrend', memberController.getGenderAndAgeTrend);
-
+router.post('/user_grade_change', memberController.memberGradeChange);
+router.post('/admin_delete', memberController.adminDeleteConfirm)
 // SUPER ADMIN 전용
 router.get('/admin_management', authorizationCheck, memberController.adminManagement);
 router.get('/admin_part', authorizationCheck, memberController.adminPart);
