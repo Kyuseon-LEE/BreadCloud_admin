@@ -112,26 +112,18 @@
                             <td>
                                 <select name="sm_no" required>
                                     <option value="">-- 보관 방법 선택 --</option>
-                                    <%
-                                    for(let i = 0; i < selectData.method.length; i++) {
-                                    %>
-                                        <option value="<%= selectData.method[i].SM_NO%>"
-                                        <%
-                                        if (selectData.method[i].SM_NO == currentItem.bread.SM_NO) {
-                                        %>
-                                                selected
-                                                <% } %>>
-                                            <%= selectData.method[i].SM_NAME %></option>
-                                    <%
-                                    }
-                                    %>
+                                    <% for (var i = 0; i < selectData.method.length; i++) { %>
+                                        <option value="<%= selectData.method[i].SM_NO %>">
+                                            <%= selectData.method[i].SM_NAME %>
+                                        </option>
+                                    <% } %>
                                 </select>
                             </td>
                         </tr>
                         <tr>
                             <td>원산지</td>
                             <td>
-                                <input type="text" name="b_origin">
+                                <input type="text" name="b_origin" required>
                             </td>
                         </tr>
                         <tr>

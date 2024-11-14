@@ -239,7 +239,11 @@ const initEvents = () => {
         filters.sort = { key, value };
 
         currentPage = 1;
-        await getProdList(currentPage);
+        if (currentStatus === 'all') {
+            await getProdList(currentPage);
+        } else {
+            await getStatusProdList(currentPage);
+        }
     });
 
     $('#items-per-page').on('change', async function () {
@@ -395,7 +399,9 @@ const getStatusProdList = async (page) => {
     const itemsPerPage = $('#items-per-page').val() || 10;
     const queryString = new URLSearchParams({
         currentPage: page,
-        itemsPerPage: itemsPerPage
+        itemsPerPage: itemsPerPage,
+        ...(filters.category ? { category: filters.category } : {}),
+        ...(filters.sort ? { [filters.sort.key]: filters.sort.value } : {})
     }).toString();
 
     let url;
@@ -415,10 +421,13 @@ const getStatusProdList = async (page) => {
         const result = await axios.get(url);
         if (currentStatus === 'normal') {
             totalCount = normalCount;
+
         } else if (currentStatus === 'soldOut') {
             totalCount = soldOutCount;
+
         } else if (currentStatus === 'soldOut') {
             totalCount = hiddenCount;
+
         }
         totalPage = Math.ceil(totalCount / itemsPerPage);
 
