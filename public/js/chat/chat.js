@@ -7,12 +7,14 @@ $(document).ready(function() {
     });
 
     socket.on('newChatRoom', (data) => {
-        console.log(data.message);  
         const newRoomId = data.chatRoomId;
-        console.log(data);
-        console.log('newRoomId', newRoomId);
-        
-        addNewChatRoomToUI(newRoomId);
+        addNewChatRoomToUI(newRoomId);      //새로운 채팅창 파란색으로 업데이트
+    });
+
+    socket.on('chat message', (data) => {
+        const chatRoomId = data.chatRoomId; // 서버에서 받은 채팅방 ID
+        console.log("!!!!!!!!!!!!!!!!!", chatRoomId);
+        incrementUnreadCount(chatRoomId);   // 해당 채팅방의 unread count 증가
     });
     
     getChatRooms();
@@ -23,10 +25,22 @@ $(document).ready(function() {
         console.log(`${chatRoomId}방에 입장하였습니다.`, chatRoomId);
         $(this).css('background-color', '#f8f8f8');
         openChatWindow(chatRoomId);
-
-        // 클릭 시 읽지 않은 메시지 수 초기화
         updateUnreadCount(chatRoomId, 0);  // 클릭 시 해당 채팅방의 메시지를 읽음 처리
     });
+
+    // 실시간으로 unread-count를 증가시키는 함수
+    function incrementUnreadCount(chatRoomId) {
+        let chatRoom = $(`[data-room-id='${chatRoomId}']`);  // 해당 채팅방 찾기
+        let unreadCountElement = chatRoom.find('.unread-count');  // 해당 채팅방의 '읽지 않은 메시지 수' 요소 찾기
+        
+        // 현재 unread-count 값을 가져와서 1 증가
+        let currentCount = parseInt(unreadCountElement.text(), 10) || 0;  // 현재 값이 없으면 0으로 처리
+        unreadCountElement.text(currentCount + 1);  // 새로운 값으로 갱신
+        
+        // 상태를 '읽지않음'으로 표시
+        chatRoom.find('.room-status').text('읽지않음');
+    }
+
     // 검색 버튼 클릭 시 검색 적용
     $('#searchBtn').on('click', function() {
         let searchValue = $('#searchInput').val();
@@ -146,52 +160,45 @@ function updateUnreadCount(chatRoomId, count) {
     }); 
 }
 
+
 // 읽지 않은 메시지 수를 가져오는 함수
 function getUnreadCount(chatRoomId) {
     axios.post('/chat/getUnreadCount', { chatRoomId })
     .then(response => {
-        console.log("[getUnreadCount] axios통신에 성공했습니다");
-        let unreadCount = response.data.unreadCount || 0;
-        // 읽지 않은 메시지 수를 해당 채팅방에 업데이트
+        console.log("##### Response from server:", response.data);  // 응답 값 확인
+
+        // 서버에서 반환한 unreadCount 값 추출
+        let unreadCount = response.data.unreadCount;
+
+        // 해당 채팅방의 unread-count 요소 찾기
         let chatRoom = $(`[data-room-id='${chatRoomId}']`);
         chatRoom.find('.unread-count').text(unreadCount);  // 메시지 수 업데이트
+
+        // unreadCount가 0이면 '읽음' 상태로 변경
         if (unreadCount === 0) {
-            chatRoom.find('.room-status').text('읽음');  // 읽지 않은 메시지가 0이면 상태 변경
+            chatRoom.find('.room-status').text('읽음');
+        } else {
+            chatRoom.find('.room-status').text('읽지않음');
         }
+
+        console.log(`Unread Count for chatRoomId ${chatRoomId}:`, unreadCount);  // 최종 값 확인
     })
     .catch(err => {
-        console.log("[getUnreadCount] axios통신에 실패했습니다");
+        console.log("[getUnreadCount] axios 통신에 실패했습니다", err);
     });
 }
 
 
- // 읽지 않은 메시지 수 업데이트 UI 반영
-function updateUnreadUI(chatRoomId, count) {
-    let chatRoom = $(`[data-room-id='${chatRoomId}']`);
-    chatRoom.find('.unread-count').text(count);  // 읽지 않은 메시지 수 반영
-    chatRoom.find('.room-status').text(count === 0 ? '읽음' : '읽지않음');  // 상태 변경
-}
-
 
 function addNewChatRoomToUI(roomId) {
     const roomContainer = document.querySelector('.rooms');
-    
-    if (!roomContainer) {
-        console.error('채팅방 리스트를 담을 요소를 찾을 수 없습니다.');
-        return; // 요소가 없으면 함수 종료
-    }
 
     // 이미 채팅방이 존재하는지 확인
     let existingRoom = roomContainer.querySelector(`[data-room-id="${roomId}"]`);
 
     if (existingRoom) {
-        // 채팅방이 존재하면 읽지 않음 카운트를 증가시킴
-        const unreadCount = existingRoom.querySelector('.unread-count');
-        unreadCount.textContent = parseInt(unreadCount.textContent) + 1; // 읽지 않은 메시지 카운트 증가
-        const roomStatus = existingRoom.querySelector('.room-status');
-        roomStatus.textContent = '읽지 않음';  // 읽지 않은 상태로 업데이트
         existingRoom.style.backgroundColor = 'skyblue';
-        return; // 채팅방을 새로 생성하지 않고 함수 종료
+        return; 
     }
 
     // 채팅방이 존재하지 않으면 새 채팅방을 생성
@@ -206,11 +213,11 @@ function addNewChatRoomToUI(roomId) {
     
     const roomStatus = document.createElement('div');
     roomStatus.classList.add('room-status');
-    roomStatus.textContent = '읽지 않음';  // 기본 상태 설정
+    roomStatus.textContent = '읽지 않음';
     
     const unreadCount = document.createElement('span');
     unreadCount.classList.add('unread-count');
-    unreadCount.textContent = '0';  // 기본 읽지 않은 메시지 수
+    unreadCount.textContent = '0';  
 
     newRoomElement.append(roomName, roomStatus, unreadCount);
     roomContainer.prepend(newRoomElement);  // 새로운 채팅방을 목록의 맨 앞에 추가

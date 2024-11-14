@@ -3,6 +3,7 @@ let categorySalesChart = null;  // 전역 변수로 선언하여 기존 차트�
 $(document).ready(function() {
     console.log("Document ready()");
 
+    excelDownload();
     pdfDownload();
     getMonthSaleData();
     getMonthMemberCount();
@@ -302,7 +303,7 @@ function pdfDownload() {
         axios({
             url: '/sale/pdf',
             method: 'POST',
-            responseType: 'blob'
+            responseType: 'blob' // PDF 파일을 바이너리로 받아오기 위해 responseType을 'blob'으로 설정
         })
         .then(response => {
             console.log("[axios] 다운로드 성공");
@@ -314,7 +315,7 @@ function pdfDownload() {
             const downloadUrl = URL.createObjectURL(blob);
             const link = document.createElement('a');
             link.href = downloadUrl;
-            link.download = '총매출.pdf';
+            link.download = 'data_report.pdf'; // 다운로드 파일 이름 설정
             link.click();
             
             // 메모리 해제
@@ -325,3 +326,26 @@ function pdfDownload() {
         });
     });
 }
+
+function excelDownload() {
+    $('#ExceldownloadBtn').on('click', function () {
+        console.log("ExceldownloadBtn click!!")
+      axios({
+        method: 'POST',
+        url: '/sale/excelDownload',  // 서버에서 Excel을 생성하는 URL
+        responseType: 'blob',  // 서버 응답을 blob 형식으로 처리
+      })
+      .then(response => {
+        const blob = response.data;  // Axios에서 반환된 blob 데이터
+        const url = window.URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'TotalSale.xlsx';  // 다운로드될 파일명
+        link.click();
+        // URL 객체 해제
+        window.URL.revokeObjectURL(url);
+      })
+      .catch(error => console.error('Error downloading file:', error));
+    });
+  }
+

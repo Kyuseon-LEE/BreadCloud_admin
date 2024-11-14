@@ -38,16 +38,16 @@
 
                             <td>
                                 <input type="hidden" name="b_no" value="<%= currentItem.bread.B_NO %>">
-                                <input type="text" name="b_name" value="<%= currentItem.bread.B_NAME %>" required>
+                                <input type="text" name="b_name" value="<%= currentItem.bread.B_NAME %>" >
                             </td>
                         </tr>
                         <tr>
                             <td>상품가격</td>
-                            <td><input type="text" name="b_price" value="<%= currentItem.bread.B_PRICE%>" required></td>
+                            <td><input type="text" name="b_price" value="<%= currentItem.bread.B_PRICE%>" ></td>
                         </tr>
                         <tr>
                             <td>적립금</td>
-                            <td><input type="number" name="b_point" value="<%= currentItem.bread.B_POINT %>"required></td>
+                            <td><input type="number" name="b_point" value="<%= currentItem.bread.B_POINT %>"></td>
                         </tr>
                         <tr>
                             <td>가격 옵션</td>
@@ -62,10 +62,10 @@
                                 <%
                                     if(currentItem.breadGradePrice && currentItem.breadGradePrice.length >= 1) {
                                 %>
-                                    <input type="number" placeholder="브론즈" name="b_bronze_price" value="<%= currentItem.breadGradePrice[0].B_GRADE_PRICE %>">
-                                    <input type="number" placeholder="실버" name="b_silver_price" value="<%= currentItem.breadGradePrice[1].B_GRADE_PRICE %>">
-                                    <input type="number" placeholder="골드" name="b_gold_price" value="<%= currentItem.breadGradePrice[2].B_GRADE_PRICE %>">
-                                    <input type="number" placeholder="플래티넘" name="b_platinum_price" value="<%= currentItem.breadGradePrice[3].B_GRADE_PRICE %>">
+                                    <input type="number" placeholder="브론즈" name="b_bronze_price" value="<%= currentItem.breadGradePrice[0] ? currentItem.breadGradePrice[0].B_GRADE_PRICE : 0 %>">
+                                    <input type="number" placeholder="실버" name="b_silver_price" value="<%= currentItem.breadGradePrice[1] ? currentItem.breadGradePrice[1].B_GRADE_PRICE : 0 %>">
+                                    <input type="number" placeholder="골드" name="b_gold_price" value="<%= currentItem.breadGradePrice[2] ? currentItem.breadGradePrice[2].B_GRADE_PRICE : 0 %>">
+                                    <input type="number" placeholder="플래티넘" name="b_platinum_price" value="<%= currentItem.breadGradePrice[3] ? currentItem.breadGradePrice[3].B_GRADE_PRICE : 0 %>">
                                 <%
                                 } else {
                                         %>
@@ -81,7 +81,7 @@
                         <tr>
                             <td>카테고리</td>
                             <td>
-                                <select name="b_category" required>
+                                <select name="b_category">
                                     <option>-- 카테고리 --</option>
                                     <%
                                     for(let i = 0; i < selectData.category.length; i++) {
@@ -100,7 +100,7 @@
                         <tr>
                             <td>알레르기 정보</td>
                             <td>
-                                <select name="al_no" required>
+                                <select name="al_no">
                                     <option>-- 알러지 선택 --</option>
                                     <%
                                     for(let i = 0; i < selectData.allergy.length; i++) {
@@ -120,18 +120,18 @@
                         </tr>
                         <tr>
                             <td>상품무게</td>
-                            <td><input type="text" name="b_weight" value="<%= currentItem.bread.B_WEIGHT %>" required></td>
+                            <td><input type="text" name="b_weight" value="<%= currentItem.bread.B_WEIGHT %>"></td>
                         </tr>
                         <tr>
                             <td>소비기한</td>
                             <td>
-                                <input type="number" name="b_used_limit" value="<%= currentItem.bread.B_USED_LIMIT %>" required>
+                                <input type="number" name="b_used_limit" value="<%= currentItem.bread.B_USED_LIMIT %>">
                             </td>
                         </tr>
                         <tr>
                             <td>상품 제조일</td>
                             <td>
-                                <input type="text" name="b_made_date" value="<%= currentItem.bread.B_MADE_DATE %>" required>
+                                <input type="text" name="b_made_date" value="<%= currentItem.bread.B_MADE_DATE %>">
                             </td>
                         </tr>
                         <tr>
@@ -146,7 +146,7 @@
                                         <%
                                         if (selectData.method[i].SM_NO == currentItem.bread.SM_NO) {
                                         %>
-                                            selected
+                                                selected
                                                 <% } %>>
                                             <%= selectData.method[i].SM_NAME %></option>
                                     <%
@@ -158,19 +158,19 @@
                         <tr>
                             <td>원산지</td>
                             <td>
-                                <input type="text" name="b_origin" value="<%= currentItem.bread.B_ORIGIN %>" required>
+                                <input type="text" name="b_origin" value="<%= currentItem.bread.B_ORIGIN %>">
                             </td>
                         </tr>
                         <tr>
                             <td>1인 최대 구매수량</td>
                             <td>
-                                <input type="number" name="b_limit_sales_count" value="<%= currentItem.bread.B_LIMIT_SALES_COUNT %>"  required>
+                                <input type="number" name="b_limit_sales_count" value="<%= currentItem.bread.B_LIMIT_SALES_COUNT %>" >
                             </td>
                         </tr>
                         <tr>
                             <td>상품 상태</td>
                             <td>
-                                <select name="bs_no" required>
+                                <select name="bs_no">
                                     <option value="">-- 보관 방법 선택 --</option>
                                     <%
                                     for(let i = 0; i < selectData.status.length; i++) {
@@ -191,96 +191,36 @@
                         <tr>
                             <td>재고량</td>
                             <td>
-                                <input type="number" name="b_inventory" value="<%= currentItem.bread.B_INVENTORY %>" required>
+                                <input type="number" name="b_inventory" value="<%= currentItem.bread.B_INVENTORY %>">
                             </td>
                         </tr>
                         <tr>
                             <td>상품 사진</td>
                             <td>
                                 <div class="image_uploads">
-                                    <div class="img_box img_1">
-                                        <div class="img_add">
-                                            <img class="bread_img" src="<%= currentItem.bread.B_IMG_NAME1 %>" alt="제품 사진">
+                                    <% for (let i = 1; i <= 8; i++) { %>
+                                        <div class="img_box img_<%= i %>">
+                                            <% const imgField = `B_IMG_NAME${i}`; %>
+                                            <% const imgSrc = currentItem.bread[imgField]; %>
+
+                                            <div class="img_add">
+                                                <% if (imgSrc) { %>
+                                                    <!-- 기존 이미지가 있는 경우 표시 -->
+                                                    <img class="bread_img" src="<%= imgSrc %>" alt="제품 사진">
+                                                <% } else { %>
+                                                    <!-- 이미지가 없는 경우 업로드 안내 -->
+                                                    제품 사진등록
+                                                <% } %>
+                                            </div>
+
+                                            <!-- 파일 선택 input -->
+                                            <input type="file" name="b_img_name<%= i %>" class="file_input" accept="image/*" <%= i <= 3 && !imgSrc ? 'required' : '' %>>
+
+                                            <!-- 기존 이미지 경로를 전송하기 위한 hidden 필드 -->
+                                            <input type="hidden" name="existing_b_img_name<%= i %>" value="<%= imgSrc || '' %>">
                                         </div>
-                                        <input type="file" name="b_img_name1" class="file_input" accept="image/*">
-
-                                        <input type="hidden" name="existing_b_img_name1" value="<%= currentItem.bread.B_IMG_NAME1 %>">
-                                    </div>
-                                    <div class="img_box img_2">
-                                        <div class="img_add">
-                                            <img class="bread_img" src="<%= currentItem.bread.B_IMG_NAME2 %>" alt="제품 사진">
-                                        </div>
-                                        <input type="file" name="b_img_name1" class="file_input" accept="image/*">
-
-                                        <input type="hidden" name="existing_b_img_name2" value="<%= currentItem.bread.B_IMG_NAME2 %>">
-                                    </div>
-                                    <div class="img_box img_3">
-                                        <div class="img_add">
-                                            <img class="bread_img" src="<%= currentItem.bread.B_IMG_NAME3 %>" alt="제품 사진">
-                                        </div>
-                                        <input type="file" name="b_img_name1" class="file_input" accept="image/*">
-
-                                        <input type="hidden" name="existing_b_img_name3" value="<%= currentItem.bread.B_IMG_NAME3 %>">
-                                    </div>
-                                    <div class="img_box img_4">
-                                        <% if (currentItem.bread.B_IMG_NAME4 !== null) {
-                                        %>
-                                            <div class="img_add">
-                                                <img class="bread_img" src="<%= currentItem.bread.B_IMG_NAME4%>">
-                                            </div>
-                                        <% } else { %>
-                                            <div class="img_add">제품 사진등록</div>
-                                        <% } %>
-
-                                        <input type="file" name="b_img_name4" class="file_input" accept="image/*">
-                                    </div>
-                                    <div class="img_box img_5">
-                                        <% if (currentItem.bread.B_IMG_NAME5 !== null) {
-                                        %>
-                                            <div class="img_add">
-                                                <img class="bread_img" src="<%= currentItem.bread.B_IMG_NAME5%>">
-                                            </div>
-                                        <% } else { %>
-                                            <div class="img_add">제품 사진등록</div>
-                                        <% } %>
-                                        <input type="file" name="b_img_name6" class="file_input" accept="image/*">
-                                    </div>
-                                    <div class="img_box img_6">
-                                        <% if (currentItem.bread.B_IMG_NAME6 !== null) {
-                                        %>
-                                            <div class="img_add">
-                                                <img class="bread_img" src="<%= currentItem.bread.B_IMG_NAME6%>">
-                                            </div>
-                                        <% } else { %>
-                                            <div class="img_add">제품 사진등록</div>
-                                        <% } %>
-
-                                        <input type="file" name="b_img_name7" class="file_input" accept="image/*">
-                                    </div>
-                                    <div class="img_box img_7">
-                                        <% if (currentItem.bread.B_IMG_NAME7 !== null) {
-                                        %>
-                                            <div class="img_add">
-                                                <img class="bread_img" src="<%= currentItem.bread.B_IMG_NAME7%>">
-                                            </div>
-                                        <% } else { %>
-                                            <div class="img_add">제품 사진등록</div>
-                                        <% } %>
-                                        <input type="file" name="b_img_name8" class="file_input" accept="image/*">
-                                        </div>
-                                    <div class="img_box img_8">
-                                        <% if (currentItem.bread.B_IMG_NAME8 !== null) {
-                                        %>
-                                            <div class="img_add">
-                                                <img class="bread_img" src="<%= currentItem.bread.B_IMG_NAME8%>">
-                                            </div>
-                                        <% } else { %>
-                                            <div class="img_add">제품 사진등록</div>
-                                        <% } %>
-                                        <input type="file" name="b_img_name8" class="file_input" accept="image/*">
-                                    </div>
+                                    <% } %>
                                 </div>
-                            </td>
                         </tr>
                         <tr>
                             <td>디테일 정보</td>
@@ -291,7 +231,7 @@
                         <tr>
                             <td colspan="2">
                                 <div class="button_group">
-                                    <button type="submit">등록</button>
+                                    <button type="button" onclick="productModifyForm()">수정</button>
                                     <button type="reset">초기화</button>
                                 </div>
                             </td>

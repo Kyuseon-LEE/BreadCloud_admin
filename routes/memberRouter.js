@@ -11,6 +11,8 @@ router.post('/login_confirm', passportLogin);
 router.get('/logout', memberController.logout);
 router.get('/password_check', memberController.passwordCheckPage);
 router.post('/password_check_confirm', memberController.passwordCheckConfirm);
+router.get('/password_change', memberController.passwordChangePage);
+router.post('/password_change_confirm', memberController.passwordChangeConfirm);
 router.post('/modify_confirm', memberController.modifyConfirm)
 router.post('/update_part', memberController.updatePart);
 router.post('/update_position', memberController.updatePosition);
@@ -27,6 +29,10 @@ router.post('/grade_modify_confirm', memberController.gradeModifyConfirm);
 router.post('/grade_delete', memberController.gradeDeleteConfirm);
 router.get('/grade_status', memberController.gradeStatus);
 router.get('/get_grade_status', memberController.getGradeStatus);
+router.post('/user_delete_confirm', memberController.userDeleteConfirm);
+router.get('/user_statistics', memberController.userStatistics);
+router.get('/getSignUpTrend', memberController.getSignUpTrend);
+router.get('/getGenderAndAgeTrend', memberController.getGenderAndAgeTrend);
 
 // SUPER ADMIN 전용
 router.get('/admin_management', authorizationCheck, memberController.adminManagement);

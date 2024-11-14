@@ -10,43 +10,52 @@ $(document).ready(function() {
     socket.emit('joinRoom', chatRoomId);
     console.log("chatRoomId", chatRoomId);
 
-    // 메시지 전송 함수
-    function sendMessage(chatRoomId) {
-        $('#sendBtn').on('click', (e) => {
-            e.preventDefault();
-            const message = $('#message_input').val();
-            const imageFile = $('#imageInput')[0];
-            const formData = new FormData();
-            formData.append('message', message);
-            formData.append('chatRoomId', chatRoomId);
+// 메시지 전송 함수
+function sendMessage(chatRoomId) {
+    $('#sendBtn').on('click', (e) => {
+        e.preventDefault();
+        
+        const message = $('#message_input').val();
+        const input = $('#imageInput');
+        const img = input[0].files[0];  // 파일 객체 참조
+        
+        const formData = new FormData();
+        formData.append('message', message);
+        formData.append('chatRoomId', chatRoomId);
 
-            if (imageFile && imageFile.files.length > 0) {
-                formData.append('imageFile', imageFile.files[0]);
-            }
+        if (img) {  // 파일이 존재할 경우에만 추가
+            formData.append('img', img);
+            console.log('첨부된 이미지 파일:', img);
+        }
 
-            axios.post('/chat/saveMessage', formData, { 
-                headers: { 'Content-Type': 'multipart/form-data' }
-            })
-            .then(response => {
-                console.log("[메시지 인서트] axios 통신이 성공적으로 이루어졌습니다.");
-                $('#message_input').val('');  
-                $('#imageInput').val('');  
+        console.log("FormData 내용:", formData);
+        
+        axios.post('/chat/saveMessage', formData, { 
+            headers: { 'Content-Type': 'multipart/form-data' }
+        })
+        .then(response => {
+            console.log("[메시지 인서트] axios 통신이 성공적으로 이루어졌습니다.");
+            $('#message_input').val('');  
+            $('#imageInput')[0].value = '';  // 파일 입력 필드 초기화
 
-                let messageFromSocket = response.data;
-                console.log("messageFromSocket", messageFromSocket);
+            let messageToSocket = response.data;
+            let a_id = response.data.a_id;
+            let imageUrl = response.data.imageUrl;
+            console.log("서버로 전송할 메시지 데이터:", messageToSocket);
 
-                // 서버로 메시지 전송
-                socket.emit('message', {
-                    chatRoomId,
-                    message,
-                    imageFile: imageFile.files.length > 0 ? imageFile.files[0].name : null
-                });
-            })
-            .catch(error => {
-                console.log("[메시지 인서트] axios 통신에 실패하였습니다.", error);
+            // 서버로 메시지 전송
+            socket.emit('message', {
+                chatRoomId,
+                message,
+                imageUrl,  // 이미지 파일 객체 전송
+                a_id
             });
+        })
+        .catch(error => {
+            console.log("[메시지 인서트] axios 통신에 실패하였습니다.", error);
         });
-    }
+    });
+}
 
     if (chatRoomId) {
         sendMessage(chatRoomId);
@@ -58,11 +67,12 @@ $(document).ready(function() {
     // 서버에서 메시지 수신
     socket.on('chat message', (msg) => {
         renderMessage(msg);
+        
     });
 
     // 과거 메시지 렌더링 함수
     function renderPastMessage(pastMessages) {
-        const chatContainer = $('#chat');
+        console.log("과거메시지 ####", pastMessages);
         pastMessages.forEach(msg => renderMessage(msg));
     }
 
@@ -70,25 +80,25 @@ $(document).ready(function() {
     function renderMessage(msg) {
         const chatContainer = $('#chat');
         const messageWrapper = $('<div>').addClass('message-wrapper');
-        const isUserMessage = msg.A_ID !== null;  // A_ID가 null이 아니면 사용자 메시지로 간주
-5
+        const isUserMessage = msg.a_id != null || msg.A_ID != null;
+        
         // A_ID가 null이면 other-message, 아니면 user-message
         const messageDiv = $('<div>').addClass(isUserMessage ? 'user-message' : 'other-message');
         const messageContent = $('<div>').addClass('message').text(msg.message || msg.CHAT_MESSAGE);
 
-        if (msg.imageFile || msg.CHAT_IMG_URL) {
-            console.log("msg.imageFile---->", msg.imageFile);
-            const imageUrl = msg.imageFile ? `/messageImg/${msg.imageFile}` : `/messageImg/${msg.CHAT_IMG_URL}`;
-            const img = $('<img>').attr('src', `${imageUrl}`).addClass('message-img');
+        if (msg.imageUrl || msg.CHAT_IMG_URL) {
+            const imageUpload = msg.imageUrl || msg.CHAT_IMG_URL;
+            const img = $('<img>').attr('src', `${imageUpload}`).addClass('message-img');
+            
+            $("#preview_container").hide();
             img.on('click', function() {
-                $('#modalImage').attr('src', imageUrl);
+                $('#modalImage').attr('src', imageUpload);
                 $('#imageModal').show();
             });
-            messageContent.append(img);
+            messageContent.append(img).append('<br />');
         }
 
-        const messageTime = $('<div>').addClass('message-time').text(new Date(msg.CHAT_REG_DATE || Date.now()).toLocaleString());
-        messageDiv.append(messageContent).append(messageTime);
+        messageDiv.append(messageContent);
         messageWrapper.append(messageDiv);
         chatContainer.append(messageWrapper);
     }
@@ -100,9 +110,7 @@ $(document).ready(function() {
 
         axios.post('/chat/getPastMessage', { chatRoomId })
             .then(response => {
-                console.log("[getPastMessage] axios 통신을 성공적으로 했습니다.");
-                console.log("Past Messages:", response.data); 
-
+                console.log("##########", response.data.pastMessage);
                 renderPastMessage(response.data.pastMessage);
             })
             .catch(error => {

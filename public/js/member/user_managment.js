@@ -7,6 +7,7 @@ const cache = {};
 $(document).ready(function(){
     initEvents();
     getUserList(currentPage);
+    getGradeInfo()
 });
 
 
@@ -30,6 +31,28 @@ const initEvents = () => {
             getUserList(currentPage);
         }
     });
+
+    $(document).on('click', '.delete-btn',function () {
+        let m_id = $(this).data('m_id');
+        let m_no = $(this).data('m_no');
+        if(confirm(`${m_id} 유저를 정말 탈퇴시키시겠습니까?`)) {
+            axios.post(`/member/user_delete_confirm`, {m_no: m_no})
+                .then(res => {
+                    let message = res.data.message;
+                    if (message === 'SUCCESS') {
+                        alert('탈퇴처리가 완료되었습니다.');
+                        location.reload();
+                    } else {
+                        alert('요청중 오류가 발생했습니다.');
+                    }
+                })
+                .catch(err => {
+                    alert('요청중 오류가 발생했습니다.');
+                });
+        } else {
+            alert('요청이 취소되었습니다.');
+        }
+    })
 }
 
 function getUserList(page) {
@@ -69,7 +92,15 @@ const appendList = (list) => {
                 <td>${item.M_PHONE}</td>
                 <td>${new Date(item.M_REG_DATE).toLocaleString()}</td>
                 <td>${new Date(item.M_MOD_DATE).toLocaleString()}</td>
-                <td>${grade ? grade.MG_NAME : "등급 없음"}</td>
+                <td>
+                    <select name="mg_no">
+                        <option value="1" ${item.MG_NO === 1 ? 'selected' : ''}>일반</option>
+                        <option value="2" ${item.MG_NO === 2 ? 'selected' : ''}>브론즈</option>
+                        <option value="3" ${item.MG_NO === 3 ? 'selected' : ''}>실버</option>
+                        <option value="4" ${item.MG_NO === 4 ? 'selected' : ''}>플래티넘</option>
+                    </select>
+                </td>
+                <td class="delete-btn" data-m_no="${item.M_NO}" data-m_id="${item.M_ID}"><a href="#none">탈퇴</a> </td>
             </tr>
         `;
     });
@@ -79,14 +110,12 @@ const appendList = (list) => {
 
 const createPageNation = (count) => {
     const pagesPerBlock = 10;
-    totalPage = Math.ceil(count / 10);
-
+    const totalPage = Math.ceil(count / 10);
     const currentBlock = Math.ceil(currentPage / pagesPerBlock);
     const startPage = (currentBlock - 1) * pagesPerBlock + 1;
     const endPage = Math.min(startPage + pagesPerBlock - 1, totalPage);
 
     $('#pagination_wrap').empty();
-
 
     $('#pagination_wrap').append(`
         <button id="prev-page" ${currentPage === 1 ? 'disabled' : ''}>이전</button>

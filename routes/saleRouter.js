@@ -4,6 +4,7 @@ const totalSaleService = require('../lib/sale/totalSaleService');
 const MonthSaleService = require('../lib/sale/monthSaleService.js');
 const daySaleService = require('../lib/sale/daySaleService.js');
 const PDFDocument = require('pdfkit');
+const monthSaleService = require('../lib/sale/monthSaleService.js');
 
 router.get('/totalSale', (req, res) => {
     res.render('sale/totalSale');
@@ -76,6 +77,22 @@ router.post('/getTopDayMember', (req, res) => {
 router.post('/pdf', (req, res) => {
     totalSaleService.downloadTotalPdf(req, res);
   });
+router.post('/monthPdf', (req, res) => {
+    monthSaleService.downloadTotalPdf(req, res);
+})
+router.post('/dayPdf', (req, res) => {
+    daySaleService.downloadDayPdf(req, res);
+})
+//excel
+router.post('/excelDownload', (req, res) => {
+    totalSaleService.excelDownload(req, res);
+})
+router.post('/monthExcelDownload', (req, res) => {
+    monthSaleService.monthExcelDownload(req, res);
+})
+router.post('/dayExcelDownload', (req, res) => {
+    daySaleService.dayExcelDownload(req, res);
+})
   
 
 module.exports = router;

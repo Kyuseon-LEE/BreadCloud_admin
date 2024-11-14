@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%- include('../include/title.ejs') %>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/js/member/statistics.js"></script>
+    <link rel="stylesheet" href="/css/member/statistics.css"></link>
+</head>
+<body>
+<%- include('../include/header.ejs') %>
+<%- include('../include/nav.ejs') %>
+<article class="user-statistics">
+    <div class="tab-buttons">
+        <button class="tab-btn active" data-tab="signup-trend">가입자 수 추이</button>
+        <button class="tab-btn" data-tab="age-gender">연령 및 성별 통계</button>
+    </div>
+
+    <section class="stat-section tab-content" id="signup-trend">
+        <h2>가입자 수 추이</h2>
+        <div class="summary-info">
+            <p>총 가입자 수: <span id="total-users">0</span></p>
+            <p>최근 일주일 가입자: <span id="last-week-users">0</span></p>
+            <p>최근 한 달 가입자: <span id="last-month-users">0</span></p>
+        </div>
+        <div class="chart-container" id="signup-trend-chart">
+            <canvas id="userStatisticsChart" width="400" height="200"></canvas>
+        </div>
+    </section>
+
+    <section class="stat-section tab-content" id="age-gender" style="display: none;">
+        <h2>연령 및 성별 통계</h2>
+        <div class="summary-info">
+            <p>남성 사용자 수: <span id="male-users">0</span></p>
+            <p>여성 사용자 수: <span id="female-users">0</span></p>
+        </div>
+        <div class="chart-container" id="age-gender-distribution">
+            <canvas id="genderAgeChart" width="400" height="200"></canvas>
+        </div>
+    </section>
+</article>
+<%- include('../include/footer.ejs') %>
+</body>
+</html>
