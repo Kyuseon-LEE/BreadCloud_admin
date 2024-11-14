@@ -3,6 +3,9 @@ let totalPage;
 let totalCount;
 let filters = { category: null, sort: null };
 let cache = {};
+let currentStatus = 'all';
+let normalCount, soldOutCount, hiddenCount;
+
 
 $(document).ready(async function () {
 
@@ -17,20 +20,20 @@ const initEvents = () => {
 
     $(document).on('click', '.page-number', function () {
         currentPage = $(this).data('page');
-        getProdList(currentPage);
+        fetchProducts(currentPage);
     });
 
     $(document).on('click', '#prev-page', function () {
         if (currentPage > 1) {
             currentPage--;
-            getProdList(currentPage);
+            fetchProducts(currentPage);
         }
     });
 
     $(document).on('click', '#next-page', function () {
         if (currentPage < totalPage) {
             currentPage++;
-            getProdList(currentPage);
+            fetchProducts(currentPage);
         }
     });
 
@@ -52,7 +55,8 @@ const initEvents = () => {
         if (confirm(`${b_name} 제품을 정말 삭제하시겠습니까?`)) {
             axios.post(`/product/delete`, {b_no: b_no})
                 .then(res => {
-                    if (res === 'SUCCESS') {
+                    let message = res.data.message;
+                    if (message === 'SUCCESS') {
                         alert('성공적으로 삭제되었습니다.');
                         location.reload();
                     } else {
@@ -69,55 +73,39 @@ const initEvents = () => {
     $('.allProdDiv').addClass('active');
 
     $('.allProdDiv').on('click', async function () {
+        currentStatus = 'all';
         currentPage = 1;
         await getProdList(currentPage);
+        $('#pagination_wrap').show();
         $('.allProdDiv, .normalProdDiv, .soldOutProdDiv, .hiddenProdDiv').removeClass('active');
         $(this).addClass('active');
     });
 
-    $('.normalProdDiv').on('click', function () {
+    $('.normalProdDiv').on('click', async function () {
+        currentStatus = 'normal';
+        currentPage = 1;
         $('.allProdDiv, .normalProdDiv, .soldOutProdDiv, .hiddenProdDiv').removeClass('active');
         $(this).addClass('active');
-
-        axios.get('/product/getProdListByStatus?bs_no=1')
-            .then(res => {
-                let list = res.data.list;
-                totalCount = res.data.count;
-                appendList(list);
-            })
-            .catch(err => {
-                alert('요청중 오류가 발생했습니다.');
-            });
+        await getStatusProdList(currentPage);
+        $('#pagination_wrap').show();
     });
 
-    $('.soldOutProdDiv').on('click', function () {
+    $('.soldOutProdDiv').on('click', async function () {
+        currentStatus = 'soldOut';
+        currentPage = 1;
         $('.allProdDiv, .normalProdDiv, .soldOutProdDiv, .hiddenProdDiv').removeClass('active');
         $(this).addClass('active');
-
-        axios.get('/product/getProdListByStatus?bs_no=2')
-            .then(res => {
-                let list = res.data.list;
-                totalCount = res.data.count;
-                appendList(list);
-            })
-            .catch(err => {
-                alert('요청중 오류가 발생했습니다.');
-            });
+        await getStatusProdList(currentPage);
+        $('#pagination_wrap').show();
     });
 
-    $('.hiddenProdDiv').on('click', function () {
+    $('.hiddenProdDiv').on('click', async function () {
+        currentStatus = 'hidden';
+        currentPage = 1;
         $('.allProdDiv, .normalProdDiv, .soldOutProdDiv, .hiddenProdDiv').removeClass('active');
         $(this).addClass('active');
-
-        axios.get('/product/getProdListByStatus?bs_no=3')
-            .then(res => {
-                let list = res.data.list;
-                totalCount = res.data.count;
-                appendList(list);
-            })
-            .catch(err => {
-                alert('요청중 오류가 발생했습니다.');
-            });
+        await getStatusProdList(currentPage);
+        $('#pagination_wrap').show();
     });
 
     // 검색 핸들
@@ -160,7 +148,6 @@ const initEvents = () => {
     $('#search_item').on('click', 'li', function () {
         const b_no = $(this).data('b_no'); // 클릭한 아이템의 ID 가져오기
 
-        // 아이템의 상세 정보 가져오기
         axios.get(`/product/get_product?b_no=${encodeURIComponent(b_no)}`)
             .then(response => {
                 let list = response.data;
@@ -173,6 +160,7 @@ const initEvents = () => {
 
                 $('#search_item').empty();
                 $('#search_list').hide();
+                $('#pagination_wrap').hide();
             })
             .catch(error => {
                 console.log(error);
@@ -199,6 +187,7 @@ const initEvents = () => {
 
                 $('#search_item').empty();
                 $('#search_list').hide();
+                $('#pagination_wrap').hide();
             })
             .catch(err => {
                 alert('요청중 오류가 발생했습니다.');
@@ -213,11 +202,9 @@ const initEvents = () => {
     $('.category-options .sort-option').on('click', async function (event) {
         event.preventDefault();
 
-        // 선택된 카테고리 옵션에만 active 클래스 추가
         $('.category-options .sort-option').removeClass('active');
         $(this).addClass('active');
 
-        // 카테고리 필터 설정 및 데이터 갱신
         const categoryValue = $(this).data('filter').split(":")[1];
         filters.category = categoryValue;
         currentPage = 1;
@@ -270,6 +257,7 @@ const initEvents = () => {
         });
         filters.category = null;
         filters.sort = null;
+
         await getProdList(currentPage);
     });
 
@@ -403,6 +391,47 @@ const createPageNation = (count) => {
     `);
 };
 
+const getStatusProdList = async (page) => {
+    const itemsPerPage = $('#items-per-page').val() || 10;
+    const queryString = new URLSearchParams({
+        currentPage: page,
+        itemsPerPage: itemsPerPage
+    }).toString();
+
+    let url;
+    switch (currentStatus) {
+        case 'normal':
+            url = `/product/getProdListByStatus?bs_no=1&${queryString}`;
+            break;
+        case 'soldOut':
+            url = `/product/getProdListByStatus?bs_no=2&${queryString}`;
+            break;
+        case 'hidden':
+            url = `/product/getProdListByStatus?bs_no=3&${queryString}`;
+            break;
+    }
+
+    try {
+        const result = await axios.get(url);
+        if (currentStatus === 'normal') {
+            totalCount = normalCount;
+        } else if (currentStatus === 'soldOut') {
+            totalCount = soldOutCount;
+        } else if (currentStatus === 'soldOut') {
+            totalCount = hiddenCount;
+        }
+        totalPage = Math.ceil(totalCount / itemsPerPage);
+
+        let list = result.data.list;
+        cache[page] = list;
+
+        createPageNation(totalCount);
+        appendList(list);
+    } catch (error) {
+        console.error("데이터를 가져오는 중 오류 발생:", error);
+    }
+}
+
 const appendList = (list) => {
     let template = ``
 
@@ -440,9 +469,9 @@ const getProdStatus = () => {
     axios.get('/product/getProdStatus')
         .then(res => {
             console.log('res ==>', res);
-            let normalCount = res.data.normalCount;
-            let soldOutCount = res.data.soldOutCount;
-            let hiddenCount = res.data.hiddenCount;
+            normalCount = res.data.normalCount;
+            soldOutCount = res.data.soldOutCount;
+            hiddenCount = res.data.hiddenCount;
             console.log(normalCount, soldOutCount, hiddenCount);
             renderProdStatusCount(normalCount, soldOutCount, hiddenCount);
 
@@ -460,3 +489,11 @@ const renderProdStatusCount = (normal, soldOut, hidden) => {
     $('.hiddenCount').text(`(${hidden ?? 0})`);
     $('.allCount').text(`(${totalCount ?? 0})`);
 }
+
+const fetchProducts = (page) => {
+    if (currentStatus === 'all') {
+        getProdList(page);
+    } else {
+        getStatusProdList(page);
+    }
+};

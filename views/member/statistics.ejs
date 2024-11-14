@@ -13,8 +13,12 @@
 <%- include('../include/header.ejs') %>
 <%- include('../include/nav.ejs') %>
 <article class="user-statistics">
+    <div class="tab-buttons">
+        <button class="tab-btn active" data-tab="signup-trend">가입자 수 추이</button>
+        <button class="tab-btn" data-tab="age-gender">연령 및 성별 통계</button>
+    </div>
 
-    <section class="stat-section">
+    <section class="stat-section tab-content" id="signup-trend">
         <h2>가입자 수 추이</h2>
         <div class="summary-info">
             <p>총 가입자 수: <span id="total-users">0</span></p>
@@ -26,7 +30,7 @@
         </div>
     </section>
 
-    <section class="stat-section">
+    <section class="stat-section tab-content" id="age-gender" style="display: none;">
         <h2>연령 및 성별 통계</h2>
         <div class="summary-info">
             <p>남성 사용자 수: <span id="male-users">0</span></p>
@@ -36,8 +40,6 @@
             <canvas id="genderAgeChart" width="400" height="200"></canvas>
         </div>
     </section>
-
-
 </article>
 <%- include('../include/footer.ejs') %>
 </body>

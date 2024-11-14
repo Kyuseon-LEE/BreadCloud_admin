@@ -11,6 +11,8 @@ router.post('/login_confirm', passportLogin);
 router.get('/logout', memberController.logout);
 router.get('/password_check', memberController.passwordCheckPage);
 router.post('/password_check_confirm', memberController.passwordCheckConfirm);
+router.get('/password_change', memberController.passwordChangePage);
+router.post('/password_change_confirm', memberController.passwordChangeConfirm);
 router.post('/modify_confirm', memberController.modifyConfirm)
 router.post('/update_part', memberController.updatePart);
 router.post('/update_position', memberController.updatePosition);

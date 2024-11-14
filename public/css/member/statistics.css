@@ -72,3 +72,48 @@ canvas {
     font-weight: bold;
     color: #333;
 }
+
+.tab-buttons {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    padding: 10px 20px;
+    margin: 0 5px;
+    background-color: #f1f1f1;
+    border: 1px solid #ddd;
+    border-radius: 4px 4px 0 0;
+    cursor: pointer;
+    font-weight: bold;
+    color: #555;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.tab-btn.active {
+    background-color: #4285f4;
+    color: white;
+    border-bottom: none;
+}
+
+.tab-btn:hover {
+    background-color: #e0e0e0;
+}
+
+.tab-content {
+    border: 1px solid #ddd;
+    border-radius: 0 0 4px 4px;
+    padding: 20px;
+    background-color: #fff;
+}
+
+.user-statistics {
+    font-family: Arial, sans-serif;
+}
+
+.summary-info p {
+    margin: 10px 0;
+    font-size: 1em;
+    color: #333;
+}
