@@ -14,7 +14,7 @@
 <article>
     <div class="article">
         <div class="word">
-            유저 등급관리 시스템
+            멤버쉽 관리 시스템
         </div>
         <div class="content">
             <table>
@@ -26,6 +26,8 @@
                         <th>등급 최대금액</th>
                         <th>등급 등록일</th>
                         <th>등급 수정일</th>
+                        <th>등급 수정</th>
+                        <th>등급 삭제</th>
                     </tr>
                 </thead>
 
@@ -36,11 +38,13 @@
                                 %>
                                 <tr data-mg_no="<%= grades[i].MG_NO %>" data-mg_name="<%= grades[i].MG_NAME %>">
                                     <td><%= grades[i].MG_NO %></td>
-                                    <td><%= grades[i].MG_NAME %></td>
+                                    <td style="font-weight: bolder"><%= grades[i].MG_NAME %></td>
                                     <td><%= grades[i].MG_MIN_PAYMENT %></td>
                                     <td><%= grades[i].MG_MAX_PAYMENT %></td>
                                     <td><%= new Date(grades[i].MG_REG_DATE).toLocaleString() %></td>
                                     <td><%= new Date(grades[i].MG_MOD_DATE).toLocaleString() %></td>
+                                    <td><button class="modify-btn" data-mg_no="<%= grades[i].MG_NO %>" data-mg_name="<%= grades[i].MG_NAME %>">수정</button></td>
+                                    <td><button class="delete-btn" data-mg_no="<%= grades[i].MG_NO %>" data-mg_name="<%= grades[i].MG_NAME %>">삭제</button></td>
                                 </tr>
                                 <%
                             }

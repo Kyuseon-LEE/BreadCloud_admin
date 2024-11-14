@@ -25,15 +25,19 @@
                         <th>직책 이름</th>
                         <th>직책 등록일</th>
                         <th>직책 수정일</th>
+                        <th>수정</th>
+                        <th>삭제</th>
                     </tr>
                 </thead>
                 <tbody>
                 <% for (let i = 0; i < position.length; i ++) { %>
                     <tr data-position_no="<%= position[i].POSITION_NO %>" data-position_name="<%= position[i].POSITION_NAME %>">
                         <td ><%= position[i].POSITION_NO %></td>
-                        <td><%= position[i].POSITION_NAME %></td>
+                        <td style="font-weight: bolder"><%= position[i].POSITION_NAME %></td>
                         <td><%= new Date(position[i].POSITION_REG_DATE).toLocaleString() %></td>
                         <td><%= new Date(position[i].POSITION_MOD_DATE).toLocaleString()  %></td>
+                        <td><button class="modify-btn" data-position_no="<%= position[i].POSITION_NO %>" data-position_name="<%= position[i].POSITION_NAME %>">수정</button></td>
+                        <td><button class="delete-btn" data-position_no="<%= position[i].POSITION_NO %>" data-position_name="<%= position[i].POSITION_NAME %>">삭제</button></td>
                     </tr>
                 <%}%>
                 </tbody>
