@@ -8,19 +8,19 @@ $(document).ready(function() {
 
     // 룸에 참여/알럿기능 시작
     socket.emit('joinroom', 'chatchatRoom');
-    socket.on('count', (data) => {
-        console.log("확인##########");
+    socket.on('count',  (data) => {
         const newRoomId = data.chatRoomId;
         addNewChatRoomToUI(newRoomId);
         incrementUnreadCount(data);
     });
+    socket.on('newChatRoom', (data) => {
+        const newRoomId = data.chatRoomId;
+        console.log("새로운방 수신!!", newRoomId);
+        addNewChatRoomToUI(newRoomId);
+        incrementUnreadCount(data);
+    })
     
-    socket.emit('joinroom', 'chatchatRoom');
-    socket.on('userJoined', (data) => {
-        console.log(`${data.userId}가 방 ${data.roomId}에 참여했습니다.`);
-        // 예를 들어, UI에 참여한 유저를 표시하는 코드 추가
-    });
-    
+    socket.emit('joinroom', 'chatchatRoom');    
     getChatRooms();
 
     // 채팅방 클릭 이벤트 설정
@@ -224,6 +224,7 @@ function getUnreadCount(chatRoomId) {
 
 function addNewChatRoomToUI(roomId) {
     const roomContainer = document.querySelector('.rooms');
+    console.log("roomId", roomId);
 
     // 이미 채팅방이 존재하는지 확인
     let existingRoom = roomContainer.querySelector(`[data-room-id="${roomId}"]`);
@@ -239,17 +240,35 @@ function addNewChatRoomToUI(roomId) {
     newRoomElement.setAttribute('data-room-id', roomId);
     newRoomElement.style.backgroundColor = 'skyblue';
 
+    // 체크박스 생성
+    const roomCheckbox = document.createElement('input');
+    roomCheckbox.setAttribute('type', 'checkbox');
+    roomCheckbox.classList.add('room-checkbox');
+    roomCheckbox.setAttribute('data-room-id', roomId);
+
+    // 채팅방 이름
     const roomName = document.createElement('div');
     roomName.classList.add('room-name');
     roomName.textContent = `${roomId}님의 문의입니다.`;  // 채팅방 이름 (예시로 roomId 사용)
     
+    // 채팅방 상태
     const roomStatus = document.createElement('div');
     roomStatus.classList.add('room-status');
     roomStatus.textContent = '읽지 않음';
     
+    // 읽지 않은 메시지 수
     const unreadCount = document.createElement('span');
     unreadCount.classList.add('unread-count');
     unreadCount.textContent = '0';  
 
+    // 새 채팅방을 UI에 추가
+    newRoomElement.appendChild(roomCheckbox);
+    newRoomElement.appendChild(roomName);
+    newRoomElement.appendChild(roomStatus);
+    newRoomElement.appendChild(unreadCount);
+
+    // roomContainer에 추가
+    roomContainer.appendChild(newRoomElement);
 }
+
 

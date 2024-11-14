@@ -22,6 +22,9 @@ router.post('/updateUnreadCount', (req, res) => {
 router.post('/deleteRooms', (req, res) => {
     chatService.deleteRooms(req, res);
 })
+router.post('/checkCulomn', (req, res) => {
+    chatService.checkCulomn(req, res);
+})
 
 
 module.exports = router;
