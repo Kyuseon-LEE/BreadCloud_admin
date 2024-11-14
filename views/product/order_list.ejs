@@ -91,7 +91,7 @@
                 </thead>
                 <tbody id="order-list">
                     <% orderData.forEach((order, index) => { %>
-                        <tr data-status="<%= order.ORDER_STATUS %>" data-order-item-no="<%= order.ORDER_ITEM_NO %>">
+                        <tr data-status="<%= order.ORDER_STATUS %>" data-order-item-no="<%= order.ORDER_ITEM_NO %>" data-order-date="<%= order.ORDER_DATE.toISOString() %>">
                             <td>
                                 <input type="checkbox" class="order-checkbox" <% if (order.ORDER_STATUS == 0 || order.ORDER_STATUS == 3) { %> disabled <% } %> />
                             </td>
