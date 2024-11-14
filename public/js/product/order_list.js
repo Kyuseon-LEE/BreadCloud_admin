@@ -1,81 +1,158 @@
-const rowsPerPage = 10; // 페이지당 표시할 행 수
-let currentPage = 1;
-
-function displayRows(filteredRows) {
-    const min = (currentPage - 1) * rowsPerPage;
-    const max = currentPage * rowsPerPage;
-    filteredRows.forEach((row, index) => {
-        row.style.display = (index >= min && index < max) ? "" : "none";
-    });
-}
-
-function setupPagination(filteredRows) {
-    const pageCount = Math.ceil(filteredRows.length / rowsPerPage);
-    const paginationWrap = document.getElementById("pagination_wrap");
-    paginationWrap.innerHTML = "";
-
-    // 이전 버튼
-    const prevButton = document.createElement("button");
-    prevButton.innerText = "이전";
-    prevButton.classList.add("page-button");
-    prevButton.disabled = currentPage <= 10;
-    prevButton.addEventListener("click", () => {
-        currentPage = Math.max(1, currentPage - 10);
-        displayRows(filteredRows);
-        setupPagination(filteredRows);
-        clearCheckboxes(); // 체크박스 선택 초기화
-        window.scrollTo(0, 0);
-    });
-    paginationWrap.appendChild(prevButton);
-
-    // 페이지 번호 버튼 (10개씩만 표시)
-    const startPage = Math.floor((currentPage - 1) / 10) * 10 + 1;
-    const endPage = Math.min(startPage + 9, pageCount);
-    for (let i = startPage; i <= endPage; i++) {
-        const button = document.createElement("button");
-        button.innerText = i;
-        button.classList.add("page-button");
-        if (i === currentPage) button.classList.add("active");
-        button.addEventListener("click", () => {
-            currentPage = i;
-            displayRows(filteredRows);
-            setupPagination(filteredRows);
-            clearCheckboxes(); // 체크박스 선택 초기화
-            window.scrollTo(0, 0);
-        });
-        paginationWrap.appendChild(button);
-    }
-
-    // 다음 버튼
-    const nextButton = document.createElement("button");
-    nextButton.innerText = "다음";
-    nextButton.classList.add("page-button");
-    nextButton.disabled = currentPage + 10 > pageCount;
-    nextButton.addEventListener("click", () => {
-        currentPage = startPage + 10;
-        displayRows(filteredRows);
-        setupPagination(filteredRows);
-        clearCheckboxes(); // 체크박스 선택 초기화
-        window.scrollTo(0, 0);
-    });
-    paginationWrap.appendChild(nextButton);
-}
-
-// 체크박스 선택 초기화 함수
-function clearCheckboxes() {
-    $('#select-all').prop("checked", false); // "전체 선택" 체크박스 해제
-    $(".order-checkbox").prop("checked", false); // 모든 체크박스 해제
-}
-
 $(document).ready(function () {
+    const rowsPerPage = 10; // 페이지당 표시할 행 수
+    let currentPage = 1;
     let allRows = [];
+    let filterByToday = false; // 오늘 필터 적용 여부 확인용 변수
+    let filterByWeek = true; // 기본으로 1주일 필터 적용
+    let filterByMonth = false; // 1달 전 필터 적용 여부 확인용 변수
+    let selectedStatus = "전체"; // 초기 상태는 전체 선택
+
+    // 모든 주문 데이터를 초기화
     $("#order-list tr").each(function () {
         allRows.push(this);
     });
     setupPagination(allRows);
     displayRows(allRows);
 
-    // "전체 선택" 체크박스 클릭 시
+    // 날짜 필터 버튼: 오늘
+    $('#filter-today').on('click', function () {
+        filterByToday = true;
+        filterByWeek = false;
+        filterByMonth = false;
+        applyFilters(); // 필터링 적용
+    });
+
+    // 날짜 필터 버튼: 1주일 전
+    $('#filter-week').on('click', function () {
+        filterByToday = false;
+        filterByWeek = true;
+        filterByMonth = false;
+        applyFilters(); // 필터링 적용
+    });
+
+    // 날짜 필터 버튼: 1달 전
+    $('#filter-month').on('click', function () {
+        filterByToday = false;
+        filterByWeek = false;
+        filterByMonth = true;
+        applyFilters(); // 필터링 적용
+    });
+
+    // 날짜 필터 버튼: 전체
+    $('#filter-all').on('click', function () {
+        filterByToday = false;
+        filterByWeek = false;
+        filterByMonth = false;
+        applyFilters(); // 전체 필터링 적용
+    });
+
+    // 상태 필터 라디오 버튼 클릭 시
+    $("input[name='status']").on("change", function () {
+        selectedStatus = $("input[name='status']:checked").val();
+        applyFilters(); // 필터링 적용
+    });
+
+    // 날짜와 상태에 따른 필터링 적용 함수
+    function applyFilters() {
+        const filteredRows = [];
+        const today = new Date();
+        today.setHours(0, 0, 0, 0); // 오늘 날짜를 자정으로 설정
+        const oneWeekAgo = new Date(today);
+        oneWeekAgo.setDate(today.getDate() - 7); // 1주일 전 날짜 설정
+        const oneMonthAgo = new Date(today);
+        oneMonthAgo.setMonth(today.getMonth() - 1); // 1달 전 날짜 설정
+
+        $("#order-list tr").each(function () {
+            const orderDateText = $(this).find(".order-date").text().split('(')[0].trim(); // 주문 날짜 텍스트 추출
+            const orderDate = new Date(orderDateText);
+            orderDate.setHours(0, 0, 0, 0); // 주문 날짜도 자정으로 설정하여 비교
+            const orderStatus = $(this).data("status");
+
+            // 조건 검사: 날짜 필터와 상태 필터 모두 만족할 경우만 추가
+            const isDateMatch = (!filterByToday && !filterByWeek && !filterByMonth) ||
+                                (filterByToday && orderDate.getTime() === today.getTime()) ||
+                                (filterByWeek && orderDate >= oneWeekAgo && orderDate <= today) ||
+                                (filterByMonth && orderDate >= oneMonthAgo && orderDate <= today);
+            const isStatusMatch = selectedStatus === "전체" || orderStatus === parseInt(selectedStatus);
+
+            if (isDateMatch && isStatusMatch) {
+                $(this).show();
+                filteredRows.push(this);
+            } else {
+                $(this).hide();
+            }
+        });
+
+        currentPage = 1; // 필터링 시 첫 페이지로 초기화
+        setupPagination(filteredRows);
+        displayRows(filteredRows);
+    }
+
+    // 기존 displayRows 함수: 페이지에 따른 행 표시
+    function displayRows(filteredRows) {
+        const min = (currentPage - 1) * rowsPerPage;
+        const max = currentPage * rowsPerPage;
+        filteredRows.forEach((row, index) => {
+            row.style.display = (index >= min && index < max) ? "" : "none";
+        });
+    }
+
+    // 기존 setupPagination 함수: 페이지네이션 설정
+    function setupPagination(filteredRows) {
+        const pageCount = Math.ceil(filteredRows.length / rowsPerPage);
+        const paginationWrap = document.getElementById("pagination_wrap");
+        paginationWrap.innerHTML = "";
+
+        const prevButton = document.createElement("button");
+        prevButton.innerText = "이전";
+        prevButton.classList.add("page-button");
+        prevButton.disabled = currentPage <= 10;
+        prevButton.addEventListener("click", () => {
+            currentPage = Math.max(1, currentPage - 10);
+            displayRows(filteredRows);
+            setupPagination(filteredRows);
+            clearCheckboxes();
+            window.scrollTo(0, 0);
+        });
+        paginationWrap.appendChild(prevButton);
+
+        const startPage = Math.floor((currentPage - 1) / 10) * 10 + 1;
+        const endPage = Math.min(startPage + 9, pageCount);
+        for (let i = startPage; i <= endPage; i++) {
+            const button = document.createElement("button");
+            button.innerText = i;
+            button.classList.add("page-button");
+            if (i === currentPage) button.classList.add("active");
+            button.addEventListener("click", () => {
+                currentPage = i;
+                displayRows(filteredRows);
+                setupPagination(filteredRows);
+                clearCheckboxes();
+                window.scrollTo(0, 0);
+            });
+            paginationWrap.appendChild(button);
+        }
+
+        const nextButton = document.createElement("button");
+        nextButton.innerText = "다음";
+        nextButton.classList.add("page-button");
+        nextButton.disabled = currentPage + 10 > pageCount;
+        nextButton.addEventListener("click", () => {
+            currentPage = startPage + 10;
+            displayRows(filteredRows);
+            setupPagination(filteredRows);
+            clearCheckboxes();
+            window.scrollTo(0, 0);
+        });
+        paginationWrap.appendChild(nextButton);
+    }
+
+    function clearCheckboxes() {
+        $('#select-all').prop("checked", false);
+        $(".order-checkbox").prop("checked", false);
+    }
+
+    // 기존 "전체 선택" 체크박스 클릭 시 이벤트 유지
     $("thead input[type='checkbox']").on("click", function () {
         const isChecked = $(this).prop("checked");
         const currentPageRows = getCurrentPageRows();
@@ -86,6 +163,7 @@ $(document).ready(function () {
             }
         });
     });
+
 
     // 라디오 버튼 클릭 시, 상태에 맞는 주문만 표시
     $("input[name='status']").on("change", function () {
