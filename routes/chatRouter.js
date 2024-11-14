@@ -19,7 +19,9 @@ router.post('/getUnreadCount',(req, res) => {
 router.post('/updateUnreadCount', (req, res) => {
     chatService.updateUnreadCount(req, res);
 })
-
+router.post('/deleteRooms', (req, res) => {
+    chatService.deleteRooms(req, res);
+})
 
 
 module.exports = router;

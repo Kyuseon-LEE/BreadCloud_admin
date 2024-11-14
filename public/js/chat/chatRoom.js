@@ -7,7 +7,8 @@ $(document).ready(function() {
         transports: ['websocket'],
     });
 
-    socket.emit('joinRoom', chatRoomId);
+    let adminId = 'adminId'
+    socket.emit('joinRoom', {chatRoomId, adminId});
     console.log("chatRoomId", chatRoomId);
 
 // 메시지 전송 함수

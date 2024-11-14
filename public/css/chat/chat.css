@@ -63,6 +63,7 @@ body, html {
 }
 
 .rooms .chat-room {
+    display: flex;
     width: 100%;
     padding: 15px;
     margin-bottom: 10px;
@@ -90,8 +91,22 @@ body, html {
 }
 
 .unread-count {
-    font-size: 12px;
-    color: red;
+    font-size: 14px;
+    font-weight: bold;
+    color: orange;
     margin-left: 5px;
     font-weight: bold;
+}
+
+#rooms_container {
+    width: 100%;
+}
+.room-checkbox {
+    margin-right: 10px; /* 체크박스와 채팅방 이름 사이 간격 */
+    padding: 10px;
+    width: 20px;
+    height: 20px;
+    border:3px solid #d0ac88;
+    background-color: #d0ac88;
+    accent-color: orange;
 }
