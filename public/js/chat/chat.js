@@ -18,6 +18,8 @@ $(document).ready(function() {
         console.log("새로운방 수신!!", newRoomId);
         addNewChatRoomToUI(newRoomId);
         incrementUnreadCount(data);
+        saveRoomColor(newRoomId, 'skyblue');
+        getRoomColor(newRoomId);
     })
     
     socket.emit('joinroom', 'chatchatRoom');    
@@ -25,10 +27,12 @@ $(document).ready(function() {
 
     // 채팅방 클릭 이벤트 설정
     $(document).on('click', '.chat-room', function() {
+        console.log("확인")
         let chatRoomId = $(this).data('room-id');
         $(this).css('background-color', '#f8f8f8');
         openChatWindow(chatRoomId);
         updateUnreadCount(chatRoomId, 0);  // 클릭 시 해당 채팅방의 메시지를 읽음 처리
+        updateRoomColorAgain(chatRoomId, '#f8f8f8');
     });
 
     // 실시간으로 unread-count를 증가시키는 함수
@@ -105,7 +109,7 @@ $(document).ready(function() {
             selectedRoomIds.push(roomId);
         });
 
-        axios.post('/chat/deleteRooms', {CH_ROOM_ID : selectedRoomIds})
+        axios.post('/chat/deleteRooms', selectedRoomIds)
         .then(response => {
             console.log("response succsess");
             window.location.reload();
@@ -116,13 +120,11 @@ $(document).ready(function() {
     
     });
       
-    
 });
 
 
 // 채팅방 가져오기
 function getChatRooms() {
-
     axios.post('/chat/getChatRooms')
     .then(response => {
         let chatRooms = response.data.list;
@@ -133,6 +135,12 @@ function getChatRooms() {
         chatRooms.forEach(room => {
             getUnreadCount(room.CH_ROOM_ID);
         });
+
+        // 각 채팅방의 색상을 설정
+        chatRooms.forEach(room => {
+            getRoomColor(room.CH_ROOM_ID); // 각 채팅방의 ID로 색상을 가져와 적용
+        });
+
     })
     .catch(err => {
         console.log("[getChatRooms] axios 통신에 오류가 발생했습니다.");
@@ -141,6 +149,7 @@ function getChatRooms() {
 
 // 채팅방 리스트 렌더링 함수
 function renderRooms(chatRooms) {
+    console.log("renderRooms()");
     let roomContainer = $('.rooms');
     roomContainer.empty(); // 기존 채팅방 리스트를 초기화
 
@@ -159,20 +168,29 @@ function renderRooms(chatRooms) {
         // 채팅방 이름
         let roomName = $('<div>').addClass('room-name').text(room.CH_ROOM_ID + '님의 문의입니다.');
 
+        // 채팅방 상태 (읽음/읽지않음)
         let roomStatus = $('<div>')
             .addClass('room-status')
-            .text(room.isRead ? '읽음' : '읽지않음'); // 서버에서 상태값을 제대로 전달하도록 확인
+            .text(room.isRead ? '읽음' : '읽지않음'); 
 
         // 읽지 않은 메시지 수 표시
         let unreadCount = $('<span>')
             .addClass('unread-count')
-            .text(room.unreadCount || 0); // 초기값 0, 이후 서버에서 받은 값으로 업데이트됨
+            .text(room.unreadCount || 0); 
 
         // 채팅방에 요소들 추가 (체크박스를 왼쪽에 추가)
         roomDiv.append(roomCheckbox, roomName, roomStatus, unreadCount);
         roomContainer.append(roomDiv);  // 채팅방 목록에 채팅방 추가
+
+        // 읽지않음 상태일 경우 saveRoomColor()와 getRoomColor() 호출
+        // if (!room.isRead) {
+        //     let color = 'skyblue'
+        //     saveRoomColor(room.CH_ROOM_ID, color);  // 채팅방 색상 저장
+        //     getRoomColor(room.CH_ROOM_ID);   // 채팅방 색상 가져오기
+        // } 
     });
 }
+
 
 
 
@@ -211,8 +229,10 @@ function getUnreadCount(chatRoomId) {
 
         if (unreadCount === 0) {
             chatRoom.find('.room-status').text('읽음');
+            updateRoomColorAgain(chatRoomId, '#f8f8f8'); // 읽음일 경우 색상 설정
         } else {
             chatRoom.find('.room-status').text('읽지않음');
+            saveRoomColor(chatRoomId, 'skyblue'); // 읽지 않음일 경우 색상 설정
         }
     })
     .catch(err => {
@@ -230,7 +250,7 @@ function addNewChatRoomToUI(roomId) {
     let existingRoom = roomContainer.querySelector(`[data-room-id="${roomId}"]`);
 
     if (existingRoom) {
-        existingRoom.style.backgroundColor = 'skyblue';
+        existingRoom.style.backgroundColor = 'skyblue';  // 기존 채팅방이 있으면 기본 색으로 변경
         return; 
     }
 
@@ -238,7 +258,7 @@ function addNewChatRoomToUI(roomId) {
     const newRoomElement = document.createElement('div');
     newRoomElement.classList.add('chat-room');
     newRoomElement.setAttribute('data-room-id', roomId);
-    newRoomElement.style.backgroundColor = 'skyblue';
+    newRoomElement.style.backgroundColor = 'skyblue';  // 기본 색상
 
     // 체크박스 생성
     const roomCheckbox = document.createElement('input');
@@ -269,6 +289,35 @@ function addNewChatRoomToUI(roomId) {
 
     // roomContainer에 추가
     roomContainer.appendChild(newRoomElement);
+
+    // 채팅방 색상 저장
+    let newColor = 'skyblue';
+    saveRoomColor(roomId, newColor);
+    getRoomColor(roomId);
 }
 
+function saveRoomColor(roomId, newColor) {
+    axios.post('/chat/saveRoomColor', { roomId, color: newColor })
+        .then(res => console.log("성공"))
+        .catch(err => console.log("실패", err));
+}
 
+function getRoomColor(roomId) {
+    console.log("getRoomColor()");
+    axios.post(`/chat/getRoomColor`, { roomId })
+        .then(res => {
+            const color = res.data[0].CH_ROOM_COLOR;
+            let room = $(`[data-room-id='${roomId}']`);
+            if (room.length > 0) {  
+                room.css('background-color', color);
+            } else {
+                console.log("room 요소가 존재하지 않습니다.");
+            }
+        })
+        .catch(err => console.log("실패", err));
+}
+
+function updateRoomColorAgain (chatRoomId) {
+    let color = '#f8f8f8';
+    axios.post('/chat/updateRoomColorAgain', {chatRoomId,color})
+}

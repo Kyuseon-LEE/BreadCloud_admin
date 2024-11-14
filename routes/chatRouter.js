@@ -25,6 +25,14 @@ router.post('/deleteRooms', (req, res) => {
 router.post('/checkCulomn', (req, res) => {
     chatService.checkCulomn(req, res);
 })
-
+router.post('/saveRoomColor', (req, res) => {
+    chatService.saveRoomColor(req, res);
+})
+router.post('/getRoomColor', (req, res) => {
+    chatService.getRoomColor(req, res);
+})
+router.post('/updateRoomColorAgain', (req, res) => {
+    chatService.updateRoomColorAgain(req, res);
+})
 
 module.exports = router;
