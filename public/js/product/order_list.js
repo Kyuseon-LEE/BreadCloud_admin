@@ -335,27 +335,41 @@ $(document).ready(function () {
         console.log("현재 페이지 선택된 상품들:", selectedItems);
     });
 
-    $('#download-excel').on('click', function () {
+ $('#download-excel').on('click', function () {
         const selectedItems = [];
-    
+
         // 필터링된 행에서 필요한 데이터 추출
         $(filteredRows).each(function () {
             const row = $(this);
             const orderItemNo = row.data('order-item-no');
-            selectedItems.push(orderItemNo); // 주문 번호만 추출
+            const productInfo = row.find("td").eq(2).text().trim(); // 상품 정보
+            const quantity = row.find("td").eq(3).text().trim(); // 수량
+
+            selectedItems.push({
+                orderItemNo: orderItemNo,
+                productInfo: productInfo,
+                quantity: quantity,
+            });
         });
+
+        $(".order-checkbox:checked").each(function () {
+            const row = $(this).closest("tr"); // 체크된 항목의 부모 행(tr) 가져오기
+            const orderItemNo = row.data('order-item-no'); // 주문 번호
+            const productInfo = row.find("td").eq(2).text().trim(); // 상품 정보
+            const quantity = row.find("td").eq(3).text().trim(); // 수량
     
-        if (selectedItems.length === 0) {
-            alert("다운로드할 데이터를 선택해주세요.");
-            return;
-        }
-    
-        // Base64 인코딩
-        const encodedOrderItemNos = btoa(selectedItems.join(','));
-    
-        // 서버로 데이터 전송
-        const queryString = `orderItemNos=${encodedOrderItemNos}`;
+            selectedItems.push({
+                orderItemNo: orderItemNo,
+                productInfo: productInfo,
+                quantity: quantity,
+            });
+        });
+
+        console.log('엑셀 다운로드용 데이터:', selectedItems);
+
+        // 선택된 주문 데이터를 서버로 전송하여 엑셀 다운로드
+        const orderItemNos = selectedItems.map(item => item.orderItemNo).join(',');
+        const queryString = `orderItemNos=${orderItemNos}`;
         window.location.href = `/product/downloadExcel?${queryString}`;
     });
-    
 });
