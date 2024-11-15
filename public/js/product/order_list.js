@@ -1,13 +1,15 @@
+let filteredRows = []; // 필터링된 행을 전역 변수로 선언
+
 $(document).ready(function () {
-    const rowsPerPage = 10; // 페이지당 표시할 행 수
+    const rowsPerPage = 10; // 페이지당 행 수
     let currentPage = 1;
     let allRows = [];
-    let filterByToday = false; // 오늘 필터 적용 여부 확인용 변수
-    let filterByWeek = true; // 기본으로 1주일 필터 적용
-    let filterByMonth = false; // 1달 전 필터 적용 여부 확인용 변수
-    let selectedStatus = "전체"; // 초기 상태는 전체 선택
+    let filterByToday = false; // 오늘 필터
+    let filterByWeek = true; // 기본 1주일 필터
+    let filterByMonth = false; // 1달 전 필터
+    let selectedStatus = "전체"; // 초기 상태는 전체
 
-    // 모든 주문 데이터를 초기화
+    // 모든 주문 데이터 초기화
     $("#order-list tr").each(function () {
         allRows.push(this);
     });
@@ -52,27 +54,27 @@ $(document).ready(function () {
         applyFilters(); // 필터링 적용
     });
 
-    // 날짜와 상태에 따른 필터링 적용 함수
+    // 필터링 함수
     function applyFilters() {
-        const filteredRows = [];
+        filteredRows = []; // 필터링된 행 초기화
         const today = new Date();
-        today.setHours(0, 0, 0, 0); // 오늘 날짜를 자정으로 설정
+        today.setHours(0, 0, 0, 0); // 자정으로 설정
         const oneWeekAgo = new Date(today);
-        oneWeekAgo.setDate(today.getDate() - 7); // 1주일 전 날짜 설정
+        oneWeekAgo.setDate(today.getDate() - 7);
         const oneMonthAgo = new Date(today);
-        oneMonthAgo.setMonth(today.getMonth() - 1); // 1달 전 날짜 설정
+        oneMonthAgo.setMonth(today.getMonth() - 1);
 
         $("#order-list tr").each(function () {
-            const orderDateText = $(this).find(".order-date").text().split('(')[0].trim(); // 주문 날짜 텍스트 추출
+            const orderDateText = $(this).find(".order-date").text().split('(')[0].trim();
             const orderDate = new Date(orderDateText);
-            orderDate.setHours(0, 0, 0, 0); // 주문 날짜도 자정으로 설정하여 비교
+            orderDate.setHours(0, 0, 0, 0);
             const orderStatus = $(this).data("status");
 
-            // 조건 검사: 날짜 필터와 상태 필터 모두 만족할 경우만 추가
             const isDateMatch = (!filterByToday && !filterByWeek && !filterByMonth) ||
                                 (filterByToday && orderDate.getTime() === today.getTime()) ||
                                 (filterByWeek && orderDate >= oneWeekAgo && orderDate <= today) ||
                                 (filterByMonth && orderDate >= oneMonthAgo && orderDate <= today);
+
             const isStatusMatch = selectedStatus === "전체" || orderStatus === parseInt(selectedStatus);
 
             if (isDateMatch && isStatusMatch) {
@@ -83,7 +85,7 @@ $(document).ready(function () {
             }
         });
 
-        currentPage = 1; // 필터링 시 첫 페이지로 초기화
+        currentPage = 1; // 첫 페이지로 초기화
         setupPagination(filteredRows);
         displayRows(filteredRows);
     }
@@ -333,69 +335,27 @@ $(document).ready(function () {
         console.log("현재 페이지 선택된 상품들:", selectedItems);
     });
 
-    // 엑셀 다운로드 버튼 클릭 이벤트
     $('#download-excel').on('click', function () {
-        const selectedStatus = $("input[name='status']:checked").val();
-
-        // 엑셀 다운로드 전에 현재 페이지에서 선택된 항목들을 다시 초기화하여 저장
-        selectedItems = []; 
-        $(".order-checkbox:checked:visible").each(function () { // 현재 페이지에서 체크된 항목만 추출
-            if (!$(this).prop("disabled")) {
-                const row = $(this).closest('tr');
-                const orderItemNo = row.data('order-item-no');
-                const productInfo = row.find("td").eq(2).text().trim(); // 상품 정보
-                const quantity = row.find("td").eq(3).text().trim(); // 수량
-
-                selectedItems.push({
-                    orderItemNo: orderItemNo,
-                    productInfo: productInfo,
-                    quantity: quantity
-                });
-            }
+        const selectedItems = [];
+    
+        // 필터링된 행에서 필요한 데이터 추출
+        $(filteredRows).each(function () {
+            const row = $(this);
+            const orderItemNo = row.data('order-item-no');
+            selectedItems.push(orderItemNo); // 주문 번호만 추출
         });
-
-        console.log('엑셀 다운로드용 선택된 항목:', selectedItems); // 디버깅용
-
-        // 선택된 주문 아이템 번호만 추출하여 쿼리 스트링에 추가
-        const orderItemNos = selectedItems.map(item => item.orderItemNo).join(',');
-        const queryString = `status=${selectedStatus}&orderItemNos=${orderItemNos}`;
+    
+        if (selectedItems.length === 0) {
+            alert("다운로드할 데이터를 선택해주세요.");
+            return;
+        }
+    
+        // Base64 인코딩
+        const encodedOrderItemNos = btoa(selectedItems.join(','));
+    
+        // 서버로 데이터 전송
+        const queryString = `orderItemNos=${encodedOrderItemNos}`;
         window.location.href = `/product/downloadExcel?${queryString}`;
     });
+    
 });
-
-
-
-
-$(document).ready(function () {
-    // 라디오 버튼 클릭 시, 상태에 맞는 주문만 표시
-    $("input[name='status']").on("change", function () {
-        currentPage = 1; // 필터링 시 첫 번째 페이지로 리셋
-        const selectedStatus = $("input[name='status']:checked").val(); // 선택된 라디오 버튼 값 가져오기
-        filterOrdersByStatus(selectedStatus);
-
-        // 필터링 후 체크박스를 모두 해제
-        $("thead input[type='checkbox']").prop("checked", false); // 헤더의 "전체 선택" 체크박스 해제
-        $(".order-checkbox").prop("checked", false);  // 현재 페이지의 모든 체크박스 해제
-    });
-
-    // 주문 상태별로 필터링하여 표시
-    function filterOrdersByStatus(status) {
-        const filteredRows = [];
-        $("#order-list tr").each(function () {
-            const orderStatus = $(this).data("status"); // 각 주문의 ORDER_STATUS 값
-
-            // 전체일 경우 모든 항목을 표시
-            if (status === "전체" || orderStatus === parseInt(status)) {
-                $(this).show();
-                filteredRows.push(this);
-            } else {
-                $(this).hide();
-            }
-        });
-
-        // 필터링된 행만 페이지네이션에 반영
-        setupPagination(filteredRows);
-        displayRows(filteredRows);
-    }
-});
-
